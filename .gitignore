@@ -1,0 +1,29 @@
+# 憑證與個資
+.env
+*.key
+credentials*.json
+private/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+
+# 系統與編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 大型影片放雲端，不放 repo
+*.mp4
+*.mov
