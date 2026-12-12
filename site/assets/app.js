@@ -67,7 +67,7 @@
       var name = document.createElement("span");
       name.className = "snack-name"; name.textContent = f.name;
       var kc = document.createElement("span");
-      kc.className = "snack-kcal"; kc.textContent = "每份約 " + r0(L(f)) + " 大卡";
+      kc.className = "snack-kcal"; kc.textContent = "中份約 " + r0(L(f)) + " 大卡";
       b.append(icon, name, kc);
       if (D.meta.is_demo) {
         var dm = document.createElement("span");
@@ -235,7 +235,7 @@
       : (c.reliability >= THRESH ? "差距夠大，可以放心比較！" : "這兩份太接近了，一點誤差就分不出來。");
     $("s3-critical").innerHTML = c.heavier === "same" ? "" :
       "熱量誤差要超過約 <strong>" + pct(c.criticalCv) + "</strong>，這個比較才會變得不可靠。";
-    $("s3-note").textContent = "比較兩份宵夜時，體重和個人代謝差異會互相抵消，所以這一段不受體重影響。";
+    $("s3-note").textContent = "兩份都以中份比較。份量相同時，份量大小、體重和個人代謝差異都會互相抵消，所以不影響這一段的結果。";
 
     /* 滑桿 */
     var label = state.commonCv === null
