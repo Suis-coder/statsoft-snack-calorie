@@ -1,0 +1,143 @@
+/* 深紫＋夜市橘主題（規格書第 6 節、12-14）。之後套用老師範本時只需替換本檔。 */
+:root {
+  --bg: #1C1433;
+  --card: #2A1F4A;
+  --card-2: #33275A;
+  --text: #F1ECFA;
+  --muted: #B9ADD6;
+  --accent: #FF9A6B;
+  --accent-ink: #1C1433;
+  --line: rgba(241, 236, 250, 0.14);
+  --danger: #FFB4A8;
+  --radius: 14px;
+  --font: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; font-size: 16px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, [role="radio"]:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+h1, h2, h3 { line-height: 1.3; margin: 0 0 0.6em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+/* 導覽列 */
+.topnav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px;
+  padding: 10px 20px; background: rgba(28, 20, 51, 0.95); border-bottom: 1px solid var(--line); }
+.brand { color: var(--text); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.topnav nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; }
+.topnav nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 4px 0; }
+.topnav nav a:hover { color: var(--accent); }
+.nav-toggle { display: none; margin-left: auto; }
+
+.demo-banner { background: var(--accent); color: var(--accent-ink); text-align: center; font-weight: 700; padding: 6px 12px; }
+
+/* 頁首大圖 */
+.hero { position: relative; overflow: hidden; }
+.hero-img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 82vh; object-fit: cover; object-position: right center; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(28,20,51,0.95) 0%, rgba(28,20,51,0.75) 30%, rgba(28,20,51,0) 55%); }
+.hero-text { position: absolute; z-index: 1; left: 5%; top: 50%; transform: translateY(-50%); max-width: 38%; }
+.hero-text h1 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); }
+.kicker { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6em; }
+.lead { color: var(--text); margin: 0 0 1.2em; }
+
+/* 按鈕 */
+.btn { display: inline-block; font: inherit; color: var(--text); background: transparent; border: 1.5px solid var(--muted);
+  border-radius: 10px; padding: 6px 14px; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn-primary:hover { color: var(--accent-ink); filter: brightness(1.05); }
+
+/* 區塊 */
+main { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+.section { padding: 48px 0 8px; scroll-margin-top: 64px; border-bottom: 1px solid var(--line); }
+.card { background: var(--card); border-radius: var(--radius); padding: 20px 22px; margin: 0 0 20px; }
+.todo, .todo-list { color: var(--muted); }
+
+/* 設定列 */
+.settings { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-start; }
+.field { border: 0; padding: 0; margin: 0; }
+.field label, .field legend { display: block; font-weight: 700; margin-bottom: 4px; padding: 0; }
+input[type="number"] { font: inherit; width: 110px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--line);
+  background: var(--card-2); color: var(--text); }
+.help { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+.error { margin: 4px 0 0; font-size: 0.9rem; color: var(--danger); min-height: 0; }
+.error:empty { display: none; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg label { display: flex; align-items: center; gap: 6px; padding: 6px 14px; cursor: pointer; font-weight: 400; margin: 0; }
+.seg label + label { border-left: 1.5px solid var(--line); }
+.seg input { accent-color: var(--accent); }
+
+/* 步驟卡片 */
+.step .num { color: var(--accent); margin-right: 4px; }
+.snack-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.snack { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px;
+  border-radius: 12px; border: 2px solid var(--line); background: var(--card-2); color: var(--text); font: inherit; cursor: pointer; }
+.snack:hover { border-color: var(--muted); }
+.snack[aria-checked="true"] { border-color: var(--accent); }
+.snack[aria-checked="true"]::after { content: "✓"; position: absolute; top: 6px; right: 8px; color: var(--accent); font-weight: 700; }
+.snack[disabled] { opacity: 0.35; cursor: not-allowed; }
+.snack-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+  font-size: 1.3rem; background: var(--bg); color: var(--accent); border: 1.5px solid var(--line); }
+.snack-name { font-weight: 700; }
+.snack-kcal { font-size: 0.8rem; color: var(--muted); }
+.snack-demo { position: absolute; top: 6px; left: 8px; font-size: 0.7rem; color: var(--accent-ink); background: var(--muted); border-radius: 6px; padding: 0 5px; }
+.assumed { color: var(--muted); font-size: 0.9rem; margin: -6px 0 10px; }
+
+.result { margin: 6px 0 10px; }
+.headline { font-size: 1.15rem; margin: 0 0 4px; }
+.headline strong, .sub strong { color: var(--accent); }
+.sub { margin: 0 0 4px; }
+.chart-box { position: relative; height: 260px; margin: 8px 0; }
+.chart-alt { font-size: 0.9rem; color: var(--muted); margin: 4px 0 0; }
+
+/* 運動列 */
+.ex-list { display: grid; gap: 8px; margin: 10px 0; }
+.ex-row { display: grid; grid-template-columns: 6.5em auto 1fr; align-items: center; gap: 10px; }
+.ex-row .stepper { display: inline-flex; align-items: center; gap: 6px; }
+.ex-row .stepper button { width: 34px; height: 34px; padding: 0; border-radius: 8px; }
+.ex-row input[type="number"] { width: 80px; text-align: center; }
+.ex-unit { color: var(--muted); }
+
+/* 機率條 */
+.pbar { position: relative; height: 18px; background: var(--card-2); border-radius: 9px; margin: 12px 0 26px; }
+.pbar-fill { height: 100%; width: 0; background: var(--accent); border-radius: 9px; transition: width 0.3s; }
+.pbar-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.pbar-mark span { position: absolute; top: 26px; left: -12px; font-size: 0.8rem; color: var(--muted); }
+
+/* 誤差滑桿 */
+.slider-box { display: grid; gap: 6px; margin: 12px 0; padding: 14px; border-radius: 12px; background: var(--card-2); }
+.slider-box label { font-weight: 700; }
+.slider-wrap { position: relative; padding-bottom: 26px; }
+.slider-wrap input[type="range"] { width: 100%; accent-color: var(--accent); }
+.slider-mark { position: absolute; top: 0; height: 22px; width: 2px; background: var(--accent); }
+.slider-mark span { position: absolute; top: 24px; transform: translateX(-50%); white-space: nowrap; font-size: 0.8rem; color: var(--accent); }
+.slider-mark.at-end span { transform: translateX(-100%); }
+.slider-mark.at-start span { transform: none; }
+.slider-box .btn { justify-self: start; }
+
+.disclaimer { color: var(--muted); font-size: 0.9rem; border-left: 3px solid var(--accent); padding-left: 12px; border-radius: 0; }
+.footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px; }
+
+/* 手機 */
+@media (max-width: 760px) {
+  .nav-toggle { display: inline-block; }
+  .topnav { flex-wrap: wrap; }
+  .topnav nav { display: none; width: 100%; flex-direction: column; margin: 0; }
+  .topnav nav.open { display: flex; }
+  .hero-img { aspect-ratio: 4 / 3; }
+  .hero::after { background: linear-gradient(0deg, rgba(28,20,51,1) 0%, rgba(28,20,51,0.2) 60%); }
+  .hero-text { position: static; transform: none; max-width: none; padding: 16px 20px 8px; }
+  .snack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-row { grid-template-columns: 4.5em auto auto; gap: 6px; }
+  .ex-row input[type="number"] { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

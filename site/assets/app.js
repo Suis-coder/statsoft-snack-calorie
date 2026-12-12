@@ -1,0 +1,305 @@
+/* 互動故事線（規格書第 4 節）。計算全部在 model.js；本檔只負責畫面。不使用任何儲存。 */
+(function () {
+  "use strict";
+  var D = window.SNACK_DATA, M = window.SnackModel;
+  var P = D.params, foods = D.foods, exercises = D.exercises;
+  var PORTION_NAME = { small: "小份", medium: "中份", large: "大份" };
+  var THRESH = P.threshold;
+
+  var state = {
+    foodA: foods[0].id,
+    foodB: null,
+    weight: P.ref_weight_kg,
+    weightOk: true,
+    portion: "medium",
+    minutes: {},
+    commonCv: null /* null = 資料估計值；數字 = 滑桿設定的相對誤差 */
+  };
+  exercises.forEach(function (e) { state.minutes[e.id] = 0; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var r0 = function (x) { return Math.round(x); };
+  var pct = function (p) { return Math.round(p * 100) + "%"; };
+  /* 機率顯示：避免把極小或極大的機率寫成 0% 或 100%，以免誇大確定性 */
+  var prob = function (p) {
+    if (p > 0 && p < 0.005) return "不到 1%";
+    if (p > 0.995 && p < 1) return "超過 99%";
+    return pct(p);
+  };
+  var food = function (id) { return foods.filter(function (f) { return f.id === id; })[0]; };
+  var jog = exercises.filter(function (e) { return e.id === "jog"; })[0];
+  function L(f, portion) { return M.kcal(f, P.portion_multipliers[portion || "medium"]); }
+
+  /* ---------- 共用：圖卡 ---------- */
+  function renderCards(box, selected, excluded, onPick) {
+    box.innerHTML = "";
+    foods.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "snack";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(f.id === selected));
+      b.dataset.id = f.id;
+      if (f.id === excluded) { b.disabled = true; b.setAttribute("aria-disabled", "true"); }
+      var icon = document.createElement("span");
+      icon.className = "snack-icon"; icon.setAttribute("aria-hidden", "true");
+      icon.textContent = f.name.charAt(0); /* 暫用文字圖示，之後換成 Gemini 生成的圖 */
+      var name = document.createElement("span");
+      name.className = "snack-name"; name.textContent = f.name;
+      var kc = document.createElement("span");
+      kc.className = "snack-kcal"; kc.textContent = "每份約 " + r0(L(f)) + " 大卡";
+      b.append(icon, name, kc);
+      if (D.meta.is_demo) {
+        var dm = document.createElement("span");
+        dm.className = "snack-demo"; dm.textContent = "示範";
+        b.append(dm);
+      }
+      b.addEventListener("click", function () { onPick(f.id); });
+      box.append(b);
+    });
+  }
+
+  /* ---------- Chart.js 主題 ---------- */
+  var css = getComputedStyle(document.documentElement);
+  var C = {
+    text: css.getPropertyValue("--text").trim(), muted: css.getPropertyValue("--muted").trim(),
+    accent: css.getPropertyValue("--accent").trim(), line: "rgba(241,236,250,0.14)"
+  };
+  if (window.Chart) {
+    Chart.defaults.color = C.muted;
+    Chart.defaults.borderColor = C.line;
+    Chart.defaults.font.family = css.getPropertyValue("--font");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) Chart.defaults.animation = false;
+  }
+  var chart1 = null, chart3 = null;
+
+  /* ---------- ① ---------- */
+  function renderStep1() {
+    var f = food(state.foodA);
+    $("assumed-a").hidden = !f.portion_assumed;
+    if (!state.weightOk) {
+      $("s1-headline").textContent = "請先輸入有效的體重。";
+      $("s1-point").textContent = ""; return;
+    }
+    var kc = L(f, state.portion), pname = PORTION_NAME[state.portion];
+    var rows = exercises.map(function (e) {
+      var r = M.minutesRange(kc, e.met, state.weight, f.kcal_cv, P.person_cv);
+      return { e: e, r: r };
+    });
+    var j = rows.filter(function (x) { return x.e.id === "jog"; })[0].r;
+    $("s1-headline").innerHTML = "一份" + pname + f.name + "，慢跑大約 <strong>" + r0(j.lo) + "–" + r0(j.hi) +
+      " 分鐘</strong>，最可能是 <strong>" + r0(j.median) + " 分鐘</strong>。";
+    $("s1-point").textContent = "常見的單點換算只會告訴你 " + r0(j.point) + " 分鐘。";
+    $("chart1-alt").textContent = "圖表文字說明：" + rows.map(function (x) {
+      return x.e.name + " " + r0(x.r.lo) + "–" + r0(x.r.hi) + " 分鐘（最可能 " + r0(x.r.median) + "）";
+    }).join("；") + "。";
+
+    if (!window.Chart) return;
+    var labels = rows.map(function (x) { return x.e.name; });
+    var ranges = rows.map(function (x) { return [x.r.lo, x.r.hi]; });
+    var meds = rows.map(function (x) { return { x: x.r.median, y: x.e.name }; });
+    if (chart1) {
+      chart1.data.datasets[0].data = ranges; chart1.data.datasets[1].data = meds; chart1.update();
+      return;
+    }
+    chart1 = new Chart($("chart1"), {
+      data: {
+        labels: labels,
+        datasets: [
+          { type: "bar", label: "90% 範圍", data: ranges, backgroundColor: "rgba(255,154,107,0.45)",
+            borderColor: C.accent, borderWidth: 1.5, borderRadius: 6, barPercentage: 0.55 },
+          { type: "scatter", label: "最可能（中位數）", data: meds, backgroundColor: C.text,
+            borderColor: C.text, pointStyle: "rectRot", pointRadius: 6 }
+        ]
+      },
+      options: {
+        indexAxis: "y", responsive: true, maintainAspectRatio: false,
+        scales: { x: { beginAtZero: true, title: { display: true, text: "分鐘" } }, y: { type: "category" } },
+        plugins: {
+          legend: { labels: { color: C.text } },
+          tooltip: { callbacks: { label: function (c) {
+            return c.datasetIndex === 0 ? "90% 範圍：" + r0(c.raw[0]) + "–" + r0(c.raw[1]) + " 分鐘"
+                                        : "最可能：" + r0(c.raw.x) + " 分鐘";
+          } } }
+        }
+      }
+    });
+  }
+
+  /* ---------- ② ---------- */
+  function buildExerciseRows() {
+    var box = $("ex-list");
+    exercises.forEach(function (e) {
+      var row = document.createElement("div"); row.className = "ex-row";
+      var id = "ex-" + e.id;
+      row.innerHTML = '<label for="' + id + '">' + e.name + '</label>' +
+        '<span class="stepper"><button type="button" class="btn" aria-label="' + e.name + '減 5 分鐘">－</button>' +
+        '<input id="' + id + '" type="number" min="0" max="180" step="5" value="0" inputmode="numeric">' +
+        '<button type="button" class="btn" aria-label="' + e.name + '加 5 分鐘">＋</button></span>' +
+        '<span class="ex-unit">分鐘</span>';
+      var inp = row.querySelector("input"), btns = row.querySelectorAll("button");
+      function set(v, fromTyping) {
+        var n = Number(v), msg = "";
+        if (v === "" || !isFinite(n) || n < 0) { n = 0; msg = "請輸入 0 到 180 的分鐘數"; }
+        if (n > 180) { n = 180; msg = "請輸入 0 到 180 的分鐘數"; }
+        state.minutes[e.id] = n;
+        if (!fromTyping || msg) inp.value = n;
+        $("ex-err").textContent = msg;
+        renderStep2();
+      }
+      btns[0].addEventListener("click", function () { set(Math.max(0, state.minutes[e.id] - 5)); });
+      btns[1].addEventListener("click", function () { set(Math.min(180, state.minutes[e.id] + 5)); });
+      inp.addEventListener("change", function () { set(inp.value, true); });
+      box.append(row);
+    });
+  }
+
+  function renderStep2() {
+    var f = food(state.foodA);
+    var items = exercises.map(function (e) { return { met: e.met, minutes: state.minutes[e.id], name: e.name }; })
+      .filter(function (x) { return x.minutes > 0; });
+    if (!items.length || !state.weightOk) {
+      $("s2-headline").textContent = state.weightOk ? "請選擇至少一種運動" : "請先輸入有效的體重。";
+      $("s2-bar").hidden = true; $("s2-hint").textContent = ""; return;
+    }
+    var kc = L(f, state.portion);
+    var r = M.comboProbability(kc, f.kcal_cv, P.person_cv, state.weight, items, jog.met);
+    var desc = items.map(function (x) { return x.name + " " + x.minutes + " 分鐘"; }).join("＋");
+    $("s2-headline").innerHTML = desc + "，相當於一份" + PORTION_NAME[state.portion] + f.name +
+      "熱量的機率" + (prob(r.p).length > 4 ? "" : "約") + " <strong>" + prob(r.p) + "</strong>。";
+    $("s2-bar").hidden = false;
+    $("s2-fill").style.width = Math.max(0, Math.min(100, r.p * 100)) + "%";
+    $("s2-bar").setAttribute("aria-label", "機率 " + prob(r.p) + "，參考線在 90%");
+    $("s2-hint").innerHTML = r.extraJogMinutes > 0
+      ? "再慢跑約 <strong>" + r.extraJogMinutes + " 分鐘</strong>，機率可以達到 90%。"
+      : "已達到 90%。";
+  }
+
+  /* ---------- ③ ---------- */
+  function renderStep3() {
+    renderCards($("snacks-b"), state.foodB, state.foodA, function (id) { state.foodB = id; renderStep3(); });
+    var hasB = !!state.foodB;
+    $("slider-box").hidden = !hasB;
+    if (!hasB) {
+      $("s3-headline").textContent = "選一份宵夜來比較。";
+      $("s3-critical").textContent = ""; $("s3-note").textContent = "";
+      $("chart3-box").hidden = true; $("chart3-alt").textContent = ""; return;
+    }
+    var A = food(state.foodA), B = food(state.foodB);
+    var LA = L(A), LB = L(B);
+    var c = M.compare(LA, LB, A.kcal_cv, B.kcal_cv, state.commonCv === null ? undefined : state.commonCv);
+    var hi = c.heavier === "B" ? B : A, lo = c.heavier === "B" ? A : B;
+    if (c.heavier === "same") {
+      $("s3-headline").innerHTML = A.name + "和" + B.name + "的熱量相同，<strong>完全分不出來</strong>（可靠度 50%）。";
+    } else if (state.commonCv === 0) {
+      $("s3-headline").innerHTML = "沒有誤差時，熱量高的一方一定比較重：<strong>" + hi.name + "比" + lo.name + "熱量高</strong>（可靠度 100%）。";
+    } else if (c.reliability >= THRESH) {
+      $("s3-headline").innerHTML = "<strong>" + hi.name + "比" + lo.name + "熱量高</strong>，這個判斷的可靠度是 <strong>" +
+        prob(c.reliability) + "</strong>，可以放心比較。";
+    } else {
+      $("s3-headline").innerHTML = A.name + "和" + B.name + "<strong>其實分不太出來</strong>，可靠度只有 <strong>" +
+        pct(c.reliability) + "</strong>。";
+    }
+    $("s3-critical").innerHTML = c.heavier === "same" ? "" :
+      "熱量誤差要超過約 <strong>" + pct(c.criticalCv) + "</strong>，這個比較才會變得不可靠。";
+    $("s3-note").textContent = "比較兩份宵夜時，體重和個人代謝差異會互相抵消，所以這一段不受體重影響。";
+
+    /* 滑桿 */
+    var label = state.commonCv === null
+      ? "熱量誤差：目前使用資料估計值（" + A.name + "約 " + pct(A.kcal_cv) + "、" + B.name + "約 " + pct(B.kcal_cv) + "）"
+      : "如果熱量誤差是 " + pct(state.commonCv);
+    $("slider-label").textContent = label;
+    var mk = $("crit-mark");
+    if (c.heavier === "same" || c.criticalCv > 0.40) {
+      mk.style.left = "100%";
+      mk.classList.add("at-end"); mk.classList.remove("at-start");
+      mk.querySelector("span").textContent = c.heavier === "same" ? "熱量相同，任何誤差都分不出來" : "臨界誤差超過 40%";
+    } else {
+      var pos = c.criticalCv / 0.40 * 100;
+      mk.style.left = pos + "%";
+      mk.classList.toggle("at-end", pos > 80);
+      mk.classList.toggle("at-start", pos < 20);
+      mk.querySelector("span").textContent = "超過這裡就分不出來";
+    }
+
+    /* 分布曲線 */
+    var sA = state.commonCv === null ? A.kcal_cv : state.commonCv;
+    var sB = state.commonCv === null ? B.kcal_cv : state.commonCv;
+    if (state.commonCv === 0) {
+      $("chart3-box").hidden = true;
+      $("chart3-alt").textContent = "沒有誤差時，兩份宵夜的熱量都是固定數字，無法畫出分布曲線。";
+      return;
+    }
+    $("chart3-box").hidden = false;
+    var z = 2.3263, sgA = M.sigmaFromCv(sA), sgB = M.sigmaFromCv(sB);
+    var xmin = Math.min(LA * Math.exp(-z * sgA), LB * Math.exp(-z * sgB));
+    var xmax = Math.max(LA * Math.exp(z * sgA), LB * Math.exp(z * sgB));
+    var ptsA = [], ptsB = [];
+    for (var i = 0; i < 200; i++) {
+      var x = xmin + (xmax - xmin) * i / 199;
+      ptsA.push({ x: x, y: M.lognormalPdf(x, LA, sA) });
+      ptsB.push({ x: x, y: M.lognormalPdf(x, LB, sB) });
+    }
+    $("chart3-alt").textContent = "圖表文字說明：" + A.name + "的熱量集中在約 " + r0(LA) + " 大卡附近，" + B.name +
+      "集中在約 " + r0(LB) + " 大卡附近；兩條曲線重疊越多，越難判斷哪一份比較高。";
+    if (!window.Chart) return;
+    var ds = [
+      { label: A.name, data: ptsA, borderColor: C.accent, backgroundColor: "rgba(255,154,107,0.25)", fill: true, pointRadius: 0, borderWidth: 2 },
+      { label: B.name, data: ptsB, borderColor: C.muted, backgroundColor: "rgba(185,173,214,0.2)", fill: true, pointRadius: 0, borderWidth: 2, borderDash: [6, 4] }
+    ];
+    if (chart3) { chart3.data.datasets = ds; chart3.update(); return; }
+    chart3 = new Chart($("chart3"), {
+      type: "line",
+      data: { datasets: ds },
+      options: {
+        responsive: true, maintainAspectRatio: false, parsing: true,
+        scales: { x: { type: "linear", title: { display: true, text: "一份的熱量（大卡）" } },
+                  y: { display: false, beginAtZero: true } },
+        plugins: { legend: { labels: { color: C.text } }, tooltip: { enabled: false } }
+      }
+    });
+  }
+
+  /* ---------- 共用設定 ---------- */
+  function renderAll() {
+    renderCards($("snacks-a"), state.foodA, null, function (id) {
+      state.foodA = id;
+      if (state.foodB === id) state.foodB = null;
+      renderAll();
+    });
+    renderStep1(); renderStep2(); renderStep3();
+  }
+
+  $("weight").addEventListener("input", function (ev) {
+    var v = Number(ev.target.value);
+    state.weightOk = ev.target.value !== "" && isFinite(v) && v >= 30 && v <= 150;
+    $("weight-err").textContent = state.weightOk ? "" : "請輸入 30 到 150 之間的數字";
+    if (state.weightOk) state.weight = v;
+    renderStep1(); renderStep2();
+  });
+  document.querySelectorAll('input[name="portion"]').forEach(function (r) {
+    r.addEventListener("change", function () { state.portion = r.value; renderAll(); });
+  });
+  $("err-slider").addEventListener("input", function (ev) {
+    state.commonCv = Number(ev.target.value) / 100; renderStep3();
+  });
+  $("slider-reset").addEventListener("click", function () {
+    state.commonCv = null; $("err-slider").value = 20; renderStep3();
+  });
+
+  /* 導覽列（手機） */
+  var tg = document.querySelector(".nav-toggle"), nav = $("nav-links");
+  tg.addEventListener("click", function () {
+    var open = nav.classList.toggle("open"); tg.setAttribute("aria-expanded", String(open));
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { nav.classList.remove("open"); tg.setAttribute("aria-expanded", "false"); }
+  });
+
+  $("demo-banner").hidden = !D.meta.is_demo;
+  $("data-meta").textContent = "網頁資料產生日期：" + D.meta.generated_at + "（commit " + D.meta.source_commit + "）" +
+    (D.meta.is_demo ? "；目前為示範數據。" : "");
+
+  buildExerciseRows();
+  renderAll();
+})();

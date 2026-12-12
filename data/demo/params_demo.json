@@ -1,0 +1,8 @@
+{
+  "person_cv": 0.19,
+  "person_cv_source": "Byrne et al. (2005) J Appl Physiol 99(3):1112-9, 0.84 +/- 0.16 kcal/kg/h",
+  "ref_weight_kg": 60,
+  "threshold": 0.90,
+  "seed": 20261128,
+  "sigma_scan": [0.00, 0.40, 0.01]
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雞排要跑多久？宵夜熱量換算可以信多少</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topnav">
+  <a class="brand" href="#top">雞排要跑多久？</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">選單</button>
+  <nav id="nav-links" aria-label="頁面導覽">
+    <a href="#summary">摘要</a>
+    <a href="#play">互動展示</a>
+    <a href="#results">主要結果</a>
+    <a href="#media">報告與媒體</a>
+    <a href="#code">程式與資料</a>
+    <a href="#history">合作歷程</a>
+    <a href="#ai">AI 協作</a>
+    <a href="#team">成員與分工</a>
+    <a href="#cite">公開與引用</a>
+  </nav>
+</header>
+
+<div id="demo-banner" class="demo-banner" hidden>目前為示範數據，非真實結果</div>
+
+<section class="hero" id="top">
+  <img class="hero-img" src="assets/art/header.jpg"
+       alt="夜晚的夜市小巷，上方掛著一排燈籠，攤位亮著暖黃色的燈，燈籠精靈角色站在街道中間">
+  <div class="hero-text">
+    <p class="kicker">115-1 程式設計與統計軟體｜組別 G__</p>
+    <h1>雞排要跑多久？<br>宵夜熱量換算可以信多少</h1>
+    <p class="lead">一份宵夜相當於多少運動，答案其實是一個範圍。來看看這個範圍有多大，以及兩份宵夜的比較什麼時候才可靠。</p>
+    <a class="btn btn-primary" href="#play">開始試試</a>
+  </div>
+</section>
+
+<main>
+
+<section id="summary" class="section">
+  <h2>專題摘要</h2>
+  <p class="todo">（待填：真實結果出來後由 AI 撰寫初稿、組員 A 修改，150–250 字）</p>
+</section>
+
+<section id="play" class="section">
+  <h2>互動展示</h2>
+
+  <div class="settings card">
+    <div class="field">
+      <label for="weight">體重（公斤）</label>
+      <input id="weight" type="number" inputmode="decimal" min="30" max="150" step="1" value="60" aria-describedby="weight-help weight-err">
+      <p id="weight-help" class="help">只在你的瀏覽器裡計算，不會儲存或上傳。</p>
+      <p id="weight-err" class="error" role="alert"></p>
+    </div>
+    <fieldset class="field">
+      <legend>份量</legend>
+      <div class="seg" id="portion">
+        <label><input type="radio" name="portion" value="small">小份</label>
+        <label><input type="radio" name="portion" value="medium" checked>中份</label>
+        <label><input type="radio" name="portion" value="large">大份</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- ① -->
+  <article class="step card" id="step1" aria-labelledby="s1-title">
+    <h3 id="s1-title"><span class="num">①</span> 選一份宵夜：相當於多少運動？</h3>
+    <div class="snack-grid" id="snacks-a" role="radiogroup" aria-label="選擇宵夜"></div>
+    <p class="assumed" id="assumed-a" hidden>此品項份量為假設值</p>
+    <div class="result" aria-live="polite">
+      <p class="headline" id="s1-headline"></p>
+      <p class="sub" id="s1-point"></p>
+    </div>
+    <div class="chart-box"><canvas id="chart1" aria-describedby="chart1-alt"></canvas></div>
+    <p class="chart-alt" id="chart1-alt"></p>
+  </article>
+
+  <!-- ② -->
+  <article class="step card" id="step2" aria-labelledby="s2-title">
+    <h3 id="s2-title"><span class="num">②</span> 你的運動組合，相當於這份宵夜嗎？</h3>
+    <div class="ex-list" id="ex-list"></div>
+    <p class="error" id="ex-err" role="alert"></p>
+    <div class="result" aria-live="polite">
+      <p class="headline" id="s2-headline"></p>
+      <div class="pbar" id="s2-bar" hidden>
+        <div class="pbar-fill" id="s2-fill"></div>
+        <div class="pbar-mark" style="left:90%"><span>90%</span></div>
+      </div>
+      <p class="sub" id="s2-hint"></p>
+    </div>
+  </article>
+
+  <!-- ③ -->
+  <article class="step card" id="step3" aria-labelledby="s3-title">
+    <h3 id="s3-title"><span class="num">③</span> 跟另一份宵夜比，哪個比較「重」？</h3>
+    <div class="snack-grid" id="snacks-b" role="radiogroup" aria-label="選擇要比較的宵夜"></div>
+    <div class="result" aria-live="polite">
+      <p class="headline" id="s3-headline"></p>
+      <p class="sub" id="s3-critical"></p>
+      <p class="sub muted" id="s3-note"></p>
+    </div>
+    <div class="slider-box" id="slider-box" hidden>
+      <label for="err-slider" id="slider-label">熱量誤差</label>
+      <div class="slider-wrap">
+        <input type="range" id="err-slider" min="0" max="40" step="1" value="20" aria-describedby="slider-label">
+        <div class="slider-mark" id="crit-mark"><span>超過這裡就分不出來</span></div>
+      </div>
+      <button type="button" class="btn" id="slider-reset">回到資料估計值</button>
+    </div>
+    <div class="chart-box" id="chart3-box" hidden><canvas id="chart3" aria-describedby="chart3-alt"></canvas></div>
+    <p class="chart-alt" id="chart3-alt"></p>
+  </article>
+
+  <p class="disclaimer">本工具的結果是根據公開資料和統計模型推估的範圍，只供參考，不是醫療或營養建議。偶爾吃一份宵夜，不需要刻意用運動補償。</p>
+</section>
+
+<section id="results" class="section">
+  <h2>主要結果</h2>
+  <p class="todo">（待填：R 產生的圖表與每張圖一句結論、測試摘要）</p>
+</section>
+
+<section id="media" class="section">
+  <h2>報告與媒體</h2>
+  <ul class="todo-list">
+    <li>書面報告：Word／PDF（待填）</li>
+    <li>簡報：PPTX／PDF（待填）</li>
+    <li>專題影片：雲端連結、字幕檔（待填）</li>
+  </ul>
+</section>
+
+<section id="code" class="section">
+  <h2>程式與資料</h2>
+  <ul class="todo-list">
+    <li><a href="https://github.com/Suis-coder/statsoft-snack-calorie">GitHub repo：statsoft-snack-calorie</a></li>
+    <li>交件版本與 commit（待填）</li>
+    <li>資料來源、資料字典與授權（待填）</li>
+  </ul>
+  <p class="muted small" id="data-meta"></p>
+</section>
+
+<section id="history" class="section">
+  <h2>合作歷程</h2>
+  <p class="todo">（待填：會議日期、方式、決議摘要、版本變化）</p>
+</section>
+
+<section id="ai" class="section">
+  <h2>AI 協作</h2>
+  <p class="todo">（待填：工具清單、流程圖、AI skill、對話紀錄、人工決策與修正案例）</p>
+</section>
+
+<section id="team" class="section">
+  <h2>成員與分工</h2>
+  <p class="todo">（待填：姓名、負責項目、對應成果、審查人）</p>
+</section>
+
+<section id="cite" class="section">
+  <h2>公開與引用</h2>
+  <ul>
+    <li>食品營養數據：衛生福利部食品藥物管理署「食品營養成分資料集」（政府資料開放授權條款-第1版）</li>
+    <li>運動強度：2024 Adult Compendium of Physical Activities</li>
+    <li>個人代謝差異：Byrne NM, et al. (2005). Metabolic equivalent: one size does not fit all. <i>J Appl Physiol</i>, 99(3), 1112–1119.</li>
+    <li>圖表套件：Chart.js v4.6.3（MIT License，授權文字見 <a href="assets/licenses/chartjs-LICENSE.md">assets/licenses</a>）</li>
+    <li>插圖：燈籠精靈角色與頁首插圖由組員 A 使用 Google Gemini 生成，生成紀錄見 AI 協作區塊。</li>
+  </ul>
+  <p class="todo">（待填：公開範圍、更新日期、已知問題）</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>本頁為課程作品。結果僅供參考，不是醫療或營養建議。</p>
+</footer>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/model.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
