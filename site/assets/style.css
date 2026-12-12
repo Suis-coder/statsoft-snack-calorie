@@ -13,6 +13,8 @@
   --font: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", sans-serif;
 }
 * { box-sizing: border-box; }
+/* 確保 hidden 屬性不會被各元件的 display 設定蓋過 */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; font-size: 16px; }
 a { color: var(--accent); }
