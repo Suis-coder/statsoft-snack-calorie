@@ -190,11 +190,11 @@ input[type="number"] { font: inherit; width: 110px; padding: 6px 10px; border-ra
 
 /* 角色卡 */
 #make-card { margin-top: 6px; }
-.card-result { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 20px; align-items: start; margin-top: 14px; }
-.card-result img { width: 100%; border-radius: 16px; border: 1px solid var(--line); }
-.card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-content: start; }
-.card-actions .sub { flex-basis: 100%; }
-@media (max-width: 700px) { .card-result { grid-template-columns: 1fr; } }
+/* 卡片置中放大，按鈕在下方（組員 A：右側留白太多） */
+.card-result { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 16px; }
+.card-result img { width: 100%; max-width: 440px; border-radius: 16px; border: 1px solid var(--line); }
+.card-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.card-actions .sub { flex-basis: 100%; text-align: center; margin: 0; }
 
 @media (max-width: 900px) {
   .step-grid { grid-template-columns: minmax(0, 1fr); }

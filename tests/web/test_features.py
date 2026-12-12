@@ -74,10 +74,24 @@ async def main():
         d = await dl.value
         path = OUT / "card.png"; await d.save_as(path)
         im = Image.open(path)
-        check("W14 離線下載 PNG 1080×1350", im.size == (1080, 1350), im.size)
+        check("W14 離線下載 PNG（寬 1080、高 ≥ 1350，依內容調整）", im.size[0] == 1080 and im.size[1] >= 1350, im.size)
         # 輸入改變後舊卡片隱藏
         await pg.fill("#ex-jog", "20"); await pg.dispatch_event("#ex-jog", "change")
         check("角色卡：輸入改變後舊卡片隱藏", await pg.is_hidden("#card-result"))
+
+        # 最長的情況：四種運動都選＋比較結果，文字不得壓到底部註記（組員 A 回報的重疊問題）
+        await pg.click('#snacks-a [data-id="popcorn_chicken"]')
+        await pg.click('#snacks-b [data-id="chicken_nuggets"]')
+        for eid in ("brisk_walk", "jog", "cycling", "badminton"):
+            await pg.fill(f"#ex-{eid}", "175"); await pg.dispatch_event(f"#ex-{eid}", "change")
+        # 模擬較寬的中文字型（例如 Windows 的微軟正黑體），讓折行更多
+        await pg.add_style_tag(content=":root{--font: 'Noto Serif CJK TC', 'Noto Sans CJK TC', serif !important; letter-spacing: 0.05em}")
+        await pg.click("#make-card"); await pg.wait_for_selector("#card-result:not([hidden])")
+        geo = await pg.evaluate("({f: SnackModelUI.lastCard._footerY, last: SnackModelUI.lastCard._lastBaseline, h: SnackModelUI.lastCard.height})")
+        # 最後一行文字底部（基線 + 字的下伸約 12px）必須在分隔線（註記上方 45px）之上，並留 20px 以上
+        check("角色卡：最長內容時文字不壓到註記", geo["last"] + 12 + 20 <= geo["f"] - 45 and geo["f"] + 50 <= geo["h"], geo)
+        await (await pg.query_selector("#card-box")).screenshot(path=OUT / "cardbox_long.png")
+        await pg.evaluate("document.querySelectorAll('style').forEach(s=>s.textContent.includes('Noto Serif')&&s.remove())")
 
         # 展開解說
         n_details = await pg.evaluate("document.querySelectorAll('details.explain').length")

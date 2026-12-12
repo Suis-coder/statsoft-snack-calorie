@@ -357,12 +357,17 @@
     $("card-status").textContent = "";
   }
 
+  /* 折行：優先在「＋」「，」之後斷開，避免把數字切成兩半；單一片段仍太長時才逐字斷 */
   function wrapLines(ctx, text, maxW) {
-    var lines = [], cur = "";
-    for (var i = 0; i < text.length; i++) {
-      var t = cur + text[i];
-      if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = text[i]; } else cur = t;
-    }
+    var pieces = text.split(/(?<=[＋，])/), lines = [], cur = "";
+    pieces.forEach(function (pc) {
+      if (ctx.measureText(cur + pc).width <= maxW) { cur += pc; return; }
+      if (cur) { lines.push(cur); cur = ""; }
+      if (ctx.measureText(pc).width <= maxW) { cur = pc; return; }
+      for (var i = 0; i < pc.length; i++) {
+        if (ctx.measureText(cur + pc[i]).width > maxW && cur) { lines.push(cur); cur = pc[i]; } else cur += pc[i];
+      }
+    });
     if (cur) lines.push(cur);
     return lines;
   }
@@ -391,9 +396,17 @@
 
     var img = new Image();
     img.onload = function () {
-      var W = 1080, H = 1350, cv = document.createElement("canvas");
-      cv.width = W; cv.height = H;
-      var x = cv.getContext("2d"), font = css.getPropertyValue("--font");
+      /* 先量好文字需要幾行，再決定畫布高度，避免文字壓到底部註記（組員 A 發現的問題） */
+      var W = 1080, cv = document.createElement("canvas"), x = cv.getContext("2d");
+      var font = css.getPropertyValue("--font"), LINE = 56, GAP = 6;
+      cv.width = W;
+      x.font = "38px " + font;
+      var wrapped = lines.map(function (ln) { return wrapLines(x, ln, W - 220); });
+      var textH = wrapped.reduce(function (h, parts) { return h + parts.length * LINE + GAP; }, 0);
+      var footerY = 925 + textH + 50;
+      var H = Math.max(1350, footerY + 95);
+      cv.height = H; /* 改高度會重設畫布，之後再設定字型 */
+      x = cv.getContext("2d");
       x.fillStyle = "#1C1433"; x.fillRect(0, 0, W, H);
       x.fillStyle = "#2A1F4A"; x.beginPath(); x.roundRect(50, 50, W - 100, H - 100, 40); x.fill();
       x.strokeStyle = "rgba(255,154,107,0.35)"; x.lineWidth = 3; x.stroke();
@@ -405,14 +418,18 @@
       x.fillStyle = "#B9ADD6"; x.font = "34px " + font; x.fillText(type.desc, W / 2, 845);
       x.textAlign = "left"; x.fillStyle = "#F1ECFA"; x.font = "38px " + font;
       var y = 925;
-      lines.forEach(function (ln) {
-        wrapLines(x, ln, W - 220).forEach(function (part) { x.fillText(part, 110, y); y += 56; });
-        y += 6;
+      wrapped.forEach(function (parts) {
+        parts.forEach(function (part) { x.fillText(part, 110, y); y += LINE; });
+        y += GAP;
       });
+      /* 分隔線＋底部註記，位置跟著內容走 */
+      x.strokeStyle = "rgba(241,236,250,0.14)"; x.lineWidth = 2;
+      x.beginPath(); x.moveTo(110, footerY - 45); x.lineTo(W - 110, footerY - 45); x.stroke();
       x.fillStyle = "#B9ADD6"; x.font = "28px " + font;
-      x.fillText("結果為統計推估，僅供參考" + (D.meta.is_demo ? "（示範數據）" : ""), 110, H - 95);
-      x.textAlign = "right"; x.fillText("雞排要跑多久？", W - 110, H - 95);
+      x.fillText("結果為統計推估，僅供參考" + (D.meta.is_demo ? "（示範數據）" : ""), 110, footerY);
+      x.textAlign = "right"; x.fillText("雞排要跑多久？", W - 110, footerY);
       cardCanvas = cv;
+      cardCanvas._footerY = footerY; cardCanvas._lastBaseline = y - LINE - GAP; SnackModelUI.lastCard = cv;
       $("card-img").src = cv.toDataURL("image/png");
       $("card-img").alt = "角色卡：" + cardText.replace(/\n/g, "；");
       $("card-result").hidden = false;
