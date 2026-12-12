@@ -1,6 +1,7 @@
 /* 互動故事線（規格書第 4 節）。計算全部在 model.js；本檔只負責畫面。不使用任何儲存。 */
 (function () {
   "use strict";
+  var SnackModelUI = window.SnackModelUI = {};
   var D = window.SNACK_DATA, M = window.SnackModel;
   var P = D.params, foods = D.foods, exercises = D.exercises;
   var PORTION_NAME = { small: "小份", medium: "中份", large: "大份" };
@@ -181,6 +182,7 @@
     var f = food(state.foodA);
     var items = exercises.map(function (e) { return { met: e.met, minutes: state.minutes[e.id], name: e.name }; })
       .filter(function (x) { return x.minutes > 0; });
+    updateCardPrompt(items.length > 0);
     if (!items.length || !state.weightOk) {
       $("s2-headline").textContent = state.weightOk ? "請選擇至少一種運動" : "請先輸入有效的體重。";
       $("s2-bar").hidden = true; $("s2-hint").textContent = "";
@@ -205,6 +207,7 @@
 
   /* ---------- ③ ---------- */
   function renderStep3() {
+    if ($("card-result")) { $("card-result").hidden = true; }
     renderCards($("snacks-b"), state.foodB, state.foodA, function (id) { state.foodB = id; renderStep3(); });
     var hasB = !!state.foodB;
     $("slider-box").hidden = !hasB;
@@ -293,6 +296,156 @@
     });
   }
 
+  /* ---------- 全品項比較矩陣（4.4） ---------- */
+  var cellText = function (p) { return p < 0.005 ? "<1%" : (p > 0.995 ? ">99%" : Math.round(p * 100) + "%"); };
+  function renderMatrix() {
+    var list = foods.slice().sort(function (a, b) { return L(b) - L(a); });
+    var t = $("matrix"), html = '<thead><tr><th scope="col"><span class="sr-only">列比欄</span></th>';
+    list.forEach(function (f) { html += '<th scope="col">' + f.name + "</th>"; });
+    html += "</tr></thead><tbody>";
+    var n = 0, good = 0;
+    list.forEach(function (r) {
+      html += '<tr><th scope="row">' + r.name + "</th>";
+      list.forEach(function (c) {
+        if (r.id === c.id) { html += '<td class="diag" aria-hidden="true"></td>'; return; }
+        var res = M.compare(L(r), L(c), r.kcal_cv, c.kcal_cv), p = res.pAgtB;
+        if (r.id < c.id) { n++; if (res.reliability >= THRESH) good++; }
+        /* 兩段配色避開對比不足的中間色：<50% 淡底淺字（對比 ≥ 6.4），≥50% 深橘底深字（對比 ≥ 5.5） */
+        var hi = p >= 0.5, a = hi ? 0.75 + 0.25 * (p - 0.5) / 0.5 : 0.06 + 0.29 * p / 0.5;
+        var ink = hi ? "var(--accent-ink)" : "var(--text)";
+        var label = r.name + "比" + c.name + "熱量高的可靠度 " + prob(p) +
+          (res.heavier === "same" ? "" : "；臨界誤差約 " + pct(res.criticalCv));
+        html += '<td><button type="button" data-a="' + r.id + '" data-b="' + c.id + '" title="' + label + '" aria-label="' + label +
+          '" style="background:rgba(255,154,107,' + a.toFixed(2) + ');color:' + ink + '">' + cellText(p) + "</button></td>";
+      });
+      html += "</tr>";
+    });
+    t.innerHTML = html + "</tbody>";
+    $("matrix-summary").textContent = "表格文字說明：共 " + n + " 組兩兩比較，其中 " + good +
+      " 組的可靠度達 90% 以上；其餘 " + (n - good) + " 組在資料估計的誤差下，難以判斷哪一份熱量較高。";
+    t.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-a]");
+      if (!b) return;
+      state.foodA = b.dataset.a; state.foodB = b.dataset.b; state.commonCv = null;
+      renderAll();
+      $("step3").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- 角色卡（4.6） ---------- */
+  var TYPES = {
+    brisk_walk: { key: "walk", name: "穩健快走派", desc: "不疾不徐，一步一步走出自己的節奏" },
+    jog: { key: "jog", name: "節奏慢跑派", desc: "喜歡穩定的呼吸和配速" },
+    cycling: { key: "cycle", name: "單車巡航派", desc: "邊騎邊看夜景" },
+    badminton: { key: "badminton", name: "羽球社交派", desc: "運動也要有伴" },
+    mix: { key: "mix", name: "混搭探險派", desc: "什麼都想試試看" }
+  };
+  /* 依各運動占總消耗的比例分類：最大比例 ≥ 60% → 該運動；否則混搭 */
+  function classify(mins) {
+    var tot = 0, best = null, bestV = -1;
+    exercises.forEach(function (e) { var v = e.met * (mins[e.id] || 0); tot += v; if (v > bestV) { bestV = v; best = e.id; } });
+    if (tot <= 0) return null;
+    return (bestV / tot >= 0.6 && TYPES[best]) ? TYPES[best] : TYPES.mix;
+  }
+  SnackModelUI.classify = classify;
+
+  var cardCanvas = null, cardText = "";
+  function updateCardPrompt(hasItems) {
+    $("make-card").hidden = !(hasItems && state.weightOk);
+    $("cb-prompt").hidden = hasItems && state.weightOk;
+    $("card-result").hidden = true; /* 輸入改變後，舊的卡片不再顯示，避免數字不一致 */
+    $("card-status").textContent = "";
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    var lines = [], cur = "";
+    for (var i = 0; i < text.length; i++) {
+      var t = cur + text[i];
+      if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = text[i]; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function makeCard() {
+    var f = food(state.foodA), type = classify(state.minutes);
+    if (!type) return;
+    var items = exercises.map(function (e) { return { met: e.met, minutes: state.minutes[e.id], name: e.name }; })
+      .filter(function (x) { return x.minutes > 0; });
+    var kc = L(f, state.portion);
+    var r = M.comboProbability(kc, f.kcal_cv, P.person_cv, state.weight, items, jog.met);
+    var lines = [
+      "今晚的宵夜：" + f.name + "（" + PORTION_NAME[state.portion] + "）",
+      "運動：" + items.map(function (x) { return x.name + " " + x.minutes + " 分鐘"; }).join("＋"),
+      "相當於這份宵夜的機率：" + prob(r.p),
+      r.extraJogMinutes > 0 ? "再慢跑約 " + r.extraJogMinutes + " 分鐘，可達 90%" : "已達到 90%"
+    ];
+    if (state.foodB) {
+      var B = food(state.foodB), c = M.compare(L(f), L(B), f.kcal_cv, B.kcal_cv);
+      lines.push(c.heavier === "same" ? f.name + "和" + B.name + "熱量相同"
+        : (c.reliability >= THRESH ? (c.heavier === "A" ? f.name + "比" + B.name : B.name + "比" + f.name) + "熱量高（可靠度 " + prob(c.reliability) + "）"
+          : f.name + "和" + B.name + "其實分不太出來"));
+    }
+    cardText = "今晚的我是「" + type.name + "」：" + type.desc + "\n" + lines.join("\n") +
+      "\n（雞排要跑多久？宵夜熱量換算可以信多少｜結果為統計推估，僅供參考" + (D.meta.is_demo ? "；示範數據" : "") + "）";
+
+    var img = new Image();
+    img.onload = function () {
+      var W = 1080, H = 1350, cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var x = cv.getContext("2d"), font = css.getPropertyValue("--font");
+      x.fillStyle = "#1C1433"; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#2A1F4A"; x.beginPath(); x.roundRect(50, 50, W - 100, H - 100, 40); x.fill();
+      x.strokeStyle = "rgba(255,154,107,0.35)"; x.lineWidth = 3; x.stroke();
+      x.textAlign = "center";
+      x.fillStyle = "#B9ADD6"; x.font = "36px " + font; x.fillText("今晚的我是", W / 2, 150);
+      x.fillStyle = "#FF9A6B"; x.font = "bold 76px " + font; x.fillText("「" + type.name + "」", W / 2, 245);
+      x.save(); x.beginPath(); x.roundRect(W / 2 - 250, 285, 500, 500, 36); x.clip();
+      x.drawImage(img, W / 2 - 250, 285, 500, 500); x.restore();
+      x.fillStyle = "#B9ADD6"; x.font = "34px " + font; x.fillText(type.desc, W / 2, 845);
+      x.textAlign = "left"; x.fillStyle = "#F1ECFA"; x.font = "38px " + font;
+      var y = 925;
+      lines.forEach(function (ln) {
+        wrapLines(x, ln, W - 220).forEach(function (part) { x.fillText(part, 110, y); y += 56; });
+        y += 6;
+      });
+      x.fillStyle = "#B9ADD6"; x.font = "28px " + font;
+      x.fillText("結果為統計推估，僅供參考" + (D.meta.is_demo ? "（示範數據）" : ""), 110, H - 95);
+      x.textAlign = "right"; x.fillText("雞排要跑多久？", W - 110, H - 95);
+      cardCanvas = cv;
+      $("card-img").src = cv.toDataURL("image/png");
+      $("card-img").alt = "角色卡：" + cardText.replace(/\n/g, "；");
+      $("card-result").hidden = false;
+      $("card-status").textContent = "角色卡已產生。";
+    };
+    img.src = window.CHARACTER_IMAGES[type.key];
+  }
+
+  function copyCard() {
+    var done = function () { $("card-status").textContent = "已複製文字。"; };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(cardText).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = cardText; ta.setAttribute("readonly", ""); ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.append(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { $("card-status").textContent = "無法自動複製，請手動選取文字。"; }
+      ta.remove();
+    }
+  }
+
+  function downloadCard() {
+    if (!cardCanvas || !cardCanvas.toBlob) { $("card-status").textContent = "這個瀏覽器不支援下載圖片，請改用「複製文字」。"; return; }
+    cardCanvas.toBlob(function (blob) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "宵夜角色卡.png";
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      $("card-status").textContent = "已下載圖片。";
+    }, "image/png");
+  }
+
   /* ---------- 共用設定 ---------- */
   function renderAll() {
     renderCards($("snacks-a"), state.foodA, null, function (id) {
@@ -334,7 +487,11 @@
     (D.meta.is_demo ? "；目前為示範數據。" : "");
 
   buildExerciseRows();
+  renderMatrix();
   renderAll();
+  $("make-card").addEventListener("click", makeCard);
+  $("copy-card").addEventListener("click", copyCard);
+  $("download-card").addEventListener("click", downloadCard);
 
   /* 捲到區塊時淡入（減少動態效果時不啟用） */
   if (!REDUCED && "IntersectionObserver" in window) {

@@ -87,6 +87,11 @@
         <p class="chart-alt" id="chart1-alt"></p>
       </div>
     </div>
+    <details class="explain">
+      <summary>為什麼是範圍，不是一個數字？</summary>
+      <p>同一種宵夜，每次抽驗的熱量都不完全一樣，食藥署資料庫記錄了多次抽驗之間的差異。每個人運動時消耗的熱量也不同，同樣慢跑 30 分鐘，有人消耗得多、有人少。兩種差異合在一起，換算出的運動時間就是一個範圍。這裡顯示中間 90% 的範圍，以及最可能的數字。</p>
+      <p class="formula">中位數 T₀ = 熱量 ÷（MET × 體重）× 60；90% 範圍 = T₀ × exp(±1.645 × √(σ_f² + σ_p²))，σ_f、σ_p 分別由食物熱量與個人代謝的變異係數換算。</p>
+    </details>
   </article>
 
   <!-- ② -->
@@ -113,6 +118,11 @@
         <p class="sub" id="s2-hint"></p>
       </div>
     </div>
+    <details class="explain">
+      <summary>這個機率是怎麼算的？</summary>
+      <p>你的運動組合消耗多少熱量、這份宵夜實際有多少熱量，兩者都不是固定的數字。這裡計算的是「運動消耗 ≥ 宵夜熱量」的機率。運動量剛好等於單點換算時，機率只有 50%；想要達到 90%，運動量需要比單點換算再多一些。</p>
+      <p class="formula">P = Φ( ln(B₀ ÷ L) ÷ √(σ_p² + σ_f²) )，其中 B₀ = 體重 × Σ(MET × 小時)，L 是這份宵夜的熱量。</p>
+    </details>
   </article>
 
   <!-- ③ -->
@@ -143,6 +153,34 @@
         <p class="sub muted" id="s3-note"></p>
         <div class="chart-box" id="chart3-box" hidden><canvas id="chart3" aria-describedby="chart3-alt"></canvas></div>
         <p class="chart-alt" id="chart3-alt"></p>
+      </div>
+    </div>
+    <details class="explain">
+      <summary>為什麼體重不影響比較？什麼是臨界誤差？</summary>
+      <p>同一個人比較兩份宵夜時，體重和代謝快慢會同時放大或縮小兩邊的換算結果，所以互相抵消，只需要看兩份宵夜的熱量和誤差。臨界誤差是指：熱量誤差大到多少時，「A 比 B 熱量高」的可靠度會掉到 90% 以下。兩份熱量差越多，臨界誤差就越大。</p>
+      <p class="formula">P(A > B) = Φ( ln(L_A ÷ L_B) ÷ √(σ_A² + σ_B²) )；兩者誤差相同時，臨界 σ* = |ln(L_A ÷ L_B)| ÷ (√2 × 1.2816)，再換算成相對誤差 √(exp(σ*²) − 1)。</p>
+    </details>
+  </article>
+
+  <!-- 全品項比較矩陣（規格書 4.4） -->
+  <article class="card" id="matrix-card" aria-labelledby="mx-title">
+    <h3 id="mx-title">所有宵夜兩兩比較</h3>
+    <p class="sub muted">每一格是「左邊這一列的宵夜，比上方這一欄的宵夜熱量高」的可靠度，以資料估計的誤差計算。點一下格子，就會把這兩份帶進上面的 ① 和 ③。</p>
+    <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+    <p class="chart-alt" id="matrix-summary"></p>
+  </article>
+
+  <!-- 角色卡（規格書 4.6） -->
+  <article class="card" id="card-box" aria-labelledby="cb-title">
+    <h3 id="cb-title"><span class="num">④</span> 我的宵夜角色卡</h3>
+    <p class="sub" id="cb-prompt">在 ② 選好運動之後，就能產生你的角色卡。</p>
+    <button type="button" class="btn btn-primary" id="make-card" hidden>產生我的宵夜角色卡</button>
+    <div class="card-result" id="card-result" hidden>
+      <img id="card-img" alt="">
+      <div class="card-actions">
+        <button type="button" class="btn" id="copy-card">複製文字</button>
+        <button type="button" class="btn" id="download-card">下載圖片</button>
+        <p class="sub muted" id="card-status" role="status"></p>
       </div>
     </div>
   </article>
@@ -209,6 +247,7 @@
 
 <script src="assets/chart.umd.min.js"></script>
 <script src="assets/data.js"></script>
+<script src="assets/characters_b64.js"></script>
 <script src="assets/model.js"></script>
 <script src="assets/app.js"></script>
 </body>
