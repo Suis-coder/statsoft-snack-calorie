@@ -22,12 +22,32 @@
   var pct = function (p) { return Math.round(p * 100) + "%"; };
   /* 機率顯示：避免把極小或極大的機率寫成 0% 或 100%，以免誇大確定性 */
   var prob = function (p) {
-    if (p > 0 && p < 0.005) return "不到 1%";
-    if (p > 0.995 && p < 1) return "超過 99%";
+    /* 計算值不論多接近 0 或 1 都不寫成 0%／100%；只有數學上確定的情況由呼叫端直接寫 100% */
+    if (p < 0.005) return "不到 1%";
+    if (p > 0.995) return "超過 99%";
     return pct(p);
   };
   var food = function (id) { return foods.filter(function (f) { return f.id === id; })[0]; };
   var jog = exercises.filter(function (e) { return e.id === "jog"; })[0];
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* 數字滾動（0.3 秒）：文字中的數字從舊值滾到新值；減少動態效果時直接顯示 */
+  function setNumbers(el, text) {
+    var toks = text.split(/(\d+)/), nums = [];
+    for (var i = 1; i < toks.length; i += 2) nums.push(Number(toks[i]));
+    var prev = el._nums;
+    el._nums = nums;
+    if (REDUCED || !prev || prev.length !== nums.length || !nums.length) { el.textContent = text; return; }
+    var t0 = performance.now();
+    cancelAnimationFrame(el._raf);
+    (function frame(now) {
+      var k = Math.min(1, (now - t0) / 300), e = 1 - Math.pow(1 - k, 3), out = "";
+      for (var j = 0; j < toks.length; j++) {
+        out += j % 2 ? Math.round(prev[(j - 1) / 2] + (nums[(j - 1) / 2] - prev[(j - 1) / 2]) * e) : toks[j];
+      }
+      el.textContent = out;
+      if (k < 1) el._raf = requestAnimationFrame(frame);
+    })(t0);
+  }
   function L(f, portion) { return M.kcal(f, P.portion_multipliers[portion || "medium"]); }
 
   /* ---------- 共用：圖卡 ---------- */
@@ -79,7 +99,8 @@
     $("assumed-a").hidden = !f.portion_assumed;
     if (!state.weightOk) {
       $("s1-headline").textContent = "請先輸入有效的體重。";
-      $("s1-point").textContent = ""; return;
+      $("s1-point").textContent = ""; $("s1-big").textContent = "—";
+      $("s1-big")._nums = null; $("s1-big-sub").textContent = ""; return;
     }
     var kc = L(f, state.portion), pname = PORTION_NAME[state.portion];
     var rows = exercises.map(function (e) {
@@ -90,6 +111,8 @@
     $("s1-headline").innerHTML = "一份" + pname + f.name + "，慢跑大約 <strong>" + r0(j.lo) + "–" + r0(j.hi) +
       " 分鐘</strong>，最可能是 <strong>" + r0(j.median) + " 分鐘</strong>。";
     $("s1-point").textContent = "常見的單點換算只會告訴你 " + r0(j.point) + " 分鐘。";
+    setNumbers($("s1-big"), r0(j.lo) + "–" + r0(j.hi));
+    $("s1-big-sub").textContent = "最可能 " + r0(j.median) + " 分鐘";
     $("chart1-alt").textContent = "圖表文字說明：" + rows.map(function (x) {
       return x.e.name + " " + r0(x.r.lo) + "–" + r0(x.r.hi) + " 分鐘（最可能 " + r0(x.r.median) + "）";
     }).join("；") + "。";
@@ -160,7 +183,9 @@
       .filter(function (x) { return x.minutes > 0; });
     if (!items.length || !state.weightOk) {
       $("s2-headline").textContent = state.weightOk ? "請選擇至少一種運動" : "請先輸入有效的體重。";
-      $("s2-bar").hidden = true; $("s2-hint").textContent = ""; return;
+      $("s2-bar").hidden = true; $("s2-hint").textContent = "";
+      $("s2-big").textContent = "—"; $("s2-big")._nums = null;
+      $("s2-bubble").textContent = "選你今晚想做的運動，加加減減看看機率怎麼變。"; return;
     }
     var kc = L(f, state.portion);
     var r = M.comboProbability(kc, f.kcal_cv, P.person_cv, state.weight, items, jog.met);
@@ -168,6 +193,9 @@
     $("s2-headline").innerHTML = desc + "，相當於一份" + PORTION_NAME[state.portion] + f.name +
       "熱量的機率" + (prob(r.p).length > 4 ? "" : "約") + " <strong>" + prob(r.p) + "</strong>。";
     $("s2-bar").hidden = false;
+    setNumbers($("s2-big"), prob(r.p));
+    $("s2-bubble").textContent = r.p >= THRESH ? "這個運動量，相當於這份宵夜的機率很高！"
+      : "機率會隨運動時間慢慢變化，結果只是參考喔。";
     $("s2-fill").style.width = Math.max(0, Math.min(100, r.p * 100)) + "%";
     $("s2-bar").setAttribute("aria-label", "機率 " + prob(r.p) + "，參考線在 90%");
     $("s2-hint").innerHTML = r.extraJogMinutes > 0
@@ -183,7 +211,9 @@
     if (!hasB) {
       $("s3-headline").textContent = "選一份宵夜來比較。";
       $("s3-critical").textContent = ""; $("s3-note").textContent = "";
-      $("chart3-box").hidden = true; $("chart3-alt").textContent = ""; return;
+      $("chart3-box").hidden = true; $("chart3-alt").textContent = "";
+      $("s3-big").textContent = "—"; $("s3-big")._nums = null;
+      $("s3-bubble").textContent = "選一份宵夜，兩份比一比！"; return;
     }
     var A = food(state.foodA), B = food(state.foodB);
     var LA = L(A), LB = L(B);
@@ -200,6 +230,9 @@
       $("s3-headline").innerHTML = A.name + "和" + B.name + "<strong>其實分不太出來</strong>，可靠度只有 <strong>" +
         pct(c.reliability) + "</strong>。";
     }
+    setNumbers($("s3-big"), state.commonCv === 0 && c.heavier !== "same" ? "100%" : prob(c.reliability));
+    $("s3-bubble").textContent = c.heavier === "same" ? "熱量一樣，完全分不出來。"
+      : (c.reliability >= THRESH ? "差距夠大，可以放心比較！" : "這兩份太接近了，一點誤差就分不出來。");
     $("s3-critical").innerHTML = c.heavier === "same" ? "" :
       "熱量誤差要超過約 <strong>" + pct(c.criticalCv) + "</strong>，這個比較才會變得不可靠。";
     $("s3-note").textContent = "比較兩份宵夜時，體重和個人代謝差異會互相抵消，所以這一段不受體重影響。";
@@ -302,4 +335,12 @@
 
   buildExerciseRows();
   renderAll();
+
+  /* 捲到區塊時淡入（減少動態效果時不啟用） */
+  if (!REDUCED && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".step, .section > h2").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
 })();

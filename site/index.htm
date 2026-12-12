@@ -67,50 +67,84 @@
   <!-- ① -->
   <article class="step card" id="step1" aria-labelledby="s1-title">
     <h3 id="s1-title"><span class="num">①</span> 選一份宵夜：相當於多少運動？</h3>
-    <div class="snack-grid" id="snacks-a" role="radiogroup" aria-label="選擇宵夜"></div>
-    <p class="assumed" id="assumed-a" hidden>此品項份量為假設值</p>
-    <div class="result" aria-live="polite">
-      <p class="headline" id="s1-headline"></p>
-      <p class="sub" id="s1-point"></p>
+    <div class="step-grid">
+      <div class="step-input">
+        <div class="snack-grid" id="snacks-a" role="radiogroup" aria-label="選擇宵夜"></div>
+        <p class="assumed" id="assumed-a" hidden>此品項份量為假設值</p>
+
+        <figure class="guide"><img src="assets/characters/base.jpg" alt="">
+          <figcaption class="bubble" id="s1-bubble">同一份宵夜，換成運動是一個範圍，不是一個固定數字喔。</figcaption></figure>
+      </div>
+      <div class="step-output" aria-live="polite">
+        <div class="tile">
+          <div class="tile-value" id="s1-big">—</div>
+          <div class="tile-unit">分鐘（慢跑，90% 範圍）</div>
+          <div class="tile-sub" id="s1-big-sub"></div>
+        </div>
+        <p class="headline" id="s1-headline"></p>
+        <p class="sub" id="s1-point"></p>
+        <div class="chart-box"><canvas id="chart1" aria-describedby="chart1-alt"></canvas></div>
+        <p class="chart-alt" id="chart1-alt"></p>
+      </div>
     </div>
-    <div class="chart-box"><canvas id="chart1" aria-describedby="chart1-alt"></canvas></div>
-    <p class="chart-alt" id="chart1-alt"></p>
   </article>
 
   <!-- ② -->
   <article class="step card" id="step2" aria-labelledby="s2-title">
     <h3 id="s2-title"><span class="num">②</span> 你的運動組合，相當於這份宵夜嗎？</h3>
-    <div class="ex-list" id="ex-list"></div>
-    <p class="error" id="ex-err" role="alert"></p>
-    <div class="result" aria-live="polite">
-      <p class="headline" id="s2-headline"></p>
-      <div class="pbar" id="s2-bar" hidden>
-        <div class="pbar-fill" id="s2-fill"></div>
-        <div class="pbar-mark" style="left:90%"><span>90%</span></div>
+    <div class="step-grid">
+      <div class="step-input">
+        <div class="ex-list" id="ex-list"></div>
+        <p class="error" id="ex-err" role="alert"></p>
+
+        <figure class="guide"><img src="assets/characters/jog.jpg" alt="">
+          <figcaption class="bubble" id="s2-bubble">選你今晚想做的運動，加加減減看看機率怎麼變。</figcaption></figure>
       </div>
-      <p class="sub" id="s2-hint"></p>
+      <div class="step-output" aria-live="polite">
+        <div class="tile">
+          <div class="tile-value" id="s2-big">—</div>
+          <div class="tile-unit">相當於這份宵夜的機率</div>
+        </div>
+        <p class="headline" id="s2-headline"></p>
+        <div class="pbar" id="s2-bar" hidden>
+          <div class="pbar-fill" id="s2-fill"></div>
+          <div class="pbar-mark" style="left:90%"><span>90%</span></div>
+        </div>
+        <p class="sub" id="s2-hint"></p>
+      </div>
     </div>
   </article>
 
   <!-- ③ -->
   <article class="step card" id="step3" aria-labelledby="s3-title">
     <h3 id="s3-title"><span class="num">③</span> 跟另一份宵夜比，哪個比較「重」？</h3>
-    <div class="snack-grid" id="snacks-b" role="radiogroup" aria-label="選擇要比較的宵夜"></div>
-    <div class="result" aria-live="polite">
-      <p class="headline" id="s3-headline"></p>
-      <p class="sub" id="s3-critical"></p>
-      <p class="sub muted" id="s3-note"></p>
-    </div>
-    <div class="slider-box" id="slider-box" hidden>
-      <label for="err-slider" id="slider-label">熱量誤差</label>
-      <div class="slider-wrap">
-        <input type="range" id="err-slider" min="0" max="40" step="1" value="20" aria-describedby="slider-label">
-        <div class="slider-mark" id="crit-mark"><span>超過這裡就分不出來</span></div>
+    <div class="step-grid">
+      <div class="step-input">
+        <div class="snack-grid" id="snacks-b" role="radiogroup" aria-label="選擇要比較的宵夜"></div>
+        <div class="slider-box" id="slider-box" hidden>
+          <label for="err-slider" id="slider-label">熱量誤差</label>
+          <div class="slider-wrap">
+            <input type="range" id="err-slider" min="0" max="40" step="1" value="20" aria-describedby="slider-label">
+            <div class="slider-mark" id="crit-mark"><span>超過這裡就分不出來</span></div>
+          </div>
+          <button type="button" class="btn" id="slider-reset">回到資料估計值</button>
+        </div>
+
+        <figure class="guide"><img src="assets/characters/badminton.jpg" alt="">
+          <figcaption class="bubble" id="s3-bubble">兩份比一比！拖拖看誤差滑桿。</figcaption></figure>
       </div>
-      <button type="button" class="btn" id="slider-reset">回到資料估計值</button>
+      <div class="step-output" aria-live="polite">
+        <div class="tile">
+          <div class="tile-value" id="s3-big">—</div>
+          <div class="tile-unit">判斷的可靠度</div>
+        </div>
+        <p class="headline" id="s3-headline"></p>
+        <p class="sub" id="s3-critical"></p>
+        <p class="sub muted" id="s3-note"></p>
+        <div class="chart-box" id="chart3-box" hidden><canvas id="chart3" aria-describedby="chart3-alt"></canvas></div>
+        <p class="chart-alt" id="chart3-alt"></p>
+      </div>
     </div>
-    <div class="chart-box" id="chart3-box" hidden><canvas id="chart3" aria-describedby="chart3-alt"></canvas></div>
-    <p class="chart-alt" id="chart3-alt"></p>
   </article>
 
   <p class="disclaimer">本工具的結果是根據公開資料和統計模型推估的範圍，只供參考，不是醫療或營養建議。偶爾吃一份宵夜，不需要刻意用運動補償。</p>
