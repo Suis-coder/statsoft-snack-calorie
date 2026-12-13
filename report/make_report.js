@@ -1,0 +1,153 @@
+// 期末報告骨架（Word）。組員 A 負責章節為 AI 初稿；組員 B 章節與所有數據處為待填（黃色標示）。
+const fs = require("fs");
+const {
+  Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell,
+  WidthType, ShadingType, BorderStyle, LevelFormat, PageNumber, Footer, Header,
+} = require("docx");
+
+const FONT = { ascii: "Calibri", hAnsi: "Calibri", eastAsia: "Microsoft JhengHei" };
+const t = (text, o = {}) => new TextRun({ text, font: FONT, size: 24, ...o });
+const todo = (text) => new TextRun({ text: "【待填】" + text, font: FONT, size: 24, highlight: "yellow" });
+const draft = (text) => new TextRun({ text: "【AI 初稿，組員 A 修改】" + text, font: FONT, size: 20, color: "8A5A00", italics: true });
+const P = (runs, o = {}) => new Paragraph({ children: Array.isArray(runs) ? runs : [t(runs)], spacing: { after: 120, line: 360 }, ...o });
+const H1 = (s) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: s, font: FONT })] });
+const H2 = (s) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: s, font: FONT })] });
+const B = (runs) => new Paragraph({ numbering: { reference: "bul", level: 0 }, children: Array.isArray(runs) ? runs : [t(runs)], spacing: { after: 60, line: 340 } });
+const cap = (s) => new Paragraph({ alignment: AlignmentType.CENTER, children: [t(s, { size: 20, bold: true })], spacing: { before: 60, after: 160 } });
+
+const W = 9026; // A4 內容寬度（左右邊界各 1 吋）
+const border = { style: BorderStyle.SINGLE, size: 4, color: "999999" };
+function table(headers, rows, widths) {
+  const cell = (txt, w, head) => new TableCell({
+    width: { size: w, type: WidthType.DXA },
+    borders: { top: border, bottom: border, left: border, right: border },
+    shading: head ? { type: ShadingType.CLEAR, fill: "EDE7F6", color: "auto" } : undefined,
+    margins: { top: 60, bottom: 60, left: 100, right: 100 },
+    children: [new Paragraph({ children: Array.isArray(txt) ? txt : [t(txt, { size: 21, bold: !!head })] })],
+  });
+  return new Table({
+    width: { size: W, type: WidthType.DXA }, columnWidths: widths,
+    rows: [new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, widths[i], true)) }),
+      ...rows.map((r) => new TableRow({ children: r.map((c, i) => cell(c, widths[i], false)) }))],
+  });
+}
+
+const children = [
+  // 封面資訊
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, after: 200 },
+    children: [new TextRun({ text: "雞排要跑多久？", font: FONT, size: 44, bold: true })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 },
+    children: [new TextRun({ text: "宵夜熱量換算可以信多少", font: FONT, size: 36, bold: true })] }),
+  P([t("115-1 程式設計與統計軟體 期末專題｜組別 "), todo("G__")], { alignment: AlignmentType.CENTER }),
+  P([t("成員："), todo("姓名、學號")], { alignment: AlignmentType.CENTER }),
+  P([t("成果網站、GitHub repo 與影片連結："), todo("交件版本確定後填入")], { alignment: AlignmentType.CENTER }),
+
+  H1("摘要"),
+  P([todo("真實結果出來後由 AI 撰寫初稿、組員 A 修改，與網站摘要共用。內容：使用者與痛點、方法、主要發現（附數字）、限制。")]),
+
+  H1("1  動機與問題"),
+  P([draft("")]),
+  P("網路上常把食物熱量換算成運動時間，例如「一份炸雞排要慢跑 86 分鐘」。這種「運動熱量當量」（Physical Activity Calorie Equivalent, PACE）甚至被提議印在食品標示上。Daley 等人（2020）的統合分析發現，菜單附上 PACE 標示時，每餐被選擇的熱量平均約少 65 大卡；但 Seyedhamzeh 等人（2018）的統合分析則認為，以分鐘表示的 PACE 標示與只標熱量相比，並沒有顯著減少點餐熱量。"),
+  P("不論效果如何，這類換算幾乎都只給一個數字，忽略了兩種不確定性：同一種食物每次的熱量並不相同（Urban 等人在 2011 年實測 269 項餐廳餐點，整體平均與標示接近，但有 19% 的餐點比標示多出 100 大卡以上），以及每個人運動時的消耗也不同。單一數字因此可能給人過度精確的印象。"),
+  P("本專題提出兩個問題："),
+  B("一份宵夜相當於多少運動？考慮食物熱量與個人代謝的不確定性後，答案應該是一個範圍，範圍有多大？"),
+  B("兩份宵夜的比較可不可靠？「A 比 B 需要更多運動」這個判斷，在多大的熱量誤差內仍然成立？"),
+  P("基準方法是常見的單點換算（只用標示熱量、不考慮誤差）；主要指標是運動分鐘數的 90% 範圍、兩兩比較的可靠度，以及使可靠度掉到 90% 以下的「臨界誤差」。"),
+
+  H1("2  資料"),
+  P([t("負責：組員 B。", { bold: true }), todo("依 docs/handbook_data_analysis.md 步驟 1–3 撰寫。")]),
+  B([t("食藥署「食品營養成分資料集」：下載日期、選入品項與篩選規則（三大營養素樣本數 ≥ 2）、"), todo("選入的品項與理由")]),
+  B([t("熱量 CV 的計算：由三大營養素標準差推算（假設彼此獨立）；只有 1 個樣本時借用同類平均 CV；"), todo("一致性檢查結果")]),
+  B([t("每份克數：食藥署「每單位重」或自訂標準份（小、中、大＝0.75、1.00、1.25 倍）；"), todo("各品項來源")]),
+  B([t("2024 Adult Compendium：四種運動的 MET 值與代碼；"), todo("查詢日期與數值")]),
+  B("個人代謝差異：Byrne 等人（2005）安靜能量消耗 0.84 ± 0.16 kcal/kg/h，CV 約 19%。"),
+  cap("表 1　資料來源、用途與授權【待填】"),
+
+  H1("3  方法與假設"),
+  P([t("負責：組員 B。", { bold: true }), todo("撰寫以下內容，並附公式推導。")]),
+  B("誤差模型：實際熱量＝標示熱量 × exp(σ_f Z)；運動消耗＝MET × 體重 × 時間 × exp(σ_p Z)；σ＝√ln(1＋CV²)。"),
+  B("問題一的精確解：運動時間為對數常態，90% 範圍＝T₀ × exp(±1.645 √(σ_f² ＋ σ_p²))。"),
+  B("關鍵推導：同一人比較兩份宵夜時，個人代謝倍率同時出現在兩邊而抵消，因此 P(A＞B)＝Φ(ln(L_A／L_B)／√(σ_A²＋σ_B²))，與體重無關。"),
+  B("臨界誤差：σ*＝|ln(L_A／L_B)|／(√2 × 1.2816)，並換算成相對誤差 √(exp(σ*²)−1)。"),
+  B([t("R 與 Python 分工：Python 處理資料與模擬，R 依公式獨立實作並繪圖；"), todo("兩者比對結果")]),
+
+  H1("4  系統設計"),
+  P([draft("")]),
+  P("成果以單一網頁呈現，必須在解壓縮後直接開啟、不需網路也能使用。資料流程如下："),
+  B("組員 B 產出的 CSV（食物、運動）與參數檔，經 python/06_make_datajs.py 轉成網頁用的 data.js。瀏覽器以本機檔案開啟網頁時不允許讀取 CSV 或 JSON，因此資料改以 JavaScript 檔載入。"),
+  B("所有計算集中在 model.js，只使用第 3 章的精確公式，不在瀏覽器中跑模擬；畫面邏輯在 app.js。"),
+  B("圖表使用 Chart.js 4.6.3（MIT 授權），套件檔放在網站資料夾中，不連外部網路。"),
+  cap("圖 1　系統流程：CSV → data.js → 網頁【待放圖】"),
+  P("網頁以一條「故事線」引導使用者：① 選一份宵夜，看慢跑等四種運動的分鐘數範圍；② 自選運動組合，看它「相當於這份宵夜」的機率，以及達到 90% 還需慢跑幾分鐘；③ 選第二份宵夜比較，並可拖動誤差滑桿，觀察可靠度如何隨誤差下降；④ 依運動組合產生角色卡。另有全品項比較矩陣，以及每段的展開解說。"),
+  P("設計上的取捨："),
+  B("機率不寫成 0% 或 100%，而是「不到 1%」「超過 99%」，避免誇大確定性；只有誤差為 0 時才寫 100%。"),
+  B("角色卡只依運動方式分類（例如穩健快走派），不評價飲食或體型；結果標示為統計推估，非醫療建議。"),
+  B("體重只在瀏覽器中計算，不儲存、不上傳。"),
+  B("比較矩陣採兩段配色，使所有格子的文字對比度至少 5.45:1。"),
+  cap("圖 2　網站畫面【待放截圖】"),
+
+  H1("5  結果"),
+  P([t("負責：組員 B。", { bold: true }), todo("真實資料完成後撰寫。")]),
+  B([todo("問題一：各宵夜慢跑分鐘數的 90% 範圍與單點換算的差距（圖 3）")]),
+  B([todo("問題二：所有兩兩比較的可靠度（圖 4 比較矩陣）；可靠度 ≥ 90% 的比例")]),
+  B([todo("臨界誤差圖（圖 5），標出資料估計的 CV 範圍")]),
+  B([todo("2–3 組代表性比較的解讀")]),
+
+  H1("6  測試與 AI 驗證"),
+  P([draft("數字為示範資料階段的結果，真實資料交接後更新。")]),
+  P("數字的正確性以三層互相獨立的方式驗證："),
+  table(["層次", "方法", "結果"], [
+    ["公式", "精確公式與 40 萬次蒙地卡羅模擬比較", "最大差距 0.06 個百分點"],
+    ["語言", "Python 與 R 依公式各自實作", [todo("組員 B 補上")]],
+    ["畫面", "瀏覽器自動點擊所有組合，畫面數字與 Python 獨立計算比對", "608 項，0 項不符"],
+  ], [1500, 4826, 2700]),
+  cap("表 2　三層驗證"),
+  P("「測試通過」不代表程式正確，也可能是測試寫錯，因此另做突變測試：故意把網頁公式的係數 1.645 改成 1.60，比對測試抓到 127 項不符，證明測試確實有效。"),
+  P("自動測試全部通過後，組員 A 實際操作網站仍發現三個問題，例如還沒選第二份宵夜時誤差滑桿就提早出現。原因是自動測試與程式出自同一個 AI，帶著相同的假設；修正後都已補進自動測試。AI 自行查核另修正了八個問題，包括極端機率被顯示成 100%、比較矩陣的顏色對比不足等。"),
+  P("我們把數值核對的流程整理成一個 AI skill（skills/web-sim-crosscheck），並做了兩次使用：一次為正常情境；另一次模擬 CSV 已更新但網頁資料沒有重新產生，技能在第 2 步就停止並指出是哪一筆資料不一致，而不是只回報 64 項數字對不上。"),
+  P([t("AI 協作方面，研究問題的轉向、規格書 12 項決定中有 8 項未照 AI 建議，以及上述手動測試，都記錄在 docs/ai-log/。"), todo("組員 B 的 AI 使用與 T01–T06 結果")]),
+
+  H1("7  限制與反思"),
+  P([draft("")]),
+  B("每份克數部分為假設值，不同店家份量差異可能大於我們的設定。"),
+  B("食藥署部分品項樣本數小，CV 本身的估計不穩定。"),
+  B("MET 是族群平均；個人差異以一篇文獻的安靜代謝資料近似，未必能代表運動中的差異。"),
+  B("本工具的結果只供參考，不是醫療或營養建議。"),
+  B([todo("兩人各自的 AI 協作反思（各 2–3 句）")]),
+
+  H1("8  分工"),
+  table(["成員", "負責項目", "審查人"], [
+    [[todo("組員 A 姓名")], "規格書、網站（vibe coding）、README、AI 協作文件、AI skill、簡報；報告第 1、4、6、8 章", "組員 B"],
+    [[todo("組員 B 姓名")], "資料處理（Python）、模擬與圖表（Python＋R）、資料字典、測試 T01–T06；報告第 2、3、5 章", "組員 A"],
+  ], [2000, 5526, 1500]),
+  cap("表 3　分工"),
+
+  H1("參考資料"),
+  P("Byrne, N. M., Hills, A. P., Hunter, G. R., Weinsier, R. L., & Schutz, Y. (2005). Metabolic equivalent: One size does not fit all. Journal of Applied Physiology, 99(3), 1112–1119."),
+  P("Daley, A. J., McGee, E., Bayliss, S., Coombe, A., & Parretti, H. M. (2020). Effects of physical activity calorie equivalent food labelling to reduce food selection and consumption: Systematic review and meta-analysis of randomised controlled studies. Journal of Epidemiology and Community Health, 74(3), 269–275."),
+  P("Seyedhamzeh, S., Bagheri, M., Keshtkar, A. A., Qorbani, M., & Viera, A. J. (2018). Physical activity equivalent labeling vs. calorie labeling: A systematic review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity, 15, 88."),
+  P("Urban, L. E., et al. (2011). Accuracy of stated energy contents of restaurant foods. JAMA, 306(3), 287–293."),
+  P([t("衛生福利部食品藥物管理署。食品營養成分資料集。政府資料開放平臺，資料集 8543。"), todo("下載日期")]),
+  P([t("2024 Adult Compendium of Physical Activities。"), todo("網址與查詢日期")]),
+];
+
+const doc = new Document({
+  styles: {
+    default: { document: { run: { font: FONT, size: 24 } } },
+    paragraphStyles: [
+      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true,
+        run: { font: FONT, size: 32, bold: true, color: "3A2A6B" }, paragraph: { spacing: { before: 360, after: 160 }, keepNext: true, outlineLevel: 0 } },
+      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true,
+        run: { font: FONT, size: 26, bold: true }, paragraph: { spacing: { before: 240, after: 120 }, keepNext: true, outlineLevel: 1 } },
+    ],
+  },
+  numbering: { config: [{ reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
+    style: { paragraph: { indent: { left: 480, hanging: 280 } } } }] }] },
+  sections: [{
+    properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
+    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [t("雞排要跑多久？宵夜熱量換算可以信多少", { size: 18, color: "888888" })] })] }) },
+    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 18 })] })] }) },
+    children,
+  }],
+});
+Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(process.argv[2] || "report.docx", buf); console.log("ok"); });
