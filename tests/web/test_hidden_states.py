@@ -1,11 +1,15 @@
 """W05／W15 補充：未選第二份宵夜時，隱藏的元件必須真的看不見。
 執行：python tests/web/test_hidden_states.py（需要 playwright 與 Chrome）"""
+import sys
 from pathlib import Path
 import asyncio
 from playwright.async_api import async_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from browser import launch_kwargs  # noqa: E402
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = await p.chromium.launch(**launch_kwargs())
         pg = await b.new_page(viewport={"width":1366,"height":900})
         await pg.goto((Path(__file__).resolve().parents[2] / "site/index.htm").as_uri()); await pg.wait_for_timeout(400)
         # 檢查所有帶 hidden 屬性的元素是否真的看不見

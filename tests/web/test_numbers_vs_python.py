@@ -15,6 +15,9 @@ from itertools import permutations
 from pathlib import Path
 
 from playwright.async_api import async_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from browser import launch_kwargs  # noqa: E402
 from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,7 +51,7 @@ def near(a, b, tol=1):
 async def main():
     fails, checks = [], 0
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        br = await pw.chromium.launch(**launch_kwargs())
         pg = await br.new_page(viewport={"width": 1366, "height": 900})
         await pg.emulate_media(reduced_motion="reduce")  # 關閉數字滾動，直接讀最終值
         await pg.goto((ROOT / "site/index.htm").as_uri())

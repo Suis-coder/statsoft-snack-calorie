@@ -2,8 +2,8 @@
 window.SNACK_DATA = {
   "meta": {
     "is_demo": true,
-    "generated_at": "2026-12-12",
-    "source_commit": "4975447",
+    "generated_at": "2026-12-13",
+    "source_commit": "168cb04",
     "sources": [
       "食藥署食品營養成分資料集",
       "2024 Adult Compendium of Physical Activities",

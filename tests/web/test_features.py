@@ -9,6 +9,9 @@ from pathlib import Path
 from PIL import Image
 from playwright.async_api import async_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from browser import launch_kwargs  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path("/tmp/web_test_out"); OUT.mkdir(exist_ok=True)
 fails = []
@@ -18,7 +21,7 @@ def check(name, cond, info=""):
 
 async def main():
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        br = await pw.chromium.launch(**launch_kwargs())
         ctx = await br.new_context(viewport={"width": 1366, "height": 900}, offline=True, accept_downloads=True)
         pg = await ctx.new_page()
         errs = []
