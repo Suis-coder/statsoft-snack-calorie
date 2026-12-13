@@ -1,67 +1,141 @@
-# 宵夜熱量換算的比較可靠度分析
+# 雞排要跑多久？宵夜熱量換算可以信多少
 
 115-1 程式設計與統計軟體 期末專題（組別：G__）
 
+> **協作規則**：本專案所有內容都要**先討論、由 AI 提出選項、人決定後才動手**，一切依架構進行，不隨意更動。使用任何 AI 工具時，請先把這條規則告訴它（Claude 系列的 agent 工具會自動讀取 `CLAUDE.md`）。
+
 ## 專題問題
 
-在食品熱量存在不確定性的情況下，兩種宵夜的運動換算比較（「A 比 B 需要更多運動」），
-誤差要大到多少才會變得不可靠？以食藥署資料推估的實際誤差範圍來看，有多少比較仍然可靠？
+一份宵夜相當於多少運動，網路上常給一個數字（例如「炸雞排＝慢跑 86 分鐘」）。我們問兩個問題：
+
+1. **一份宵夜相當於多少運動？** 考慮食物熱量與個人代謝的不確定性後，答案是一個範圍。
+2. **兩份宵夜的比較可不可靠？** 「A 比 B 需要更多運動」這個判斷，在多大的熱量誤差內仍成立（臨界誤差）？
 
 - **基準方法**：單點換算（只用標示熱量，不考慮誤差）
-- **指標**：每組比較的臨界誤差、實際誤差範圍內仍可靠的比較比例
-- **驗證**：模擬 vs. 理論公式；Python 與 R 獨立實作交叉驗證
+- **指標**：運動分鐘數的 90% 範圍、兩兩比較的可靠度與臨界誤差
+- **驗證**：精確公式 vs. 蒙地卡羅模擬；Python 與 R 獨立實作交叉驗證；網站畫面數字自動比對
+
+## 目前狀態（2026-12-13）
+
+| 項目 | 狀態 |
+|---|---|
+| 網站（互動三段＋比較矩陣＋角色卡） | 完成，使用**示範資料** |
+| 真實資料（組員 B） | 進行中，預計 12/15 交接 |
+| 宵夜圖示（Gemini） | 等品項確定 |
+| 報告、簡報、影片 | 大綱完成（`docs/outline_report_slides_video.md`） |
 
 ## 成員與分工
 
 | 成員 | 負責項目 | 審查人 |
 |---|---|---|
-| | 問題與統計設計 | |
-| | 資料取得與清理 | |
-| | 模擬、測試與 AI 協作 | |
-| | 網站、報告與簡報 | |
+| 組員 A：＿＿＿ | 規格書、網站（vibe coding）、README、AI 協作文件、AI skill、簡報 | 組員 B |
+| 組員 B：＿＿＿ | 資料處理（Python）、模擬與圖表（Python＋R）、資料字典、測試 T01–T06 | 組員 A |
 
 ## 資料來源與授權
 
-| 資料 | 提供者 | 取得方式 / 日期 | 授權 |
+| 資料 | 提供者 | 取得方式／日期 | 授權 |
 |---|---|---|---|
-| 食品營養成分資料集 | 衛生福利部食品藥物管理署 | data.gov.tw/dataset/8543，下載日期：____ | 政府資料開放授權條款-第1版 |
-| 連鎖店營養成分表 | 各業者官網 | 網址與擷取日期：____ | 待確認 |
-| Adult Compendium of Physical Activities | Compendium 研究團隊 | ____ | 待確認 |
+| 食品營養成分資料集 | 衛生福利部食品藥物管理署 | data.gov.tw 資料集 8543，下載日期：＿＿＿ | 政府資料開放授權條款-第1版 |
+| 2024 Adult Compendium of Physical Activities | Compendium 研究團隊 | 官方網站，查詢日期：＿＿＿ | 依官網條款，引用出處 |
+| 個人代謝差異參數 | Byrne et al. (2005) | 期刊論文 | 引用 |
+| Chart.js 4.6.3 | Chart.js 貢獻者 | npm | MIT（`site/assets/licenses/`） |
+| 角色與插圖 | 組員 A 以 Google Gemini 生成 | 紀錄見 `docs/ai-log/03_gemini_art.md` | 【待查核 Gemini 使用條款】 |
 
 參考文獻：
-- Urban LE, et al. (2011). Accuracy of stated energy contents of restaurant foods. *JAMA*, 306(3), 287–293.
+
 - Byrne NM, et al. (2005). Metabolic equivalent: one size does not fit all. *J Appl Physiol*, 99(3), 1112–1119.
+- Urban LE, et al. (2011). Accuracy of stated energy contents of restaurant foods. *JAMA*, 306(3), 287–293.
+
+## 環境
+
+本專案在以下版本測試過（其他相近版本通常也可以）：
+
+| 工具 | 版本 | 用途 |
+|---|---|---|
+| Python | 3.13 | 資料處理、模擬、網站資料產生、測試 |
+| R | 4.3 | 獨立實作模擬、圖表（套件版本以 `renv.lock` 為準） |
+| Node.js | 22 | 網站計算模組的單元測試 |
+| Playwright（Python） | 1.63 | 以瀏覽器自動測試網站 |
+| 瀏覽器 | Chrome 最新版 | 開啟網站 |
+
+安裝：
+
+```bash
+pip install -r requirements.txt
+pip install playwright           # 只有要跑網站自動測試時才需要
+playwright install chromium      # 電腦沒有 Chrome 時才需要
+```
+
+R 套件：在 R 中執行 `renv::restore()`。
+
+## 執行順序
+
+```bash
+# 1. 資料處理與模擬（組員 B，依 docs/handbook_data_analysis.md）
+python python/01_inspect.py
+python python/02_foods.py
+python python/04_simulate.py
+Rscript R/05_simulate_plot.R
+
+# 2. 產生網站資料（真實資料不加 --demo）
+python python/06_make_datajs.py
+python python/07_make_character_b64.py
+
+# 3. 核對網站數字（AI skill，見 skills/web-sim-crosscheck/SKILL.md）
+python skills/web-sim-crosscheck/run_check.py --real
+```
+
+亂數種子：20261128。Python 與 R 的亂數序列不同，比對的是結果是否在模擬誤差內一致。
+
+## 最小範例
+
+1. 下載成果包並**完整解壓縮**（不要在壓縮檔裡直接開啟）。
+2. 打開解壓縮後的資料夾，雙擊 `index.htm`。不需要網路。
+3. 在「① 選一份宵夜」點「炸雞排」，右側會顯示慢跑分鐘數的 90% 範圍。
+
+也可以用示範資料跑一次核對：`python skills/web-sim-crosscheck/run_check.py`，應顯示「全部通過」。
+
+## 測試
+
+| 指令 | 內容 |
+|---|---|
+| `node tests/web/test_model.js` | 計算模組單元測試 |
+| `python tests/web/check_vs_simulation.py` | 精確公式 vs. 蒙地卡羅模擬 |
+| `python tests/web/test_numbers_vs_python.py` | 網站畫面數字 vs. Python 獨立計算（608 項） |
+| `python tests/web/test_hidden_states.py` | 未選擇時應隱藏的元件 |
+| `python tests/web/test_features.py` | 比較矩陣、角色分類、角色卡下載 |
+
+結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T06 見 `tests/test_log.md`（組員 B）。
 
 ## 資料夾結構
 
 ```
-data/raw/         原始資料（唯讀，不手動修改）
-data/processed/   由程式產生的清理後資料
-data/reference/   MET 值、對應規則等參考表
-python/           Python：資料清理、食物名稱對照
-R/                R：分析、敏感度圖表
-sim/              模擬程式（Python 與 R 獨立實作）
-tests/            測試程式與測試紀錄
-skills/           AI skill（SKILL.md 與使用案例）
-docs/meetings/    會議紀錄
-docs/ai-log/      AI 使用紀錄與除錯紀錄
-site/             成果網站 index.htm 與資源
-report/  slides/  書面報告與簡報
+data/raw/          原始資料（唯讀）
+data/processed/    由程式產生的清理後資料
+data/reference/    MET 值、參數
+data/demo/         網站開發用的示範資料
+python/  R/  sim/  程式
+results/ figures/  模擬結果與圖表
+site/              成果網站（index.htm 與 assets/）
+skills/            AI skill
+tests/             測試與紀錄
+docs/              規格書、手冊、大綱、會議紀錄、AI 協作紀錄
 ```
 
-## 環境與執行
+## AI 使用
 
-- 作業系統：____
-- Python：____（`pip install -r requirements.txt`）
-- R：____（`renv::restore()`）
-
-```bash
-python sim/critical_error.py
-Rscript sim/critical_error.R
-```
-
-亂數種子：20261128。兩種語言的亂數序列不同，比對的是結果是否在模擬誤差內一致。
+本專案大量使用 AI（Claude、Gemini），所有使用都記錄在 `docs/ai-log/`，總表見 `docs/ai-log/00_summary.md`。AI 產出皆經人工審查與測試驗證；人工決策與修正案例見 `02_spec_decisions.md`、`04_testing_debugging.md`。
 
 ## 已知問題與限制
 
-- 目前 `sim/` 內的食物熱量為示範數字，尚未換成實際資料。
+- 網站目前使用**示範數據**，頁首有橫幅標示；真實資料交接後替換。
+- 份量（每份克數）部分為假設值，網站會標示「此品項份量為假設值」。
+- 食藥署資料部分品項樣本數小，CV 估計不穩定；只有 1 個樣本的品項借用同類平均 CV。
+- MET 值是族群平均，個人差異以文獻參數近似。
+- 頁首插圖解析度 1344×756，在大螢幕上略模糊。
+- 結果僅供參考，不是醫療或營養建議。
+
+## 交件版本
+
+- 最終版本標籤：`final-v1.0`（12/18 建立）
+- 對應 commit：＿＿＿
