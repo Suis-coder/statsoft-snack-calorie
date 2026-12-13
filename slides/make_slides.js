@@ -180,7 +180,7 @@ s.addText([todo("問題一的答案"), { text: "", options: { breakLine: true } 
 card(s, 6.9, 1.5, 5.8, 5.0, "限制");
 s.addText("限制", TB({ x: 7.2, y: 1.75, w: 5.2, h: 0.6, bold: true, color: "FF9A6B" }));
 s.addText([
-  { text: "部分份量是假設值", options: { bullet: true, breakLine: true } },
+  { text: "誤差未含份量，可靠度偏樂觀", options: { bullet: true, breakLine: true } },
   { text: "部分品項樣本數小", options: { bullet: true, breakLine: true } },
   { text: "MET 是族群平均", options: { bullet: true, breakLine: true } },
   { text: "不是醫療或營養建議", options: { bullet: true } },
