@@ -53,13 +53,14 @@ s.addText("換算通常只給一個數字", { placeholder: "title" });
 card(s, 0.6, 1.5, 5.6, 3.6, "單點換算");
 s.addText("網路上常見的說法", TB({ x: 0.9, y: 1.75, w: 5, h: 0.5, color: "B9ADD6" }));
 s.addText("86 分鐘", TB({ x: 0.9, y: 2.4, w: 5, h: 1.3, fontSize: 66, bold: true }));
-s.addText("一份炸雞排＝慢跑 86 分鐘", TB({ x: 0.9, y: 3.9, w: 5, h: 0.6 }));
+s.addText("一份炸雞排＝慢跑 86 分鐘", TB({ x: 0.9, y: 3.9, w: 5, h: 0.5 }));
+s.addText("（體重 60 公斤、慢跑 MET 7.0，示範數字）", TB({ x: 0.9, y: 4.45, w: 5.1, h: 0.5, fontSize: 18, color: "B9ADD6" }));
 card(s, 7.1, 1.5, 5.6, 3.6, "考慮不確定性");
 s.addText("考慮熱量與個人差異後", TB({ x: 7.4, y: 1.75, w: 5, h: 0.5, color: "B9ADD6" }));
 s.addText("57–129 分鐘", TB({ x: 7.4, y: 2.4, w: 5.1, h: 1.3, fontSize: 60, bold: true, color: "FF9A6B" }));
 s.addText([todo("換成真實資料的數字")], TB({ x: 7.4, y: 3.9, w: 5, h: 0.6, fontSize: 20 }));
 s.addShape(pres.shapes.RIGHT_ARROW, { x: 6.3, y: 3.0, w: 0.7, h: 0.6, fill: { color: "FF9A6B" }, line: { color: "FF9A6B" } });
-s.addText("PACE 標示：把熱量換成運動時間印在食品上。兩篇統合分析對效果的結論不一致（Daley 2020；Seyedhamzeh 2018）。",
+s.addText("PACE 標示：把熱量換成運動時間印在食品上。相對於不標示，可能減少點餐熱量（Daley 2020）；但比只標熱量多出的效果不明確（Seyedhamzeh 2018）。",
   TB({ x: 0.6, y: 5.5, w: 12.1, h: 1.0, fontSize: 20, color: "B9ADD6" }));
 s.addNotes("講者：組員 A（約 20 秒）。單一數字給人過度精確的印象；目前右側為示範資料的數字。");
 
@@ -97,14 +98,14 @@ s.addNotes("講者：組員 B（約 20 秒）。兩種誤差都以對數常態�
 
 // ---------- 5 發現 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
-s.addText("一個意外的發現：體重會抵消", { placeholder: "title" });
+s.addText("有用的性質：比較時，體重和代謝差異都會抵消", { placeholder: "title" });
 s.addImage({ path: A + "characters/base.jpg", x: 0.6, y: 1.7, w: 3.6, h: 3.6, rounding: false, objectName: "燈籠精靈", altText: "燈籠精靈角色" });
-s.addText("同一個人比較兩份宵夜時，代謝快慢會同時放大或縮小兩邊，所以互相抵消。",
+s.addText("同一個人做同一種運動比較兩份宵夜時，體重、代謝快慢和 MET 同時出現在兩邊，互相抵消。",
   TB({ x: 4.7, y: 1.7, w: 8.0, h: 1.5 }));
 card(s, 4.7, 3.4, 8.0, 1.5, "公式");
 s.addText("P(A＞B)＝Φ( ln(L_A ÷ L_B) ÷ √(σ_A² ＋ σ_B²) )", TB({ x: 5.0, y: 3.75, w: 7.5, h: 0.8, fontSize: 22, bold: true, color: "FF9A6B" }));
-s.addText("比較的可靠度有精確公式，可以拿模擬來驗證。", TB({ x: 4.7, y: 5.3, w: 8.0, h: 0.8, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 20 秒）。這是跑模擬時發現的性質，也讓網頁可以不跑模擬、直接用公式。");
+s.addText("所以比較的可靠度有精確公式，可以拿模擬驗證；式中 σ 只含食物熱量的誤差。", TB({ x: 4.7, y: 5.3, w: 8.0, h: 0.8, color: "B9ADD6" }));
+s.addNotes("講者：組員 B（約 20 秒）。這是代數上必然成立的性質（不是實證發現），讓網頁可以不跑模擬、直接用公式。");
 
 // ---------- 6 結果一 ----------
 sec = section("展示與成果");
