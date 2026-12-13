@@ -196,6 +196,33 @@ input[type="number"] { font: inherit; width: 110px; padding: 6px 10px; border-ra
 .card-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .card-actions .sub { flex-basis: 100%; text-align: center; margin: 0; }
 
+/* 合作歷程時間軸 */
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid rgba(255,154,107,0.4); }
+.timeline li { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 12px; padding: 0 0 14px 16px; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.t-date { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.timeline a { margin-left: 6px; }
+
+/* AI 協作流程 */
+.flow { list-style: none; padding: 0; margin: 10px 0 24px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: f; }
+.flow li { background: var(--card); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; position: relative;
+  box-shadow: 0 0 0 1px rgba(255,154,107,0.12); }
+.flow li + li::before { content: "→"; position: absolute; left: -12px; top: 12px; color: var(--accent); font-weight: 700; }
+.f-step { color: var(--accent); font-weight: 800; }
+.f-what { font-size: 0.9rem; flex: 1; }
+.flow a { font-size: 0.85rem; }
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.case { background: var(--card); border-radius: 12px; padding: 14px 16px; }
+.case h4 { margin: 0 0 6px; color: var(--accent); }
+.case p { margin: 0; font-size: 0.95rem; }
+#ai h3 { margin-top: 20px; }
+@media (max-width: 900px) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow li + li::before { display: none; }
+  .cases { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 3.4em minmax(0, 1fr); gap: 8px; }
+}
+
 @media (max-width: 900px) {
   .step-grid { grid-template-columns: minmax(0, 1fr); }
 
