@@ -27,13 +27,25 @@
 <div id="demo-banner" class="demo-banner" hidden>目前為示範數據，非真實結果</div>
 
 <section class="hero" id="top">
-  <img class="hero-img" src="assets/art/header.jpg"
-       alt="夜晚的夜市小巷，上方掛著一排燈籠，攤位亮著暖黃色的燈，燈籠精靈角色站在街道中間">
   <div class="hero-text">
     <p class="kicker">115-1 程式設計與統計軟體｜組別 G__</p>
     <h1>雞排要跑多久？<br>宵夜熱量換算可以信多少</h1>
     <p class="lead">一份宵夜相當於多少運動，答案其實是一個範圍。來看看這個範圍有多大，以及兩份宵夜的比較什麼時候才可靠。</p>
     <a class="btn btn-primary" href="#play">開始試試</a>
+  </div>
+  <div class="hero-stats" aria-live="polite">
+    <div class="hero-stat">
+      <div class="hs-label">單點換算</div>
+      <div class="hs-value" id="hero-point">—</div>
+      <div class="hs-unit">分鐘</div>
+    </div>
+    <div class="hero-arrow" aria-hidden="true">→</div>
+    <div class="hero-stat hero-stat-main">
+      <div class="hs-label">考慮熱量與個人差異</div>
+      <div class="hs-value" id="hero-range">—</div>
+      <div class="hs-unit">分鐘（90% 範圍）</div>
+    </div>
+    <p class="hs-note" id="hero-note"></p>
   </div>
 </section>
 
@@ -72,8 +84,7 @@
         <div class="snack-grid" id="snacks-a" role="radiogroup" aria-label="選擇宵夜"></div>
         <p class="assumed" id="assumed-a" hidden>此品項份量為假設值</p>
 
-        <figure class="guide"><img src="assets/characters/base.jpg" alt="">
-          <figcaption class="bubble" id="s1-bubble">同一份宵夜，換成運動是一個範圍，不是一個固定數字喔。</figcaption></figure>
+        <p class="hint" id="s1-bubble">同一份宵夜換算成運動，結果是一個範圍，而不是單一數字。</p>
       </div>
       <div class="step-output" aria-live="polite">
         <div class="tile">
@@ -102,8 +113,7 @@
         <div class="ex-list" id="ex-list"></div>
         <p class="error" id="ex-err" role="alert"></p>
 
-        <figure class="guide"><img src="assets/characters/jog.jpg" alt="">
-          <figcaption class="bubble" id="s2-bubble">選你今晚想做的運動，加加減減看看機率怎麼變。</figcaption></figure>
+        <p class="hint" id="s2-bubble">輸入各項運動的分鐘數，看機率如何變化。</p>
       </div>
       <div class="step-output" aria-live="polite">
         <div class="tile">
@@ -140,8 +150,7 @@
           <button type="button" class="btn" id="slider-reset">回到資料估計值</button>
         </div>
 
-        <figure class="guide"><img src="assets/characters/badminton.jpg" alt="">
-          <figcaption class="bubble" id="s3-bubble">兩份比一比！拖拖看誤差滑桿。</figcaption></figure>
+        <p class="hint" id="s3-bubble">選第二份宵夜進行比較。</p>
       </div>
       <div class="step-output" aria-live="polite">
         <div class="tile">
@@ -170,11 +179,11 @@
     <p class="chart-alt" id="matrix-summary"></p>
   </article>
 
-  <!-- 角色卡（規格書 4.6） -->
+  <!-- 結果摘要卡（規格書 4.6，v1.6） -->
   <article class="card" id="card-box" aria-labelledby="cb-title">
-    <h3 id="cb-title"><span class="num">④</span> 我的宵夜角色卡</h3>
-    <p class="sub" id="cb-prompt">在 ② 選好運動之後，就能產生你的角色卡。</p>
-    <button type="button" class="btn btn-primary" id="make-card" hidden>產生我的宵夜角色卡</button>
+    <h3 id="cb-title"><span class="num">④</span> 我的結果摘要</h3>
+    <p class="sub" id="cb-prompt">在 ② 選好運動之後，就能把結果整理成一張摘要卡。</p>
+    <button type="button" class="btn btn-primary" id="make-card" hidden>產生結果摘要</button>
     <div class="card-result" id="card-result" hidden>
       <img id="card-img" alt="">
       <div class="card-actions">
@@ -219,8 +228,9 @@
     <li><span class="t-date">11/28</span><div><strong>選題與方法</strong>：從「宵夜運動債機器人」出發；組員 A 質疑「誤差本來就很大」，研究問題改為「比較可不可靠」；拿掉機器人；確定使用食藥署資料與臨界誤差方法。</div></li>
     <li><span class="t-date">12/12</span><div><strong>開工會議</strong>（方式：【待補】）：決定題目名稱、品項規則、運動項目、參數來源、交接格式與分工。<a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/meetings/">會議紀錄</a></div></li>
     <li><span class="t-date">12/12</span><div><strong>規格書 v0.1 → v1.5</strong>：AI 撰寫初稿，組員 A 逐項審查決定。<a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/spec_website.md">規格書與變更紀錄</a></div></li>
-    <li><span class="t-date">12/12</span><div><strong>網站 v0.1 → v0.3</strong>：以 vibe coding 完成互動故事線、比較矩陣、角色卡；組員 A 手動測試回報 3 個問題並修正。</div></li>
+    <li><span class="t-date">12/12</span><div><strong>網站 v0.1 → v0.3</strong>：以 vibe coding 完成互動故事線、比較矩陣、結果卡；組員 A 手動測試回報 3 個問題並修正。</div></li>
     <li><span class="t-date">12/13</span><div><strong>AI skill 與文件</strong>：完成數值核對技能與兩次使用案例、README、AI 協作紀錄。</div></li>
+    <li><span class="t-date">12/15</span><div><strong>不採用 AI 圖片</strong>：組員 A 認為角色插圖風格不夠專業，決定全部拿掉，把重點放回統計；角色卡改為結果摘要卡。</div></li>
     <li><span class="t-date">12/15</span><div><strong>真實資料交接</strong>（預定）：組員 B 交出資料與圖表，網站換成真實數據並重跑核對。</div></li>
   </ol>
   <p class="muted small">完整版本變化見 <a href="https://github.com/Suis-coder/statsoft-snack-calorie/commits/main">GitHub commit 歷史</a>。</p>
@@ -228,14 +238,14 @@
 
 <section id="ai" class="section">
   <h2>AI 協作</h2>
-  <p>本專題大量使用 AI，但每一步都有人的判斷與獨立驗證。工具：Claude（選題、規格書、網站 vibe coding、測試）、Google Gemini（角色與插圖）、另一個 AI 工具（早期建議，經查證後部分採用）。</p>
+  <p>本專題大量使用 AI，但每一步都有人的判斷與獨立驗證。工具：Claude（選題、規格書、網站 vibe coding、測試）、Google Gemini（曾生成角色與插圖，評估後不採用）、另一個 AI 工具（早期建議，經查證後部分採用）。</p>
 
   <h3>協作流程</h3>
   <ol class="flow" aria-label="AI 協作流程">
     <li><span class="f-step">Define</span><span class="f-what">組員 A 質疑 AI 的前提，研究問題轉向「比較可不可靠」</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/ai-log/01_topic_and_method.md">紀錄 01</a></li>
     <li><span class="f-step">Plan</span><span class="f-what">AI 撰寫規格書與工作手冊，所有選項先討論</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/spec_website.md">規格書</a></li>
     <li><span class="f-step">Review</span><span class="f-what">組員 A 審查 12 項決定，8 項未照 AI 建議</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/ai-log/02_spec_decisions.md">紀錄 02</a></li>
-    <li><span class="f-step">Code</span><span class="f-what">依規格 vibe coding 網站；Gemini 生成角色</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/ai-log/03_gemini_art.md">紀錄 03</a></li>
+    <li><span class="f-step">Code</span><span class="f-what">依規格 vibe coding 網站；生成的插圖經評估後不採用</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/ai-log/03_gemini_art.md">紀錄 03</a></li>
     <li><span class="f-step">Test</span><span class="f-what">5 組自動測試＋人工操作，找到並修正 11 個問題</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/ai-log/04_testing_debugging.md">紀錄 04</a></li>
     <li><span class="f-step">Reflect</span><span class="f-what">把核對流程整理成可重複使用的 AI skill</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/skills/web-sim-crosscheck/SKILL.md">AI skill</a></li>
   </ol>
@@ -243,7 +253,7 @@
   <h3>人工決策與修正案例</h3>
   <div class="cases">
     <article class="case"><h4>研究問題轉向</h4><p>AI 原本假設「一般人都用單點換算」卻沒有查證。組員 A 指出「誤差本來就很大，沒人會這樣想」，問題改為「兩份宵夜的比較在多大誤差內仍成立」。</p></article>
-    <article class="case"><h4>角色卡是人的構想</h4><p>組員 A 參考網路心理測驗提出角色卡；AI 補上限制：只依運動風格分類、不評價飲食、卡片上必須是使用者的實際數字。</p></article>
+    <article class="case"><h4>插圖：從採用到不採用</h4><p>組員 A 曾構想角色卡並用 Gemini 生成角色與插圖；網站完成後重新評估，認為風格不夠專業、會分散對統計的注意，決定全部拿掉，角色卡改為只呈現數字的結果摘要卡。</p></article>
     <article class="case"><h4>人工測試抓到 AI 漏掉的錯</h4><p>自動測試全部通過後，組員 A 實際操作仍發現 3 個問題，例如還沒選第二份宵夜時滑桿就出現。原因是測試和程式出自同一個 AI、帶著相同假設；修正後都補進了自動測試。</p></article>
   </div>
 
@@ -265,7 +275,6 @@
     <li>運動強度：2024 Adult Compendium of Physical Activities</li>
     <li>個人代謝差異：Byrne NM, et al. (2005). Metabolic equivalent: one size does not fit all. <i>J Appl Physiol</i>, 99(3), 1112–1119.</li>
     <li>圖表套件：Chart.js v4.6.3（MIT License，授權文字見 <a href="assets/licenses/chartjs-LICENSE.md">assets/licenses</a>）</li>
-    <li>插圖：燈籠精靈角色與頁首插圖由組員 A 使用 Google Gemini 生成，生成紀錄見 AI 協作區塊。</li>
   </ul>
   <h3>已知限制</h3>
   <ul>
@@ -285,7 +294,6 @@
 
 <script src="assets/chart.umd.min.js"></script>
 <script src="assets/data.js"></script>
-<script src="assets/characters_b64.js"></script>
 <script src="assets/model.js"></script>
 <script src="assets/app.js"></script>
 </body>

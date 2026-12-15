@@ -1,5 +1,6 @@
 """
-W12 比較矩陣、W13 角色分類邊界、W14 角色卡離線下載、展開解說。
+W12 比較矩陣、W14 結果摘要卡離線下載、展開解說、頁首關鍵數字。
+（v1.6 起不使用角色圖與運動風格分類，原 W13 測試移除。）
 執行：python tests/web/test_features.py（需要 playwright 與 Chrome）
 """
 import asyncio
@@ -49,40 +50,26 @@ async def main():
         b = await pg.get_attribute('#snacks-b [data-id="chicken_nuggets"]', "aria-checked")
         check("W12 點擊格子帶入 ① 與 ③", a == "true" and b == "true")
 
-        # W13：角色分類邊界
-        def mins(walk_share):
-            # 快走 MET 4.3，慢跑 7.0：讓快走占比恰為 walk_share
-            jog_kcal = 1 - walk_share
-            return {"brisk_walk": walk_share / 4.3 * 700, "jog": jog_kcal / 7.0 * 700, "cycling": 0, "badminton": 0}
-        c59 = await pg.evaluate(f"SnackModelUI.classify({mins(0.59)})")
-        c60 = await pg.evaluate(f"SnackModelUI.classify({mins(0.60)})")
-        c1 = await pg.evaluate("SnackModelUI.classify({brisk_walk:0,jog:0,cycling:0,badminton:30})")
-        c0 = await pg.evaluate("SnackModelUI.classify({brisk_walk:0,jog:0,cycling:0,badminton:0})")
-        check("W13 快走占 59% → 混搭探險派", c59["name"] == "混搭探險派", c59["name"])
-        check("W13 快走占 60% → 穩健快走派", c60["name"] == "穩健快走派", c60["name"])
-        check("W13 只選羽球 → 羽球社交派", c1["name"] == "羽球社交派", c1["name"])
-        check("W13 全為 0 → 不產生", c0 is None)
-
         # 角色卡：未選運動時按鈕隱藏
-        check("角色卡：未選運動時按鈕隱藏", await pg.is_hidden("#make-card"))
+        check("摘要卡：未選運動時按鈕隱藏", await pg.is_hidden("#make-card"))
         await pg.fill("#ex-brisk_walk", "40"); await pg.dispatch_event("#ex-brisk_walk", "change")
         await pg.fill("#ex-jog", "10"); await pg.dispatch_event("#ex-jog", "change")
-        check("角色卡：選了運動後按鈕出現", await pg.is_visible("#make-card"))
+        check("摘要卡：選了運動後按鈕出現", await pg.is_visible("#make-card"))
         await pg.click("#make-card"); await pg.wait_for_selector("#card-result:not([hidden])")
         alt = await pg.get_attribute("#card-img", "alt")
-        check("角色卡：替代文字含角色與數字", "穩健快走派" in alt and "機率" in alt, alt[:60])
+        check("摘要卡：替代文字含標題與數字", "結果摘要卡" in alt and "機率" in alt and "宵夜：" in alt, alt[:60])
         # W14：離線下載 PNG
         async with pg.expect_download() as dl:
             await pg.click("#download-card")
         d = await dl.value
         path = OUT / "card.png"; await d.save_as(path)
         im = Image.open(path)
-        check("W14 離線下載 PNG（寬 1080、高 ≥ 1350，依內容調整）", im.size[0] == 1080 and im.size[1] >= 1350, im.size)
+        check("W14 離線下載 PNG（寬 1080、高 ≥ 1080，依內容調整）", im.size[0] == 1080 and im.size[1] >= 1080, im.size)
         # 輸入改變後舊卡片隱藏
         await pg.fill("#ex-jog", "20"); await pg.dispatch_event("#ex-jog", "change")
-        check("角色卡：輸入改變後舊卡片隱藏", await pg.is_hidden("#card-result"))
+        check("摘要卡：輸入改變後舊卡片隱藏", await pg.is_hidden("#card-result"))
 
-        # 最長的情況：四種運動都選＋比較結果，文字不得壓到底部註記（組員 A 回報的重疊問題）
+        # 最長的情況：四種運動都選＋比較結果，文字不得壓到底部註記（組員 A 曾回報的重疊問題）
         await pg.click('#snacks-a [data-id="popcorn_chicken"]')
         await pg.click('#snacks-b [data-id="chicken_nuggets"]')
         for eid in ("brisk_walk", "jog", "cycling", "badminton"):
@@ -92,13 +79,18 @@ async def main():
         await pg.click("#make-card"); await pg.wait_for_selector("#card-result:not([hidden])")
         geo = await pg.evaluate("({f: SnackModelUI.lastCard._footerY, last: SnackModelUI.lastCard._lastBaseline, h: SnackModelUI.lastCard.height})")
         # 最後一行文字底部（基線 + 字的下伸約 12px）必須在分隔線（註記上方 45px）之上，並留 20px 以上
-        check("角色卡：最長內容時文字不壓到註記", geo["last"] + 12 + 20 <= geo["f"] - 45 and geo["f"] + 50 <= geo["h"], geo)
+        check("摘要卡：最長內容時文字不壓到註記", geo["last"] + 12 + 20 <= geo["f"] - 45 and geo["f"] + 50 <= geo["h"], geo)
         await (await pg.query_selector("#card-box")).screenshot(path=OUT / "cardbox_long.png")
         await pg.evaluate("document.querySelectorAll('style').forEach(s=>s.textContent.includes('Noto Serif')&&s.remove())")
 
         # 展開解說
         n_details = await pg.evaluate("document.querySelectorAll('details.explain').length")
         check("展開解說 3 段，預設收合", n_details == 3 and not await pg.evaluate("[...document.querySelectorAll('details.explain')].some(d=>d.open)"))
+        # 頁首關鍵數字：由資料即時計算，且單點值落在範圍內
+        hp = await pg.text_content("#hero-point"); hr = await pg.text_content("#hero-range")
+        lo, hi = [int(v) for v in hr.split("–")]
+        check("頁首關鍵數字已計算且合理", hp.isdigit() and lo < int(hp) < hi, f"{hp} / {hr}")
+        check("頁面沒有任何 AI 圖片或角色圖", await pg.evaluate("document.querySelectorAll('img[src*=characters], img[src*=header]').length") == 0)
         check("頁面沒有 JavaScript 錯誤", not errs, errs)
         await pg.click("#make-card"); await pg.wait_for_selector("#card-result:not([hidden])")
         await (await pg.query_selector("#card-box")).screenshot(path=OUT / "cardbox.png")
