@@ -19,9 +19,8 @@
 
 | 項目 | 狀態 |
 |---|---|
-| 網站（互動三段＋比較矩陣＋角色卡） | 完成，使用**示範資料** |
+| 網站（互動三段＋比較矩陣＋結果摘要卡） | 完成，使用**示範資料**；12/15 起不使用 AI 圖像 |
 | 真實資料（組員 B） | 進行中，預計 12/15 交接 |
-| 宵夜圖示（Gemini） | 等品項確定 |
 | 報告、簡報、影片 | 大綱完成（`docs/outline_report_slides_video.md`） |
 
 ## 成員與分工
@@ -39,7 +38,6 @@
 | 2024 Adult Compendium of Physical Activities | Compendium 研究團隊 | 官方網站，查詢日期：＿＿＿ | 依官網條款，引用出處 |
 | 個人代謝差異參數 | Byrne et al. (2005) | 期刊論文 | 引用 |
 | Chart.js 4.6.3 | Chart.js 貢獻者 | npm | MIT（`site/assets/licenses/`） |
-| 角色與插圖 | 組員 A 以 Google Gemini 生成 | 紀錄見 `docs/ai-log/03_gemini_art.md` | 【待查核 Gemini 使用條款】 |
 
 參考文獻：
 
@@ -79,7 +77,6 @@ Rscript R/05_simulate_plot.R
 
 # 2. 產生網站資料（真實資料不加 --demo）
 python python/06_make_datajs.py
-python python/07_make_character_b64.py
 
 # 3. 核對網站數字（AI skill，見 skills/web-sim-crosscheck/SKILL.md）
 python skills/web-sim-crosscheck/run_check.py --real
@@ -124,7 +121,7 @@ docs/              規格書、手冊、大綱、會議紀錄、AI 協作紀錄
 
 ## AI 使用
 
-本專案大量使用 AI（Claude、Gemini），所有使用都記錄在 `docs/ai-log/`，總表見 `docs/ai-log/00_summary.md`。AI 產出皆經人工審查與測試驗證；人工決策與修正案例見 `02_spec_decisions.md`、`04_testing_debugging.md`。
+本專案大量使用 AI（Claude；Gemini 曾用於生成插圖，12/15 決定不採用），所有使用都記錄在 `docs/ai-log/`，總表見 `docs/ai-log/00_summary.md`。AI 產出皆經人工審查與測試驗證；人工決策與修正案例見 `02_spec_decisions.md`、`04_testing_debugging.md`。
 
 ## 已知問題與限制
 
@@ -135,7 +132,6 @@ docs/              規格書、手冊、大綱、會議紀錄、AI 協作紀錄
 - 食物熱量的誤差只含成分抽驗差異、不含份量差異，範圍與可靠度應視為樂觀（下限）估計；臨界誤差本身不受影響，但用來對照的資料誤差範圍同樣未含份量差異。
 - 運動消耗以毛 MET 計算（含安靜代謝），分鐘數比淨 MET（MET − 1）少約 14%（慢跑）到 23%（快走）。
 - 三大營養素的標準差假設彼此獨立。
-- 頁首插圖解析度 1344×756，在大螢幕上略模糊。
 - 結果僅供參考，不是醫療或營養建議。
 
 ## 交件版本
