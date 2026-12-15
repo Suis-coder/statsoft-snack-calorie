@@ -27,3 +27,5 @@ Thumbs.db
 # 大型影片放雲端，不放 repo
 *.mp4
 *.mov
+.Ruserdata
+.Rprofile

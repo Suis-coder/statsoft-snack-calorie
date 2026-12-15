@@ -69,11 +69,11 @@ R 套件：在 R 中執行 `renv::restore()`。
 ## 執行順序
 
 ```bash
-# 1. 資料處理與模擬（組員 B，依 docs/handbook_data_analysis.md）
-python python/01_inspect.py
-python python/02_foods.py
-python python/04_simulate.py
-Rscript R/05_simulate_plot.R
+# 1. 資料處理與模擬（組員 B；細節見下方「資料與程式（組員 B）」）
+python scripts/01_screen_foods.py      # 產生查證表
+python scripts/02_build_handoff.py     # 產生 foods.csv、exercises.csv、params.json
+Rscript scripts/03_simulate.R          # 產生 results/ 與 figures/（或在 RStudio Source）
+python scripts/04_check_python.py      # 產生 tests/test_results.csv
 
 # 2. 產生網站資料（真實資料不加 --demo）
 python python/06_make_datajs.py
@@ -82,7 +82,7 @@ python python/06_make_datajs.py
 python skills/web-sim-crosscheck/run_check.py --real
 ```
 
-亂數種子：20261128。Python 與 R 的亂數序列不同，比對的是結果是否在模擬誤差內一致。
+亂數種子：20261212（`data/processed/params.json`；網站示範資料另用 20261128）。Python 與 R 的亂數序列不同，比對的是結果是否在模擬誤差內一致。
 
 ## 最小範例
 
@@ -100,9 +100,46 @@ python skills/web-sim-crosscheck/run_check.py --real
 | `python tests/web/check_vs_simulation.py` | 精確公式 vs. 蒙地卡羅模擬 |
 | `python tests/web/test_numbers_vs_python.py` | 網站畫面數字 vs. Python 獨立計算（608 項） |
 | `python tests/web/test_hidden_states.py` | 未選擇時應隱藏的元件 |
-| `python tests/web/test_features.py` | 比較矩陣、角色分類、角色卡下載 |
+| `python tests/web/test_features.py` | 比較矩陣、結果摘要卡、下載、頁面不含 AI 圖像 |
 
-結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T06 見 `tests/test_log.md`（組員 B）。
+結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T08 見 `tests/test_results.csv`（組員 B）。
+
+## 資料與程式（組員 B）
+
+> 本節由組員 B 撰寫，12/15 從 `flora071730/snack-exercise` 合併進來（保留原 commit 歷史）。
+
+#### 資料說明
+原始資料來源、SHA256 指紋、欄位定義與篩選過程，詳見 [docs/data_dictionary.md](docs/data_dictionary.md)。
+
+#### 環境
+- Windows 11、R 4.6.1、Python 3.14.6（Anaconda 為本體，套件裝在 .venv）
+- R 套件版本見 results/sessionInfo_R.txt；Python 套件見 requirements.txt
+
+#### 安裝
+R：在 RStudio 開啟專案後，Console 執行 renv::restore()
+Python：
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+（若 RStudio Console 執行 Python 出現找不到 DLL，請直接用 Terminal 執行。）
+
+#### 執行順序
+1. python scripts/01_screen_foods.py      產生查證表
+2. python scripts/02_build_handoff.py     產生 foods.csv、exercises.csv、params.json
+3. 在 RStudio Source scripts/03_simulate.R 產生 results/ 與 figures/
+4. python scripts/04_check_python.py      產生 tests/test_results.csv
+
+#### 最小示例與預期輸出
+炸雞排 × 慢跑的中位數約 29.7819219819444 分鐘（90% 區間 16.3687268409929–53.9562698114062），重跑的差距應在 2% 以內。
+
+#### 亂數
+種子 20261212、模擬 100,000 次；R 與 Python 的亂數不同，用 T04、T05 的容差比對。
+
+#### 已知限制
+- 食藥署資料多為生的或冷凍未烹調的食品
+- 總碳水化合物沒有標準差，以同品項其他營養素的平均 CV 補上
+- 熱量 SD 的推算假設三大營養素彼此獨立
+- 配速固定，不當作誤差
 
 ## 系統流程
 
