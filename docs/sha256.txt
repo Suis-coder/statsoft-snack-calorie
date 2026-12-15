@@ -1,0 +1,3 @@
+SHA256 的 data\raw\tfda_nutrition_20261214.csv 雜湊:
+8f6ce23302a929326786824e988c1a874811e01cc71a3f169dee97d6173d414b
+CertUtil: -hashfile 命令成功完成。
