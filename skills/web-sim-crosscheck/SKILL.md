@@ -38,7 +38,7 @@ python skills/web-sim-crosscheck/run_check.py --real     # 真實資料
 | 3 | 計算模組單元測試（`tests/web/test_model.js`） | 記錄，繼續 |
 | 4 | 精確公式 vs. 蒙地卡羅模擬（`tests/web/check_vs_simulation.py`） | 記錄，繼續 |
 | 5 | 畫面數字 vs. Python 獨立計算，瀏覽器點過所有組合（`tests/web/test_numbers_vs_python.py`） | 記錄，繼續 |
-| 6 | （真實模式）與組員 B 的 `results/*.csv` 比對 | 檔案不存在或欄位不符時標為「未執行」，**不可**標為通過 |
+| 6 | （真實模式）`tests/web/check_vs_teamB.py`：網站公式 vs. 組員 B 的 R 模擬（`results/minutes_summary.csv`、`pairwise_reliability.csv`）；容差沿用她的 T04、T05（分位數 2%、機率 0.01） | 檔案不存在時標為「未執行」，**不可**標為通過 |
 
 ## 4. 必要檢查
 

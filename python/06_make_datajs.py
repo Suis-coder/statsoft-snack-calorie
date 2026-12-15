@@ -8,28 +8,21 @@
 用法：
   示範資料： python python/06_make_datajs.py --demo
   真實資料： python python/06_make_datajs.py
+
+v1.8 起真實資料讀 data/processed/（組員 B 的 foods.csv、exercises.csv、params.json）。
 """
 import argparse
-import csv
 import datetime
 import json
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import snackdata  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTION = {"small": 0.75, "medium": 1.00, "large": 1.25}  # 規格書 12-1
-
-
-def read_csv(path):
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
-
-
-def to_float(value, field, row_id):
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        raise SystemExit(f"錯誤：{row_id} 的「{field}」不是數字：{value!r}")
 
 
 def git_commit():
@@ -47,46 +40,8 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "site/assets/data.js"))
     args = ap.parse_args()
 
-    if args.demo:
-        foods_p = ROOT / "data/demo/foods_demo.csv"
-        ex_p = ROOT / "data/demo/exercises_demo.csv"
-        par_p = ROOT / "data/demo/params_demo.json"
-    else:
-        foods_p = ROOT / "data/processed/foods.csv"
-        ex_p = ROOT / "data/reference/exercises.csv"
-        par_p = ROOT / "data/reference/params.json"
-
-    foods = []
-    for r in read_csv(foods_p):
-        fid = r["food_id"].strip()
-        cv = to_float(r["熱量CV"], "熱量CV", fid)
-        if not (0 < cv < 1):
-            raise SystemExit(f"錯誤：{fid} 的熱量CV={cv} 不在 0 到 1 之間")
-        foods.append({
-            "id": fid,
-            "name": r["品名"].strip(),
-            "serving_g": to_float(r["每份克數"], "每份克數", fid),
-            "kcal_per_100g": to_float(r["每100克熱量"], "每100克熱量", fid),
-            "kcal_cv": cv,
-            "portion_assumed": "假設" in r.get("備註", ""),
-            "note": r.get("備註", "").strip(),
-        })
-
-    exercises = []
-    for r in read_csv(ex_p):
-        eid = r["exercise_id"].strip()
-        exercises.append({
-            "id": eid,
-            "name": r["運動名稱"].strip(),
-            "met": to_float(r["MET"], "MET", eid),
-            "code": r.get("Compendium代碼", "").strip(),
-            "pace": r.get("配速說明", "").strip(),
-        })
-    if "jog" not in {e["id"] for e in exercises}:
-        raise SystemExit("錯誤：exercises 必須包含 exercise_id = jog（達標提示用）")
-
-    with open(par_p, encoding="utf-8") as f:
-        params = json.load(f)
+    # 讀檔與欄位統一在 snackdata.py（真實資料用組員 B 的欄位與鍵名）
+    foods, exercises, params = snackdata.load(real=not args.demo)
     params["portion_multipliers"] = PORTION
 
     data = {

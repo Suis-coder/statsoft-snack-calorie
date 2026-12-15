@@ -88,7 +88,7 @@ def system_flow(theme):
     t = THEMES[theme]
     W, H = 1340, 760
     s = Svg(W, H, t, "系統流程與 R／Python 分工",
-            "資料來源經 Python 清理成三個資料檔；分析線由組員 B 用 Python 模擬、R 獨立實作並畫圖；"
+            "資料來源經 Python 清理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；"
             "網站線由組員 A 用 Python 把資料檔轉成 data.js，網頁以精確公式即時計算；AI skill 核對網頁數字與模擬。"
             "虛線框為規劃中、尚未完成的步驟。")
     # 欄標題
@@ -99,16 +99,16 @@ def system_flow(theme):
     s.box(30, 290, 240, 100, ["2024 Adult Compendium", "4 種運動的 MET 值"])
     s.box(30, 430, 240, 100, ["Byrne 等人（2005）", "個人代謝差異 CV ≈ 19%"])
     # ② 整理
-    s.box(320, 70, 240, 120, ["篩選品項、算 CV", "python/01、02", "組員 B"], status=PLAN, tag="Python")
-    s.box(320, 340, 240, 120, ["人工查表", "填 MET 代碼與參數", "組員 B"], status=PLAN, tag="人工")
+    s.box(320, 70, 240, 120, ["篩選品項、算 CV", "scripts/01、02", "組員 B"], tag="Python")
+    s.box(320, 340, 240, 120, ["人工查表", "MET、代碼與參數", "組員 B（附截圖）"], tag="人工")
     # ③ 資料檔
-    s.box(610, 70, 200, 390, ["三個資料檔", "foods.csv", "exercises.csv", "params.json", "",
-                              "目前網站先用", "data/demo 示範資料"], status=PLAN)
+    s.box(610, 70, 200, 390, ["三個資料檔", "data/processed/", "foods.csv", "exercises.csv", "params.json", "",
+                              "6 個品項", "4 種運動"])
     # ④ 分析線（組員 B）
     s.add(f'<rect x="850" y="55" width="470" height="300" rx="16" fill="{t["lane"]}" stroke="{t["line"]}" stroke-opacity="0.35"/>')
     s.text(866, 80, "分析線｜組員 B", size=15, color=t["muted"], weight=700)
-    s.box(870, 95, 210, 110, ["模擬 10 萬次", "python/04", "→ results/*.csv"], status=PLAN, tag="Python")
-    s.box(870, 230, 210, 110, ["獨立實作＋畫圖", "R/05", "與 Python 結果比對"], status=PLAN, tag="R")
+    s.box(870, 95, 210, 110, ["模擬 10 萬次", "scripts/03", "→ results/、figures/"], tag="R")
+    s.box(870, 230, 210, 110, ["獨立重算核對", "scripts/04", "T01–T08"], tag="Python")
     s.box(1130, 160, 175, 110, ["報告與簡報", "圖 3–5、結果"], status=PLAN)
     # ④ 網站線（組員 A）
     s.add(f'<rect x="850" y="380" width="470" height="170" rx="16" fill="{t["lane"]}" stroke="{t["line"]}" stroke-opacity="0.35"/>')
@@ -118,7 +118,7 @@ def system_flow(theme):
     # AI skill
     s.box(870, 590, 435, 110, ["AI skill：web-sim-crosscheck",
                                "核對 data.js、公式 vs. 模擬、畫面 vs. Python",
-                               "與組員 B 結果比對：待真實資料"], tag="AI")
+                               "與組員 B 的 R 結果比對（第 6 步）"], tag="AI")
     # 箭頭
     s.arrow([(270, 120), (320, 120)])
     s.arrow([(270, 340), (295, 340), (295, 400), (320, 400)])
@@ -135,12 +135,12 @@ def system_flow(theme):
     s.arrow([(1217, 535), (1217, 590)])
     s.arrow([(975, 535), (975, 590)])
     # 分析結果 → skill 步驟 6（尚未完成）
-    s.arrow([(1305, 215), (1325, 215), (1325, 645), (1305, 645)], dashed=True)
+    s.arrow([(1080, 120), (1325, 120), (1325, 645), (1305, 645)])
     # 圖例
     s.add(f'<rect x="30" y="600" width="44" height="26" rx="6" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.6"/>')
-    s.text(84, 619, "已完成（目前用示範資料）", size=15, color=t["muted"])
+    s.text(84, 619, "已完成（真實資料）", size=15, color=t["muted"])
     s.add(f'<rect x="30" y="645" width="44" height="26" rx="6" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.6" stroke-dasharray="7 5"/>')
-    s.text(84, 664, "規劃中（依工作手冊，尚未交付）", size=15, color=t["muted"])
+    s.text(84, 664, "規劃中（尚未完成）", size=15, color=t["muted"])
     s.text(30, 715, "截至 2026-12-15", size=14, color=t["muted"])
     return s
 

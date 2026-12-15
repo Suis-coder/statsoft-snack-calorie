@@ -1,9 +1,9 @@
 /* 由 python/06_make_datajs.py 自動產生，請勿手動修改 */
 window.SNACK_DATA = {
   "meta": {
-    "is_demo": true,
-    "generated_at": "2026-12-13",
-    "source_commit": "168cb04",
+    "is_demo": false,
+    "generated_at": "2026-12-15",
+    "source_commit": "66d6b2f",
     "sources": [
       "食藥署食品營養成分資料集",
       "2024 Adult Compendium of Physical Activities",
@@ -12,15 +12,10 @@ window.SNACK_DATA = {
   },
   "params": {
     "person_cv": 0.19,
-    "person_cv_source": "Byrne et al. (2005) J Appl Physiol 99(3):1112-9, 0.84 +/- 0.16 kcal/kg/h",
     "ref_weight_kg": 60,
     "threshold": 0.9,
-    "seed": 20261128,
-    "sigma_scan": [
-      0.0,
-      0.4,
-      0.01
-    ],
+    "seed": 20261212,
+    "source_file": "data/processed/params.json",
     "portion_multipliers": {
       "small": 0.75,
       "medium": 1.0,
@@ -29,106 +24,100 @@ window.SNACK_DATA = {
   },
   "foods": [
     {
-      "id": "fried_chicken_cutlet",
-      "name": "炸雞排",
-      "serving_g": 200.0,
-      "kcal_per_100g": 300.0,
-      "kcal_cv": 0.15,
+      "id": "chicken_cutlet",
+      "name": "雞排（生雞腿肉）",
+      "source_name": "炸雞排",
+      "serving_g": 113.0,
+      "kcal_per_100g": 203.4,
+      "kcal_cv": 0.3174,
+      "n_samples": 2,
       "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
+      "note": "肉雞雞腿；資料為生肉未油炸"
     },
     {
-      "id": "popcorn_chicken",
-      "name": "鹽酥雞",
+      "id": "peanuts",
+      "name": "油炸花生仁",
+      "source_name": "油炸花生仁",
       "serving_g": 150.0,
-      "kcal_per_100g": 290.0,
-      "kcal_cv": 0.2,
+      "kcal_per_100g": 623.2,
+      "kcal_cv": 0.0421,
+      "n_samples": 2,
       "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
-    },
-    {
-      "id": "chicken_nuggets",
-      "name": "炸雞塊",
-      "serving_g": 120.0,
-      "kcal_per_100g": 280.0,
-      "kcal_cv": 0.18,
-      "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
-    },
-    {
-      "id": "fries",
-      "name": "薯條",
-      "serving_g": 120.0,
-      "kcal_per_100g": 320.0,
-      "kcal_cv": 0.17,
-      "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
+      "note": "常見下酒宵夜"
     },
     {
       "id": "scallion_pancake",
       "name": "蔥油餅",
-      "serving_g": 130.0,
-      "kcal_per_100g": 290.0,
-      "kcal_cv": 0.22,
+      "source_name": "蔥油餅",
+      "serving_g": 105.0,
+      "kcal_per_100g": 258.3,
+      "kcal_cv": 0.4531,
+      "n_samples": 2,
       "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
+      "note": "冷凍包裝；未煎"
     },
     {
-      "id": "pork_bun",
+      "id": "meat_bun",
       "name": "肉包",
-      "serving_g": 110.0,
-      "kcal_per_100g": 230.0,
-      "kcal_cv": 0.12,
+      "source_name": "肉包",
+      "serving_g": 71.0,
+      "kcal_per_100g": 266.0,
+      "kcal_cv": 0.1032,
+      "n_samples": 2,
       "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
+      "note": "冷凍豬肉包子；未蒸"
     },
     {
-      "id": "braised_tofu",
-      "name": "滷豆干",
-      "serving_g": 100.0,
-      "kcal_per_100g": 150.0,
-      "kcal_cv": 0.25,
+      "id": "braised_egg_white",
+      "name": "滷蛋白",
+      "source_name": "滷蛋白",
+      "serving_g": 32.0,
+      "kcal_per_100g": 87.0,
+      "kcal_cv": 0.0046,
+      "n_samples": 2,
       "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
+      "note": "宵夜常見吃法為滷蛋白；平均值"
     },
     {
-      "id": "sweet_potato_balls",
-      "name": "地瓜球",
-      "serving_g": 100.0,
-      "kcal_per_100g": 330.0,
-      "kcal_cv": 0.2,
+      "id": "bubble_tea",
+      "name": "珍珠奶茶",
+      "source_name": "珍珠奶茶",
+      "serving_g": 251.0,
+      "kcal_per_100g": 75.5,
+      "kcal_cv": 0.2814,
+      "n_samples": 4,
       "portion_assumed": false,
-      "note": "示範數據（非真實資料）"
+      "note": "去冰微糖"
     }
   ],
   "exercises": [
     {
-      "id": "brisk_walk",
+      "id": "walk_brisk",
       "name": "快走",
-      "met": 4.3,
-      "code": "",
-      "pace": "示範值"
+      "met": 4.8,
+      "code": "17200",
+      "pace": "3.5–3.9 mph（約 5.6–6.3 km/h），平地"
     },
     {
       "id": "jog",
       "name": "慢跑",
-      "met": 7.0,
-      "code": "",
-      "pace": "示範值"
+      "met": 7.5,
+      "code": "12020",
+      "pace": "jogging, general，自選配速"
     },
     {
-      "id": "cycling",
+      "id": "bike_leisure",
       "name": "騎腳踏車",
-      "met": 6.8,
-      "code": "",
-      "pace": "示範值"
+      "met": 4.0,
+      "code": "01010",
+      "pace": "< 10 mph（< 16 km/h），休閒"
     },
     {
       "id": "badminton",
       "name": "羽球",
       "met": 5.5,
-      "code": "",
-      "pace": "示範值"
+      "code": "15030",
+      "pace": "休閒單打或雙打"
     }
   ]
 };

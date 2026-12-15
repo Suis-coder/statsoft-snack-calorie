@@ -64,7 +64,7 @@
       if (f.id === excluded) { b.disabled = true; b.setAttribute("aria-disabled", "true"); }
       var icon = document.createElement("span");
       icon.className = "snack-icon"; icon.setAttribute("aria-hidden", "true");
-      icon.textContent = f.name.charAt(0); /* 暫用文字圖示，之後換成 Gemini 生成的圖 */
+      icon.textContent = f.name.charAt(0); /* 文字圖示（v1.6 起不使用 AI 圖像） */
       var name = document.createElement("span");
       name.className = "snack-name"; name.textContent = f.name;
       var kc = document.createElement("span");
@@ -100,7 +100,7 @@
     $("assumed-a").hidden = !f.portion_assumed;
     if (!state.weightOk) {
       $("s1-headline").textContent = "請先輸入有效的體重。";
-      $("s1-point").textContent = ""; $("s1-big").textContent = "—";
+      $("s1-point").textContent = ""; $("s1-note").hidden = true; $("s1-big").textContent = "—";
       $("s1-big")._nums = null; $("s1-big-sub").textContent = ""; return;
     }
     var kc = L(f, state.portion), pname = PORTION_NAME[state.portion];
@@ -112,6 +112,8 @@
     $("s1-headline").innerHTML = "一份" + pname + f.name + "，慢跑大約 <strong>" + r0(j.lo) + "–" + r0(j.hi) +
       " 分鐘</strong>，最可能是 <strong>" + r0(j.median) + " 分鐘</strong>。";
     $("s1-point").textContent = "常見的單點換算只會告訴你 " + r0(j.point) + " 分鐘。";
+    $("s1-note").hidden = !f.note;
+    $("s1-note").textContent = f.note ? "資料說明：" + f.note + (f.n_samples ? "；食藥署樣本數 " + f.n_samples : "") + "。" : "";
     setNumbers($("s1-big"), r0(j.lo) + "–" + r0(j.hi));
     $("s1-big-sub").textContent = "最可能 " + r0(j.median) + " 分鐘";
     $("chart1-alt").textContent = "圖表文字說明：" + rows.map(function (x) {
@@ -378,7 +380,7 @@
     }
     var headline = "相當於這份宵夜的機率：" + prob(r.p);
     cardText = "我的宵夜換算結果\n" + headline + "\n" + lines.join("\n") + "\n體重 " + state.weight + " 公斤" +
-      "\n（雞排要跑多久？宵夜熱量換算可以信多少｜結果為統計推估，僅供參考" + (D.meta.is_demo ? "；示範數據" : "") + "）";
+      "\n（一份宵夜要運動多久？熱量換算的不確定性與比較可靠度｜結果為統計推估，僅供參考" + (D.meta.is_demo ? "；示範數據" : "") + "）";
 
     /* 先量好文字需要幾行，再決定畫布高度，避免文字壓到底部註記 */
     var W = 1080, cv = document.createElement("canvas"), x = cv.getContext("2d");
@@ -410,7 +412,7 @@
     x.beginPath(); x.moveTo(110, footerY - 45); x.lineTo(W - 110, footerY - 45); x.stroke();
     x.fillStyle = "#B9ADD6"; x.font = "28px " + font;
     x.fillText("體重 " + state.weight + " 公斤｜統計推估，僅供參考" + (D.meta.is_demo ? "（示範數據）" : ""), 110, footerY);
-    x.textAlign = "right"; x.fillText("雞排要跑多久？", W - 110, footerY);
+    x.textAlign = "right"; x.fillText("一份宵夜要運動多久？", W - 110, footerY);
     cardCanvas = cv;
     cardCanvas._footerY = footerY; cardCanvas._lastBaseline = y - LINE - GAP; SnackModelUI.lastCard = cv;
     $("card-img").src = cv.toDataURL("image/png");
@@ -480,14 +482,14 @@
     if (e.target.tagName === "A") { nav.classList.remove("open"); tg.setAttribute("aria-expanded", "false"); }
   });
 
-  /* 頁首關鍵數字：以炸雞排（若無則第一個品項）、中份、參考體重、慢跑為例，由資料即時計算 */
+  /* 頁首關鍵數字：以雞排（若無則第一個品項）、中份、參考體重、慢跑為例，由資料即時計算 */
   (function () {
-    var hf = food("fried_chicken_cutlet") || foods[0];
+    var hf = food("chicken_cutlet") || food("fried_chicken_cutlet") || foods[0];
     var hr = M.minutesRange(L(hf), jog.met, P.ref_weight_kg, hf.kcal_cv, P.person_cv);
     $("hero-point").textContent = r0(hr.point);
     $("hero-range").textContent = r0(hr.lo) + "–" + r0(hr.hi);
     $("hero-note").textContent = "以一份中份" + hf.name + "、體重 " + P.ref_weight_kg + " 公斤、慢跑為例" +
-      (D.meta.is_demo ? "（示範數據）" : "");
+      (D.meta.is_demo ? "（示範數據）。" : "。") + (hf.note ? "資料說明：" + hf.note + "。" : "");
   })();
 
   $("demo-banner").hidden = !D.meta.is_demo;

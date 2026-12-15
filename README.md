@@ -1,4 +1,4 @@
-# 雞排要跑多久？宵夜熱量換算可以信多少
+# 一份宵夜要運動多久？熱量換算的不確定性與比較可靠度
 
 115-1 程式設計與統計軟體 期末專題（組別：G__）
 
@@ -15,12 +15,12 @@
 - **指標**：運動分鐘數的 90% 範圍、兩兩比較的可靠度與臨界誤差
 - **驗證**：精確公式 vs. 蒙地卡羅模擬；Python 與 R 獨立實作交叉驗證；網站畫面數字自動比對
 
-## 目前狀態（2026-12-13）
+## 目前狀態（2026-12-15）
 
 | 項目 | 狀態 |
 |---|---|
-| 網站（互動三段＋比較矩陣＋結果摘要卡） | 完成，使用**示範資料**；12/15 起不使用 AI 圖像 |
-| 真實資料（組員 B） | 進行中，預計 12/15 交接 |
+| 網站（互動三段＋比較矩陣＋結果摘要卡） | 完成，使用真實資料；不使用 AI 圖像 |
+| 真實資料（組員 B） | 12/15 交接完成；網站已換成真實資料，與 R 模擬比對一致 |
 | 報告、簡報、影片 | 大綱完成（`docs/outline_report_slides_video.md`） |
 
 ## 成員與分工
@@ -88,9 +88,9 @@ python skills/web-sim-crosscheck/run_check.py --real
 
 1. 下載成果包並**完整解壓縮**（不要在壓縮檔裡直接開啟）。
 2. 打開解壓縮後的資料夾，雙擊 `index.htm`。不需要網路。
-3. 在「① 選一份宵夜」點「炸雞排」，右側會顯示慢跑分鐘數的 90% 範圍。
+3. 在「① 選一份宵夜」點「雞排（生雞腿肉）」，右側會顯示慢跑約 16–54 分鐘的 90% 範圍（中份、60 公斤）。
 
-也可以用示範資料跑一次核對：`python skills/web-sim-crosscheck/run_check.py`，應顯示「全部通過」。
+核對網站數字：`python skills/web-sim-crosscheck/run_check.py --real`，應顯示「全部通過」（約 5 分鐘）。示範模式需先執行 `python python/06_make_datajs.py --demo`，跑完記得改回真實資料。
 
 ## 測試
 
@@ -99,6 +99,7 @@ python skills/web-sim-crosscheck/run_check.py --real
 | `node tests/web/test_model.js` | 計算模組單元測試 |
 | `python tests/web/check_vs_simulation.py` | 精確公式 vs. 蒙地卡羅模擬 |
 | `python tests/web/test_numbers_vs_python.py` | 網站畫面數字 vs. Python 獨立計算（608 項） |
+| `python tests/web/check_vs_teamB.py` | 網站公式 vs. 組員 B 的 R 模擬結果 |
 | `python tests/web/test_hidden_states.py` | 未選擇時應隱藏的元件 |
 | `python tests/web/test_features.py` | 比較矩陣、結果摘要卡、下載、頁面不含 AI 圖像 |
 

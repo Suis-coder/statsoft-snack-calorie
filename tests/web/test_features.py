@@ -45,14 +45,18 @@ async def main():
             s = pnum(lab) + pnum(cells[f"{b}|{a}"])
             if not (s == 100 or abs(s - 100) <= 1): ok = False; print("   不對稱", k, s)
         check("W12 對稱位置相加 = 100%（四捨五入容許 1）", ok)
-        await pg.click('#matrix button[data-a="fries"][data-b="chicken_nuggets"]')
-        a = await pg.get_attribute('#snacks-a [data-id="fries"]', "aria-checked")
-        b = await pg.get_attribute('#snacks-b [data-id="chicken_nuggets"]', "aria-checked")
+        # 品項與運動代碼從資料讀，不寫死（示範與真實資料都能跑）
+        fids = await pg.evaluate("window.SNACK_DATA.foods.map(f=>f.id)")
+        eids = await pg.evaluate("window.SNACK_DATA.exercises.map(e=>e.id)")
+        await pg.click(f'#matrix button[data-a="{fids[0]}"][data-b="{fids[1]}"]')
+        a = await pg.get_attribute(f'#snacks-a [data-id="{fids[0]}"]', "aria-checked")
+        b = await pg.get_attribute(f'#snacks-b [data-id="{fids[1]}"]', "aria-checked")
         check("W12 點擊格子帶入 ① 與 ③", a == "true" and b == "true")
 
         # 角色卡：未選運動時按鈕隱藏
         check("摘要卡：未選運動時按鈕隱藏", await pg.is_hidden("#make-card"))
-        await pg.fill("#ex-brisk_walk", "40"); await pg.dispatch_event("#ex-brisk_walk", "change")
+        e0 = [e for e in eids if e != "jog"][0]
+        await pg.fill(f"#ex-{e0}", "40"); await pg.dispatch_event(f"#ex-{e0}", "change")
         await pg.fill("#ex-jog", "10"); await pg.dispatch_event("#ex-jog", "change")
         check("摘要卡：選了運動後按鈕出現", await pg.is_visible("#make-card"))
         await pg.click("#make-card"); await pg.wait_for_selector("#card-result:not([hidden])")
@@ -70,9 +74,10 @@ async def main():
         check("摘要卡：輸入改變後舊卡片隱藏", await pg.is_hidden("#card-result"))
 
         # 最長的情況：四種運動都選＋比較結果，文字不得壓到底部註記（組員 A 曾回報的重疊問題）
-        await pg.click('#snacks-a [data-id="popcorn_chicken"]')
-        await pg.click('#snacks-b [data-id="chicken_nuggets"]')
-        for eid in ("brisk_walk", "jog", "cycling", "badminton"):
+        longest = await pg.evaluate("window.SNACK_DATA.foods.map(f=>[f.name.length,f.id]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])")
+        await pg.click(f'#snacks-a [data-id="{longest[0]}"]')
+        await pg.click(f'#snacks-b [data-id="{longest[1]}"]')
+        for eid in eids:
             await pg.fill(f"#ex-{eid}", "175"); await pg.dispatch_event(f"#ex-{eid}", "change")
         # 模擬較寬的中文字型（例如 Windows 的微軟正黑體），讓折行更多
         await pg.add_style_tag(content=":root{--font: 'Noto Serif CJK TC', 'Noto Sans CJK TC', serif !important; letter-spacing: 0.05em}")

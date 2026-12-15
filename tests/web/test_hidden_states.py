@@ -16,10 +16,12 @@ async def main():
         res = await pg.evaluate("""() => [...document.querySelectorAll('[hidden]')].map(e => (e.id||e.className)+':'+getComputedStyle(e).display)""")
         print("初始（未選第二份）:", res)
         assert all(r.endswith(":none") for r in res), res
-        await pg.click('#snacks-b [data-id="fries"]'); await pg.wait_for_timeout(300)
-        v = await pg.evaluate("getComputedStyle(document.getElementById('slider-box')).display"); print("選了薯條後 slider:", v); assert v != "none"
-        await pg.click('#snacks-a [data-id="fries"]'); await pg.wait_for_timeout(300)
-        v = await pg.evaluate("getComputedStyle(document.getElementById('slider-box')).display"); print("①改選薯條後 slider:", v); assert v == "none"
+        # 品項代碼從資料讀，不寫死（示範與真實資料都能跑）
+        fid = await pg.evaluate("window.SNACK_DATA.foods[1].id")
+        await pg.click(f'#snacks-b [data-id="{fid}"]'); await pg.wait_for_timeout(300)
+        v = await pg.evaluate("getComputedStyle(document.getElementById('slider-box')).display"); print(f"③選了 {fid} 後 slider:", v); assert v != "none"
+        await pg.click(f'#snacks-a [data-id="{fid}"]'); await pg.wait_for_timeout(300)
+        v = await pg.evaluate("getComputedStyle(document.getElementById('slider-box')).display"); print(f"①改選同一份 {fid} 後 slider:", v); assert v == "none"
         print("全部通過")
         await b.close()
 asyncio.run(main())

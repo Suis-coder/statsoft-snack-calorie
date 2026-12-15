@@ -11,15 +11,25 @@ ok("W01 Phi 對稱", () => { for (let x = -4; x <= 4; x += 0.5) assert(Math.abs(
 
 ok("σ 與 CV 互為反函數", () => { for (const c of [0.05, 0.2, 0.4]) assert(Math.abs(M.cvFromSigma(M.sigmaFromCv(c)) - c) < 1e-12); });
 
-ok("① 中位數 = 單點換算", () => {
+ok("① 中位數 = 單點換算 × exp((σp² − σf²)/2)（標示熱量為平均數，v1.8）", () => {
   const r = M.minutesRange(600, 7, 60, 0.15, 0.19);
-  assert(Math.abs(r.median - 600 / (7 * 60) * 60) < 1e-9);
+  const t0 = 600 / (7 * 60) * 60, sf2 = Math.log(1 + 0.15 ** 2), sp2 = Math.log(1 + 0.19 ** 2);
+  assert(Math.abs(r.point - t0) < 1e-9);
+  assert(Math.abs(r.median - t0 * Math.exp((sp2 - sf2) / 2)) < 1e-9);
   assert(r.lo < r.median && r.median < r.hi);
 });
+ok("① 誤差全為 0 → 範圍收斂成單點", () => {
+  const r = M.minutesRange(600, 7, 60, 0, 0);
+  assert(Math.abs(r.lo - r.point) < 1e-9 && Math.abs(r.hi - r.point) < 1e-9);
+});
 
-ok("W05 兩份熱量相同 → 可靠度 50%", () => {
-  const c = M.compare(400, 400, 0.2, 0.1);
+ok("W05 兩份熱量與誤差都相同 → 可靠度 50%", () => {
+  const c = M.compare(400, 400, 0.2, 0.2);
   assert(Math.abs(c.reliability - 0.5) < 1e-12);
+});
+ok("熱量相同、A 誤差較大 → P(A>B) 略低於 50%（A 的中位數較低）", () => {
+  const c = M.compare(400, 400, 0.3, 0.1);
+  assert(c.pAgtB < 0.5 && c.pAgtB > 0.4, c.pAgtB);
 });
 ok("W05 誤差 0 → 可靠度 100%", () => assert.strictEqual(M.compare(500, 400, 0.2, 0.2, 0).reliability, 1));
 ok("W11 滑桿拉到臨界誤差 → 可靠度 ≈ 90%", () => {

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雞排要跑多久？宵夜熱量換算可以信多少</title>
+<title>一份宵夜要運動多久？熱量換算的不確定性與比較可靠度</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="topnav">
-  <a class="brand" href="#top">雞排要跑多久？</a>
+  <a class="brand" href="#top">一份宵夜要運動多久？</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">選單</button>
   <nav id="nav-links" aria-label="頁面導覽">
     <a href="#summary">摘要</a>
@@ -29,7 +29,7 @@
 <section class="hero" id="top">
   <div class="hero-text">
     <p class="kicker">115-1 程式設計與統計軟體｜組別 G__</p>
-    <h1>雞排要跑多久？<br>宵夜熱量換算可以信多少</h1>
+    <h1>一份宵夜要運動多久？<br><span class="h1-sub">熱量換算的不確定性與比較可靠度</span></h1>
     <p class="lead">一份宵夜相當於多少運動，答案其實是一個範圍。來看看這個範圍有多大，以及兩份宵夜的比較什麼時候才可靠。</p>
     <a class="btn btn-primary" href="#play">開始試試</a>
   </div>
@@ -94,6 +94,7 @@
         </div>
         <p class="headline" id="s1-headline"></p>
         <p class="sub" id="s1-point"></p>
+        <p class="muted small" id="s1-note" hidden></p>
         <div class="chart-box"><canvas id="chart1" aria-describedby="chart1-alt"></canvas></div>
         <p class="chart-alt" id="chart1-alt"></p>
       </div>
@@ -216,8 +217,8 @@
   <h3>系統流程與 R／Python 分工</h3>
   <figure class="diagram">
     <a href="assets/diagrams/system_flow_dark.svg" title="開啟原尺寸"><img src="assets/diagrams/system_flow_dark.svg" width="1340" height="760" loading="lazy"
-      alt="系統流程圖：食藥署資料、Compendium 與 Byrne 經 Python 整理成 foods.csv、exercises.csv、params.json；分析線由組員 B 用 Python 模擬、R 獨立實作並畫圖；網站線由組員 A 用 Python 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中的步驟。"></a>
-    <figcaption>虛線框是依工作手冊規劃、尚未交付的步驟；網站目前使用示範資料。點圖可開啟原尺寸。</figcaption>
+      alt="系統流程圖：食藥署資料、Compendium 與 Byrne 經 Python 整理成 foods.csv、exercises.csv、params.json；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 用 Python 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中的步驟。"></a>
+    <figcaption>虛線框是尚未完成的步驟；網站已使用組員 B 的真實資料（12/15）。點圖可開啟原尺寸。</figcaption>
   </figure>
   <ul class="todo-list">
     <li><a href="https://github.com/Suis-coder/statsoft-snack-calorie">GitHub repo：statsoft-snack-calorie</a></li>
@@ -237,7 +238,7 @@
     <li><span class="t-date">12/12</span><div><strong>網站 v0.1 → v0.3</strong>：以 vibe coding 完成互動故事線、比較矩陣、結果卡；組員 A 手動測試回報 3 個問題並修正。</div></li>
     <li><span class="t-date">12/13</span><div><strong>AI skill 與文件</strong>：完成數值核對技能與兩次使用案例、README、AI 協作紀錄。</div></li>
     <li><span class="t-date">12/15</span><div><strong>不採用 AI 圖片</strong>：組員 A 認為角色插圖風格不夠專業，決定全部拿掉，把重點放回統計；角色卡改為結果摘要卡。</div></li>
-    <li><span class="t-date">12/15</span><div><strong>真實資料交接</strong>（預定）：組員 B 交出資料與圖表，網站換成真實數據並重跑核對。</div></li>
+    <li><span class="t-date">12/15</span><div><strong>真實資料交接</strong>：組員 B 交出資料、R 模擬與測試；網站換成真實數據，與 R 結果比對一致。兩人決定把標示熱量統一當平均數，並把題目改為「一份宵夜要運動多久？熱量換算的不確定性與比較可靠度」。</div></li>
   </ol>
   <p class="muted small">完整版本變化見 <a href="https://github.com/Suis-coder/statsoft-snack-calorie/commits/main">GitHub commit 歷史</a>。</p>
 </section>
@@ -292,7 +293,8 @@
     <li>食物熱量的誤差只包含成分的抽驗差異，不包含份量差異，因此範圍偏窄、比較的可靠度偏樂觀。臨界誤差本身不受影響，但用來對照的資料誤差範圍同樣未含份量差異，實際誤差可能更大。</li>
     <li>運動消耗以毛 MET 計算（含安靜代謝），算出的分鐘數比只計額外消耗時少約 14%（慢跑）到 23%（快走）。</li>
     <li>個人差異以文獻的安靜代謝資料近似，未校正其平均偏差（對運動消耗的影響方向與大小不確定），也假設與體重無關。</li>
-    <li>部分品項份量為假設值、樣本數小。</li>
+    <li>6 個品項中有 5 個在食藥署只有 2 筆抽驗，CV 本身很不穩定；因此結論以臨界誤差為主（15 組比較中有 9 組即使 CV 高到 40% 仍可靠）。</li>
+    <li>食藥署資料多為生的或未烹調的食品，例如「雞排」是生雞腿肉、未油炸，實際吃到的熱量更高，分鐘數偏低。</li>
   </ul>
   <p class="todo">（待填：公開範圍、更新日期）</p>
 </section>

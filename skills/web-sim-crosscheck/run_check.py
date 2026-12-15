@@ -70,8 +70,9 @@ def finish(code):
 
 
 # 步驟 1：前置檢查
-inputs = ([ROOT / "data/processed/foods.csv", ROOT / "data/reference/exercises.csv", ROOT / "data/reference/params.json"]
-          if REAL else [ROOT / "data/demo/foods_demo.csv", ROOT / "data/demo/exercises_demo.csv", ROOT / "data/demo/params_demo.json"])
+sys.path.insert(0, str(ROOT / "python"))
+import snackdata  # noqa: E402  （資料路徑只在 snackdata.py 定義一次）
+inputs = list(snackdata.paths(REAL))
 missing = [str(p.relative_to(ROOT)) for p in inputs + [ROOT / "site/assets/data.js", ROOT / "site/assets/model.js"] if not p.exists()]
 if not shutil.which("node"):
     missing.append("node（Node.js）")
@@ -109,13 +110,15 @@ for name, cmd in [
     last = out[-1] if out else "（沒有輸出）"
     rows.append((name, "通過" if code == 0 else "失敗", last if code == 0 else " / ".join(out[-4:])))
 
-# 步驟 6：與組員 B 的結果比對
+# 步驟 6：與組員 B 的 R 模擬結果比對（v1.8 起統一「標示熱量為平均數」後才能比）
 if REAL:
-    q1, q2 = ROOT / "results/q1_minutes.csv", ROOT / "results/q2_pairs.csv"
-    if not (q1.exists() and q2.exists()):
-        rows.append(("6 與組員 B 結果比對", "未執行", "results/q1_minutes.csv 或 q2_pairs.csv 不存在"))
+    need = [ROOT / "results/minutes_summary.csv", ROOT / "results/pairwise_reliability.csv"]
+    if not all(p.exists() for p in need):
+        rows.append(("6 與組員 B 結果比對", "未執行", "results/minutes_summary.csv 或 pairwise_reliability.csv 不存在"))
     else:
-        rows.append(("6 與組員 B 結果比對", "未執行", "結果檔已存在，但欄位名稱尚未與組員 B 確認；確認後補上比對程式"))
+        code, out = run([PY, "tests/web/check_vs_teamB.py"])
+        rows.append(("6 與組員 B 結果比對", "通過" if code == 0 else "失敗",
+                     " ".join(out[:1]) if code == 0 else " / ".join(out[-4:])))
 else:
     rows.append(("6 與組員 B 結果比對", "不適用", "示範資料模式"))
 

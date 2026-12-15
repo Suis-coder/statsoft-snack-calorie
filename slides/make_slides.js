@@ -11,7 +11,7 @@ const THEME = {
 };
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
-pres.title = "雞排要跑多久？宵夜熱量換算可以信多少";
+pres.title = "一份宵夜要運動多久？熱量換算的不確定性與比較可靠度";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
@@ -19,7 +19,7 @@ pres.defineSlideMaster({
   title: "CONTENT", background: { color: "1C1433" },
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.9, fontSize: 34, bold: true, color: "F1ECFA", valign: "middle", margin: 0 }, text: "" } },
-    { text: { text: "雞排要跑多久？", options: { x: 9.0, y: 7.0, w: 3.7, h: 0.35, fontSize: 12, color: "B9ADD6", align: "right", margin: 0 } } },
+    { text: { text: "一份宵夜要運動多久？", options: { x: 9.0, y: 7.0, w: 3.7, h: 0.35, fontSize: 12, color: "B9ADD6", align: "right", margin: 0 } } },
   ],
   slideNumber: { x: 0.6, y: 7.0, w: 0.6, h: 0.35, fontSize: 12, color: "B9ADD6" },
 });
@@ -36,18 +36,19 @@ function section(title, slides) { pres.addSection({ title }); return title; }
 let sec = section("題目與動機");
 let s = pres.addSlide({ sectionTitle: sec });
 s.background = { color: "1C1433" };
-s.addText("雞排要跑多久？", TB({ x: 0.8, y: 1.5, w: 6.5, h: 1.1, fontSize: 44, bold: true, color: "FF9A6B" }));
-s.addText("宵夜熱量換算可以信多少", TB({ x: 0.8, y: 2.65, w: 6.5, h: 0.8, fontSize: 32, bold: true }));
+s.addText("一份宵夜要運動多久？", TB({ x: 0.8, y: 1.4, w: 6.6, h: 1.1, fontSize: 40, bold: true, color: "FF9A6B" }));
+s.addText("熱量換算的不確定性與比較可靠度", TB({ x: 0.8, y: 2.55, w: 6.6, h: 0.8, fontSize: 28, bold: true }));
 s.addText("一份宵夜相當於多少運動，答案是一個範圍", TB({ x: 0.8, y: 3.6, w: 6.5, h: 0.6, color: "B9ADD6" }));
-// 範圍示意：90% 範圍的橫條＋單點換算的位置（示範數字）
+// 範圍示意：90% 範圍的橫條＋單點換算的位置（真實資料：雞排（生雞腿肉）、中份、60 公斤、慢跑；數字由網站公式算出）
+const R1 = { lo: 16, pt: 31, hi: 54 };
 card(s, 7.6, 1.5, 5.1, 3.2, "範圍示意");
-s.addText("一份炸雞排要慢跑幾分鐘？", TB({ x: 7.9, y: 1.75, w: 4.6, h: 0.5, fontSize: 20, color: "B9ADD6" }));
+s.addText("一份雞排要慢跑幾分鐘？", TB({ x: 7.9, y: 1.75, w: 4.6, h: 0.5, fontSize: 20, color: "B9ADD6" }));
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.2, y: 3.0, w: 3.9, h: 0.38, rectRadius: 0.19, fill: { color: "FF9A6B", transparency: 45 }, line: { color: "FF9A6B", width: 1 }, objectName: "90% 範圍" });
-s.addShape(pres.shapes.LINE, { x: 8.2 + 3.9 * (86 - 58) / (127 - 58), y: 2.85, w: 0, h: 0.68, line: { color: "F1ECFA", width: 3 }, objectName: "單點" });
-s.addText("58", TB({ x: 7.8, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, color: "FF9A6B", align: "center" }));
-s.addText("86", TB({ x: 8.2 + 3.9 * (86 - 58) / (127 - 58) - 0.4, y: 2.38, w: 0.8, h: 0.45, fontSize: 20, bold: true, align: "center" }));
-s.addText("127", TB({ x: 11.7, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, color: "FF9A6B", align: "center" }));
-s.addText("單點換算 86 分鐘；90% 範圍 58–127 分鐘（示範數字）", TB({ x: 7.9, y: 4.0, w: 4.6, h: 0.6, fontSize: 16, color: "B9ADD6" }));
+s.addShape(pres.shapes.LINE, { x: 8.2 + 3.9 * (R1.pt - R1.lo) / (R1.hi - R1.lo), y: 2.85, w: 0, h: 0.68, line: { color: "F1ECFA", width: 3 }, objectName: "單點" });
+s.addText(String(R1.lo), TB({ x: 7.8, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, color: "FF9A6B", align: "center" }));
+s.addText(String(R1.pt), TB({ x: 8.2 + 3.9 * (R1.pt - R1.lo) / (R1.hi - R1.lo) - 0.4, y: 2.38, w: 0.8, h: 0.45, fontSize: 20, bold: true, align: "center" }));
+s.addText(String(R1.hi), TB({ x: 11.7, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, color: "FF9A6B", align: "center" }));
+s.addText("單點換算 31 分鐘；90% 範圍 16–54 分鐘（食藥署生雞腿肉資料）", TB({ x: 7.9, y: 4.0, w: 4.6, h: 0.6, fontSize: 16, color: "B9ADD6" }));
 s.addText([{ text: "115-1 程式設計與統計軟體｜", options: {} }, todo("組別、成員姓名")],
   TB({ x: 0.8, y: 6.15, w: 12, h: 0.6, fontSize: 20, color: "B9ADD6" }));
 s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員；右側範圍示意在換成真實資料後更新數字。");
@@ -57,17 +58,16 @@ s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("換算通常只給一個數字", { placeholder: "title" });
 card(s, 0.6, 1.5, 5.6, 3.6, "單點換算");
 s.addText("網路上常見的說法", TB({ x: 0.9, y: 1.75, w: 5, h: 0.5, color: "B9ADD6" }));
-s.addText("86 分鐘", TB({ x: 0.9, y: 2.4, w: 5, h: 1.3, fontSize: 66, bold: true }));
-s.addText("一份炸雞排＝慢跑 86 分鐘", TB({ x: 0.9, y: 3.9, w: 5, h: 0.5 }));
-s.addText("（體重 60 公斤、慢跑 MET 7.0，示範數字）", TB({ x: 0.9, y: 4.45, w: 5.1, h: 0.5, fontSize: 18, color: "B9ADD6" }));
+s.addText("31 分鐘", TB({ x: 0.9, y: 2.4, w: 5, h: 1.3, fontSize: 66, bold: true }));
+s.addText("一份雞排＝慢跑 31 分鐘", TB({ x: 0.9, y: 3.9, w: 5, h: 0.5 }));
+s.addText("（60 公斤、慢跑 MET 7.5；生雞腿肉）", TB({ x: 0.9, y: 4.45, w: 5.1, h: 0.5, fontSize: 18, color: "B9ADD6" }));
 card(s, 7.1, 1.5, 5.6, 3.6, "考慮不確定性");
 s.addText("考慮熱量與個人差異後", TB({ x: 7.4, y: 1.75, w: 5, h: 0.5, color: "B9ADD6" }));
-s.addText("58–127 分鐘", TB({ x: 7.4, y: 2.4, w: 5.1, h: 1.3, fontSize: 60, bold: true, color: "FF9A6B" }));
-s.addText([todo("換成真實資料的數字")], TB({ x: 7.4, y: 3.9, w: 5, h: 0.6, fontSize: 20 }));
+s.addText("16–54 分鐘", TB({ x: 7.4, y: 2.4, w: 5.1, h: 1.3, fontSize: 60, bold: true, color: "FF9A6B" }));
 s.addShape(pres.shapes.RIGHT_ARROW, { x: 6.3, y: 3.0, w: 0.7, h: 0.6, fill: { color: "FF9A6B" }, line: { color: "FF9A6B" } });
 s.addText("PACE 標示：把熱量換成運動時間印在食品上。相對於不標示，可能減少點餐熱量（Daley 2020）；但比只標熱量多出的效果不明確（Seyedhamzeh 2018）。",
   TB({ x: 0.6, y: 5.5, w: 12.1, h: 1.0, fontSize: 20, color: "B9ADD6" }));
-s.addNotes("講者：組員 A（約 20 秒）。單一數字給人過度精確的印象；目前右側為示範資料的數字。");
+s.addNotes("講者：組員 A（約 20 秒）。單一數字給人過度精確的印象；數字來自食藥署「雞排（肉雞）」，是生雞腿肉、未油炸，實際吃到的雞排熱量更高；這裡要講的是範圍有多寬，不是確切分鐘數。");
 
 // ---------- 3 資料 ----------
 sec = section("資料與方法");
@@ -91,7 +91,7 @@ const DG = __dirname + "/../docs/diagrams/";
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("資料怎麼變成結果：兩條路線互相核對", { placeholder: "title" });
 s.addImage({ path: DG + "system_flow_dark.png", x: 1.77, y: 1.35, w: 9.79, h: 5.55,
-  altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 Python 模擬、R 獨立實作並畫圖；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。" });
+  altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。" });
 s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。虛線是尚未完成的步驟，交件前更新。");
 
 // ---------- 4 模型 ----------
@@ -106,9 +106,9 @@ s.addText("誤差怎麼進入模型", { placeholder: "title" });
 s.addShape(pres.shapes.RIGHT_ARROW, { x: 5.5, y: 3.2, w: 1.0, h: 0.8, fill: { color: "FF9A6B" }, line: { color: "FF9A6B" } });
 card(s, 6.8, 1.7, 5.9, 4.0, "結果是範圍");
 s.addText("運動時間是一個範圍", TB({ x: 7.1, y: 2.0, w: 5.3, h: 0.6, bold: true }));
-s.addText("中位數 T₀＝熱量 ÷（MET × 體重）× 60", TB({ x: 7.1, y: 2.9, w: 5.3, h: 0.9, color: "B9ADD6" }));
-s.addText("90% 範圍＝T₀ × exp(±1.645 σ)", TB({ x: 7.1, y: 3.9, w: 5.3, h: 0.9, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 20 秒）。兩種誤差都以對數常態分布表示。");
+s.addText("單點 T₀＝熱量÷(MET×體重)×60", TB({ x: 7.1, y: 2.9, w: 5.3, h: 0.9, fontSize: 22, color: "B9ADD6" }));
+s.addText("90% 範圍＝中位數×exp(±1.645σ)", TB({ x: 7.1, y: 3.9, w: 5.3, h: 0.9, fontSize: 22, color: "B9ADD6" }));
+s.addNotes("講者：組員 B（約 20 秒）。兩種誤差都以對數常態分布表示，標示熱量與個人消耗率都當平均數，所以中位數＝T₀ × exp((σp² − σf²)/2)，和 T₀ 差不到幾個百分點。");
 
 // ---------- 5 發現 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -142,7 +142,7 @@ s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("哪些比較可以相信", { placeholder: "title" });
 card(s, 0.6, 1.5, 7.6, 5.0, "矩陣位置");
 s.addText([todo("放比較矩陣或臨界誤差圖")], TB({ x: 0.9, y: 3.6, w: 7.0, h: 0.8, align: "center" }));
-s.addText("？／28", TB({ x: 8.6, y: 1.6, w: 4.1, h: 1.2, fontSize: 60, bold: true, color: "FF9A6B" }));
+s.addText("？／15", TB({ x: 8.6, y: 1.6, w: 4.1, h: 1.2, fontSize: 60, bold: true, color: "FF9A6B" }));
 s.addText("組的可靠度 ≥ 90%", TB({ x: 8.6, y: 2.9, w: 4.1, h: 0.6 }));
 s.addText([todo("填入組數")], TB({ x: 8.6, y: 3.6, w: 4.1, h: 0.5, fontSize: 18 }));
 s.addText([todo("哪些組合分不出來、原因")], TB({ x: 8.6, y: 4.5, w: 4.1, h: 1.8, color: "B9ADD6" }));
@@ -166,16 +166,16 @@ s.addNotes("講者：組員 A 實際操作網站示範（約 40 秒）。");
 sec = section("驗證與 AI 協作");
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("怎麼確定數字是對的", { placeholder: "title" });
-[["0.06", "個百分點", "精確公式 vs. 40 萬次模擬的最大差距"], ["608", "項 0 不符", "瀏覽器點過所有組合，畫面 vs. Python"],
- ["127", "項被抓到", "故意改錯公式，證明測試有效（突變測試）"]].forEach(([big, unit, d], i) => {
+[["0.56%", "最大相對差", "網站精確公式 vs. 組員 B 的 R 模擬（24 組分鐘數）"], ["420", "項 0 不符", "瀏覽器點過所有組合，畫面 vs. Python"],
+ ["96", "項被抓到", "故意改錯公式，證明測試有效（突變測試）"]].forEach(([big, unit, d], i) => {
   const x = 0.6 + i * 4.15;
   card(s, x, 1.6, 3.85, 4.2, "驗證 " + big);
   s.addText(big, TB({ x: x + 0.3, y: 1.9, w: 3.3, h: 1.2, fontSize: 60, bold: true, color: "FF9A6B" }));
   s.addText(unit, TB({ x: x + 0.3, y: 3.1, w: 3.3, h: 0.6, bold: true }));
   s.addText(d, TB({ x: x + 0.3, y: 3.9, w: 3.3, h: 1.7, color: "B9ADD6" }));
 });
-s.addText([todo("換成真實資料後的結果；Python vs. R 比對")], TB({ x: 0.6, y: 6.1, w: 12.1, h: 0.6, fontSize: 20 }));
-s.addNotes("講者：組員 A（約 50 秒）。目前數字為示範資料階段。");
+s.addText("另外：公式 vs. 40 萬次模擬相對差 < 0.1%；組員 B 的 R vs. Python 0.54%", TB({ x: 0.6, y: 6.1, w: 12.1, h: 0.6, fontSize: 20, color: "B9ADD6" }));
+s.addNotes("講者：組員 A（約 50 秒）。數字為 12/15 換成真實資料後的結果。");
 
 // ---------- 10 AI 協作 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -195,7 +195,8 @@ card(s, 6.9, 1.5, 5.8, 5.0, "限制");
 s.addText("限制", TB({ x: 7.2, y: 1.75, w: 5.2, h: 0.6, bold: true, color: "FF9A6B" }));
 s.addText([
   { text: "誤差未含份量，可靠度偏樂觀", options: { bullet: true, breakLine: true } },
-  { text: "部分品項樣本數小", options: { bullet: true, breakLine: true } },
+  { text: "多數品項只有 2 筆抽驗，結論以臨界誤差為主", options: { bullet: true, breakLine: true } },
+  { text: "食藥署多為生食材，分鐘數偏低", options: { bullet: true, breakLine: true } },
   { text: "MET 是族群平均", options: { bullet: true, breakLine: true } },
   { text: "不是醫療或營養建議", options: { bullet: true } },
 ], TB({ x: 7.2, y: 2.5, w: 5.2, h: 3.6, paraSpaceAfter: 10 }));
