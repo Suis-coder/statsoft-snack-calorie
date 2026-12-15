@@ -2,7 +2,7 @@
 const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell,
-  WidthType, ShadingType, BorderStyle, LevelFormat, PageNumber, Footer, Header,
+  WidthType, ShadingType, BorderStyle, LevelFormat, PageNumber, Footer, Header, ImageRun,
 } = require("docx");
 
 const FONT = { ascii: "Calibri", hAnsi: "Calibri", eastAsia: "Microsoft JhengHei" };
@@ -15,6 +15,11 @@ const H2 = (s) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [ne
 const B = (runs) => new Paragraph({ numbering: { reference: "bul", level: 0 }, children: Array.isArray(runs) ? runs : [t(runs)], spacing: { after: 60, line: 340 } });
 const cap = (s) => new Paragraph({ alignment: AlignmentType.CENTER, children: [t(s, { size: 20, bold: true })], spacing: { before: 60, after: 160 } });
 
+// 流程圖：由 docs/diagrams/make_diagrams.py 產生（白底版），寬度配合 A4 內容寬（約 600 px）
+const FIG = (file, w, h, alt) => new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120 }, children: [
+  new ImageRun({ type: "png", data: fs.readFileSync(__dirname + "/../docs/diagrams/" + file),
+    transformation: { width: w, height: h }, altText: { title: alt[0], description: alt[1], name: file } }),
+] });
 const W = 9026; // A4 內容寬度（左右邊界各 1 吋）
 const border = { style: BorderStyle.SINGLE, size: 4, color: "999999" };
 function table(headers, rows, widths) {
@@ -77,7 +82,10 @@ const children = [
   B("組員 B 產出的 CSV（食物、運動）與參數檔，經 python/06_make_datajs.py 轉成網頁用的 data.js。瀏覽器以本機檔案開啟網頁時不允許讀取 CSV 或 JSON，因此資料改以 JavaScript 檔載入。"),
   B("所有計算集中在 model.js，只使用第 3 章的精確公式，不在瀏覽器中跑模擬；畫面邏輯在 app.js。"),
   B("圖表使用 Chart.js 4.6.3（MIT 授權），套件檔放在網站資料夾中，不連外部網路。"),
-  cap("圖 1　系統流程：CSV → data.js → 網頁【待放圖】"),
+  FIG("system_flow_light.png", 600, 340, ["系統流程與 R／Python 分工",
+    "資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 Python 模擬、R 獨立實作並畫圖；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。"]),
+  cap("圖 1　系統流程與 R／Python 分工（虛線為規劃中、尚未交付的步驟；狀態截至 12/15）"),
+  P("圖 1 顯示兩條獨立的路線：分析線用模擬產生報告的結果，網站線只用精確公式即時計算。兩條路線讀同一組資料檔、彼此不共用程式，因此可以互相核對；AI skill 負責把網頁的數字與模擬結果比對。"),
   P("網頁以一條「故事線」引導使用者：① 選一份宵夜，看慢跑等四種運動的分鐘數範圍；② 自選運動組合，看它「相當於這份宵夜」的機率，以及達到 90% 還需慢跑幾分鐘；③ 選第二份宵夜比較，並可拖動誤差滑桿，觀察可靠度如何隨誤差下降；④ 把自己的結果整理成一張只有數字的摘要卡，可複製或下載。另有全品項比較矩陣，以及每段的展開解說。"),
   P("設計上的取捨："),
   B("機率不寫成 0% 或 100%，而是「不到 1%」「超過 99%」，避免誇大確定性；只有誤差為 0 時才寫 100%。"),
@@ -105,6 +113,9 @@ const children = [
   P("「測試通過」不代表程式正確，也可能是測試寫錯，因此另做突變測試：故意把網頁公式的係數 1.645 改成 1.60，比對測試抓到 127 項不符，證明測試確實有效。"),
   P("自動測試全部通過後，組員 A 實際操作網站仍發現三個問題，例如還沒選第二份宵夜時誤差滑桿就提早出現。原因是自動測試與程式出自同一個 AI，帶著相同的假設；修正後都已補進自動測試。AI 自行查核另修正了八個問題，包括極端機率被顯示成 100%、比較矩陣的顏色對比不足等。"),
   P("我們把數值核對的流程整理成一個 AI skill（skills/web-sim-crosscheck），並做了兩次使用：一次為正常情境；另一次模擬 CSV 已更新但網頁資料沒有重新產生，技能在第 2 步就停止並指出是哪一筆資料不一致，而不是只回報 64 項數字對不上。"),
+  FIG("ai_workflow_light.png", 600, 287, ["AI 協作流程與人工決策點",
+    "Define、Plan、Review、Code、Test、Reflect 六個階段，各列出 AI 的產出、人工決策與證據檔案；測試失敗時回到實作修正後重跑。"]),
+  cap("圖 6　AI 協作流程與人工決策點（★ 為人工決策；證據檔案見 GitHub repo）"),
   P([t("AI 協作方面，研究問題的轉向、規格書 12 項決定中有 8 項未照 AI 建議，以及上述手動測試，都記錄在 docs/ai-log/。"), todo("組員 B 的 AI 使用與 T01–T06 結果")]),
 
   H1("7  限制與反思"),

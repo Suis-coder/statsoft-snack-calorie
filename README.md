@@ -104,6 +104,12 @@ python skills/web-sim-crosscheck/run_check.py --real
 
 結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T06 見 `tests/test_log.md`（組員 B）。
 
+## 系統流程
+
+![系統流程與 R／Python 分工](docs/diagrams/system_flow_light.svg)
+
+虛線框為規劃中、尚未交付的步驟。AI 協作流程與人工決策點見 [`docs/diagrams/ai_workflow_light.svg`](docs/diagrams/ai_workflow_light.svg)。修改圖的內容只改 `docs/diagrams/make_diagrams.py`，再執行 `python docs/diagrams/make_diagrams.py`。
+
 ## 資料夾結構
 
 ```
@@ -117,6 +123,7 @@ site/              成果網站（index.htm 與 assets/）
 skills/            AI skill
 tests/             測試與紀錄
 docs/              規格書、手冊、大綱、會議紀錄、AI 協作紀錄
+docs/diagrams/     流程圖（make_diagrams.py 產生，網站／報告／簡報共用）
 ```
 
 ## AI 使用

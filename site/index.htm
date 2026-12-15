@@ -213,6 +213,12 @@
 
 <section id="code" class="section">
   <h2>程式與資料</h2>
+  <h3>系統流程與 R／Python 分工</h3>
+  <figure class="diagram">
+    <a href="assets/diagrams/system_flow_dark.svg" title="開啟原尺寸"><img src="assets/diagrams/system_flow_dark.svg" width="1340" height="760" loading="lazy"
+      alt="系統流程圖：食藥署資料、Compendium 與 Byrne 經 Python 整理成 foods.csv、exercises.csv、params.json；分析線由組員 B 用 Python 模擬、R 獨立實作並畫圖；網站線由組員 A 用 Python 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中的步驟。"></a>
+    <figcaption>虛線框是依工作手冊規劃、尚未交付的步驟；網站目前使用示範資料。點圖可開啟原尺寸。</figcaption>
+  </figure>
   <ul class="todo-list">
     <li><a href="https://github.com/Suis-coder/statsoft-snack-calorie">GitHub repo：statsoft-snack-calorie</a></li>
     <li>交件版本與 commit（待填）</li>
@@ -241,7 +247,12 @@
   <p>本專題大量使用 AI，但每一步都有人的判斷與獨立驗證。工具：Claude（選題、規格書、網站 vibe coding、測試）、Google Gemini（曾生成角色與插圖，評估後不採用）、另一個 AI 工具（早期建議，經查證後部分採用）。</p>
 
   <h3>協作流程</h3>
-  <ol class="flow" aria-label="AI 協作流程">
+  <figure class="diagram">
+    <a href="assets/diagrams/ai_workflow_dark.svg" title="開啟原尺寸"><img src="assets/diagrams/ai_workflow_dark.svg" width="1340" height="640" loading="lazy"
+      alt="AI 協作流程圖：Define、Plan、Review、Code、Test、Reflect 六個階段，各列出 AI 的產出、人工決策與證據檔案；測試失敗時回到實作修正後重跑，共修正 11 個問題。"></a>
+    <figcaption>★ 為人工決策點：由組員決定，AI 只提出選項與建議。下方是各階段證據的連結。</figcaption>
+  </figure>
+  <ol class="flow" aria-label="AI 協作流程各階段的證據連結">
     <li><span class="f-step">Define</span><span class="f-what">組員 A 質疑 AI 的前提，研究問題轉向「比較可不可靠」</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/ai-log/01_topic_and_method.md">紀錄 01</a></li>
     <li><span class="f-step">Plan</span><span class="f-what">AI 撰寫規格書與工作手冊，所有選項先討論</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/spec_website.md">規格書</a></li>
     <li><span class="f-step">Review</span><span class="f-what">組員 A 審查 12 項決定，8 項未照 AI 建議</span><a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/ai-log/02_spec_decisions.md">紀錄 02</a></li>

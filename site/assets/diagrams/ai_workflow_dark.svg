@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 640" width="1340" height="640" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei','PingFang TC',sans-serif">
+<title id="t">AI 協作流程與人工決策點</title><desc id="d">六個階段：Define、Plan、Review、Code、Test、Reflect。每階段分三列：AI 的產出、人的決定、證據檔案。人工決策點：研究問題轉向、先給選項再動手的規則、12 項規格決定中 8 項未照 AI 建議、手動找出 3 個 bug 並決定不採用 AI 插圖、不為通過而改門檻、未執行不得寫成通過。測試失敗時回到實作修正後重跑。</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E80B8"/></marker><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9A6B"/></marker></defs>
+<rect width="1340" height="640" fill="#1C1433"/>
+<text x="20" y="176.0" font-size="17" font-weight="700" fill="#B9ADD6" text-anchor="start">AI 產出</text>
+<text x="20" y="316.0" font-size="17" font-weight="700" fill="#FF9A6B" text-anchor="start">人工決策</text>
+<text x="20" y="441.0" font-size="17" font-weight="700" fill="#B9ADD6" text-anchor="start">證據</text>
+<rect x="120" y="30" width="192" height="56" rx="28" fill="#3D3166"/>
+<text x="216.0" y="65" font-size="19" font-weight="700" fill="#F1ECFA" text-anchor="middle">Define｜定義問題</text>
+<path d="M313,58 L323,58" fill="none" stroke="#8E80B8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="120" y="110" width="192" height="120" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="134" y="140" font-size="18" font-weight="700" fill="#F1ECFA" text-anchor="start">提出選題</text>
+<text x="134" y="166" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">「宵夜運動債」</text>
+<text x="134" y="188" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">與統計問題</text>
+<rect x="120" y="250" width="192" height="120" rx="12" fill="#3A2440" stroke="#FF9A6B" stroke-width="1.6"/>
+<text x="134" y="280" font-size="17" font-weight="700" fill="#F1ECFA" text-anchor="start">★ 質疑前提</text>
+<text x="134" y="306" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">「誤差本來就很大」</text>
+<text x="134" y="328" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">→ 改問比較可不可靠</text>
+<rect x="120" y="390" width="192" height="90" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="134" y="420" font-size="15" font-weight="700" fill="#F1ECFA" text-anchor="start">ai-log/01</text>
+<rect x="324" y="30" width="192" height="56" rx="28" fill="#3D3166"/>
+<text x="420.0" y="65" font-size="19" font-weight="700" fill="#F1ECFA" text-anchor="middle">Plan｜規劃</text>
+<path d="M517,58 L527,58" fill="none" stroke="#8E80B8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="324" y="110" width="192" height="120" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="338" y="140" font-size="18" font-weight="700" fill="#F1ECFA" text-anchor="start">寫規格書</text>
+<text x="338" y="166" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">組員 B 工作手冊</text>
+<text x="338" y="188" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">分工與時程</text>
+<rect x="324" y="250" width="192" height="120" rx="12" fill="#3A2440" stroke="#FF9A6B" stroke-width="1.6"/>
+<text x="338" y="280" font-size="17" font-weight="700" fill="#F1ECFA" text-anchor="start">★ 定協作規則</text>
+<text x="338" y="306" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">先給選項、討論後</text>
+<text x="338" y="328" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">才動手</text>
+<rect x="324" y="390" width="192" height="90" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="338" y="420" font-size="15" font-weight="700" fill="#F1ECFA" text-anchor="start">spec_website.md</text>
+<text x="338" y="446" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">handbook、CLAUDE.md</text>
+<rect x="528" y="30" width="192" height="56" rx="28" fill="#3D3166"/>
+<text x="624.0" y="65" font-size="19" font-weight="700" fill="#F1ECFA" text-anchor="middle">Review｜審查</text>
+<path d="M721,58 L731,58" fill="none" stroke="#8E80B8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="528" y="110" width="192" height="120" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="542" y="140" font-size="18" font-weight="700" fill="#F1ECFA" text-anchor="start">列出選項與建議</text>
+<text x="542" y="166" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">每項規格決定</text>
+<rect x="528" y="250" width="192" height="120" rx="12" fill="#3A2440" stroke="#FF9A6B" stroke-width="1.6"/>
+<text x="542" y="280" font-size="17" font-weight="700" fill="#F1ECFA" text-anchor="start">★ 12 項中 8 項</text>
+<text x="542" y="306" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">沒照 AI 建議</text>
+<text x="542" y="328" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">外部審查後改寫限制</text>
+<rect x="528" y="390" width="192" height="90" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="542" y="420" font-size="15" font-weight="700" fill="#F1ECFA" text-anchor="start">ai-log/02、05</text>
+<rect x="732" y="30" width="192" height="56" rx="28" fill="#3D3166"/>
+<text x="828.0" y="65" font-size="19" font-weight="700" fill="#F1ECFA" text-anchor="middle">Code｜實作</text>
+<path d="M925,58 L935,58" fill="none" stroke="#8E80B8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="732" y="110" width="192" height="120" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="746" y="140" font-size="18" font-weight="700" fill="#F1ECFA" text-anchor="start">vibe coding</text>
+<text x="746" y="166" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">網站、報告、簡報</text>
+<text x="746" y="188" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">依規格書</text>
+<rect x="732" y="250" width="192" height="120" rx="12" fill="#3A2440" stroke="#FF9A6B" stroke-width="1.6"/>
+<text x="746" y="280" font-size="17" font-weight="700" fill="#F1ECFA" text-anchor="start">★ 操作找出 3 個 bug</text>
+<text x="746" y="306" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">決定不採用 AI 插圖</text>
+<rect x="732" y="390" width="192" height="90" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="746" y="420" font-size="15" font-weight="700" fill="#F1ECFA" text-anchor="start">site/、ai-log/03</text>
+<text x="746" y="446" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">commit 歷史</text>
+<rect x="936" y="30" width="192" height="56" rx="28" fill="#3D3166"/>
+<text x="1032.0" y="65" font-size="19" font-weight="700" fill="#F1ECFA" text-anchor="middle">Test｜測試</text>
+<path d="M1129,58 L1139,58" fill="none" stroke="#8E80B8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="936" y="110" width="192" height="120" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="950" y="140" font-size="18" font-weight="700" fill="#F1ECFA" text-anchor="start">自動測試</text>
+<text x="950" y="166" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">單元、模擬比對、</text>
+<text x="950" y="188" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">瀏覽器、突變測試</text>
+<rect x="936" y="250" width="192" height="120" rx="12" fill="#3A2440" stroke="#FF9A6B" stroke-width="1.6"/>
+<text x="950" y="280" font-size="17" font-weight="700" fill="#F1ECFA" text-anchor="start">★ 判斷失敗原因</text>
+<text x="950" y="306" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">不改門檻求通過</text>
+<rect x="936" y="390" width="192" height="90" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="950" y="420" font-size="15" font-weight="700" fill="#F1ECFA" text-anchor="start">tests/web/</text>
+<text x="950" y="446" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">ai-log/04</text>
+<rect x="1140" y="30" width="192" height="56" rx="28" fill="#3D3166"/>
+<text x="1236.0" y="65" font-size="19" font-weight="700" fill="#F1ECFA" text-anchor="middle">Reflect｜反思</text>
+<rect x="1140" y="110" width="192" height="120" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="1154" y="140" font-size="18" font-weight="700" fill="#F1ECFA" text-anchor="start">整理成 AI skill</text>
+<text x="1154" y="166" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">網頁 vs. 模擬核對</text>
+<text x="1154" y="188" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">兩個使用案例</text>
+<rect x="1140" y="250" width="192" height="120" rx="12" fill="#3A2440" stroke="#FF9A6B" stroke-width="1.6"/>
+<text x="1154" y="280" font-size="17" font-weight="700" fill="#F1ECFA" text-anchor="start">★ 未執行≠通過</text>
+<text x="1154" y="306" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">記錄剩餘限制</text>
+<rect x="1140" y="390" width="192" height="90" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
+<text x="1154" y="420" font-size="15" font-weight="700" fill="#F1ECFA" text-anchor="start">skills/web-sim-</text>
+<text x="1154" y="446" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">crosscheck/</text>
+<path d="M1032.0,480 L1032.0,530 L828.0,530 L828.0,482" fill="none" stroke="#FF9A6B" stroke-width="2" marker-end="url(#arA)"/>
+<text x="930.0" y="556" font-size="16" font-weight="700" fill="#FF9A6B" text-anchor="middle">測試失敗 → 修正 → 重跑（共修正 11 個問題）</text>
+<text x="120" y="610" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">★ 人工決策點：由組員決定，AI 只提出選項與建議。證據路徑相對於 GitHub repo 的 docs/ 或根目錄。</text>
+</svg>

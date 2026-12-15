@@ -85,6 +85,15 @@ s.addText("資料從哪裡來", { placeholder: "title" });
 s.addText([todo("選入的品項數與篩選規則")], TB({ x: 0.6, y: 5.9, w: 12.1, h: 0.6 }));
 s.addNotes("講者：組員 B（約 20 秒）。");
 
+// ---------- 4 系統流程（新增）----------
+// 圖由 docs/diagrams/make_diagrams.py 產生（深色版），與網站、報告同一份來源
+const DG = __dirname + "/../docs/diagrams/";
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
+s.addText("資料怎麼變成結果：兩條路線互相核對", { placeholder: "title" });
+s.addImage({ path: DG + "system_flow_dark.png", x: 1.77, y: 1.35, w: 9.79, h: 5.55,
+  altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 Python 模擬、R 獨立實作並畫圖；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。" });
+s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。虛線是尚未完成的步驟，交件前更新。");
+
 // ---------- 4 模型 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("誤差怎麼進入模型", { placeholder: "title" });
@@ -171,14 +180,9 @@ s.addNotes("講者：組員 A（約 50 秒）。目前數字為示範資料階�
 // ---------- 10 AI 協作 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("人在 AI 協作中做了什麼", { placeholder: "title" });
-[["研究問題轉向", "質疑 AI 未查證的前提，改問「比較可不可靠」"], ["8／12", "規格書決定中，8 項沒照 AI 建議"], ["3 個 bug", "自動測試全過後，人工操作仍找到的問題"]]
-  .forEach(([h, d], i) => {
-    const y = 1.55 + i * 1.75;
-    card(s, 0.6, y, 12.1, 1.5, h);
-    s.addText(h, TB({ x: 0.95, y: y + 0.4, w: 3.4, h: 0.7, fontSize: 30, bold: true, color: "FF9A6B", valign: "middle" }));
-    s.addText(d, TB({ x: 4.5, y: y + 0.4, w: 7.9, h: 0.7, valign: "middle" }));
-  });
-s.addNotes("講者：組員 A（約 50 秒）。細節見 docs/ai-log。");
+s.addImage({ path: DG + "ai_workflow_dark.png", x: 0.8, y: 1.3, w: 11.72, h: 5.6,
+  altText: "AI 協作流程圖：Define、Plan、Review、Code、Test、Reflect 六個階段，各列出 AI 的產出、人工決策與證據檔案；測試失敗時回到實作修正後重跑，共修正 11 個問題。" });
+s.addNotes("講者：組員 A（約 50 秒）。重點講橘色的人工決策列：研究問題轉向、12 項中 8 項沒照 AI 建議、手動找出 3 個 bug、不採用 AI 插圖。細節見 docs/ai-log。");
 
 // ---------- 11 結論 ----------
 sec = section("結論與限制");

@@ -207,6 +207,9 @@ input[type="number"] { font: inherit; width: 110px; padding: 6px 10px; border-ra
 .timeline a { margin-left: 6px; }
 
 /* AI 協作流程 */
+.diagram { margin: 10px 0 18px; }
+.diagram img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.diagram figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
 .flow { list-style: none; padding: 0; margin: 10px 0 24px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: f; }
 .flow li { background: var(--card); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; position: relative;
   box-shadow: 0 0 0 1px rgba(255,154,107,0.12); }
