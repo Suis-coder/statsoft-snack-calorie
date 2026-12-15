@@ -1,31 +1,34 @@
-## ¸ê®Æ»Pµ{¦¡¡]²Õ­û B¡^
+## è³‡æ–™èˆ‡ç¨‹å¼ï¼ˆçµ„å“¡ Bï¼‰
 
-### Àô¹Ò
-- Windows 11¡BR 4.6.1¡BPython 3.14.6¡]Anaconda ¬°¥»Åé¡A®M¥ó¸Ë¦b .venv¡^
-- R ®M¥óª©¥»¨£ results/sessionInfo_R.txt¡FPython ®M¥ó¨£ requirements.txt
+### è³‡æ–™èªªæ˜
+åŸå§‹è³‡æ–™ä¾†æºã€SHA256 æŒ‡ç´‹ã€æ¬„ä½å®šç¾©èˆ‡ç¯©é¸éç¨‹ï¼Œè©³è¦‹ [docs/data_dictionary.md](docs/data_dictionary.md)ã€‚
 
-### ¦w¸Ë
-R¡G¦b RStudio ¶}±Ò±M®×«á¡AConsole °õ¦æ renv::restore()
-Python¡G
+### ç’°å¢ƒ
+- Windows 11ã€R 4.6.1ã€Python 3.14.6ï¼ˆAnaconda ç‚ºæœ¬é«”ï¼Œå¥—ä»¶è£åœ¨ .venvï¼‰
+- R å¥—ä»¶ç‰ˆæœ¬è¦‹ results/sessionInfo_R.txtï¼›Python å¥—ä»¶è¦‹ requirements.txt
+
+### å®‰è£
+Rï¼šåœ¨ RStudio é–‹å•Ÿå°ˆæ¡ˆå¾Œï¼ŒConsole åŸ·è¡Œ renv::restore()
+Pythonï¼š
     python -m venv .venv
     .venv\Scripts\activate
     pip install -r requirements.txt
-¡]­Y RStudio Console °õ¦æ Python ¥X²{§ä¤£¨ì DLL¡A½Ğª½±µ¥Î Terminal °õ¦æ¡C¡^
+ï¼ˆè‹¥ RStudio Console åŸ·è¡Œ Python å‡ºç¾æ‰¾ä¸åˆ° DLLï¼Œè«‹ç›´æ¥ç”¨ Terminal åŸ·è¡Œã€‚ï¼‰
 
-### °õ¦æ¶¶§Ç
-1. python scripts/01_screen_foods.py      ²£¥Í¬dÃÒªí
-2. python scripts/02_build_handoff.py     ²£¥Í foods.csv¡Bexercises.csv¡Bparams.json
-3. ¦b RStudio Source scripts/03_simulate.R ²£¥Í results/ »P figures/
-4. python scripts/04_check_python.py      ²£¥Í tests/test_results.csv
+### åŸ·è¡Œé †åº
+1. python scripts/01_screen_foods.py      ç”¢ç”ŸæŸ¥è­‰è¡¨
+2. python scripts/02_build_handoff.py     ç”¢ç”Ÿ foods.csvã€exercises.csvã€params.json
+3. åœ¨ RStudio Source scripts/03_simulate.R ç”¢ç”Ÿ results/ èˆ‡ figures/
+4. python scripts/04_check_python.py      ç”¢ç”Ÿ tests/test_results.csv
 
-### ³Ì¤p¥Ü¨Ò»P¹w´Á¿é¥X
-¬µÂû±Æ ¡Ñ ºC¶]ªº¤¤¦ì¼Æ¬ù 29.7819219819444 ¤ÀÄÁ¡]90% °Ï¶¡ 16.3687268409929¡V53.9562698114062¡^¡A­«¶]ªº®t¶ZÀ³¦b 2% ¥H¤º¡C
+### æœ€å°ç¤ºä¾‹èˆ‡é æœŸè¼¸å‡º
+ç‚¸é›æ’ Ã— æ…¢è·‘çš„ä¸­ä½æ•¸ç´„ 29.7819219819444 åˆ†é˜ï¼ˆ90% å€é–“ 16.3687268409929â€“53.9562698114062ï¼‰ï¼Œé‡è·‘çš„å·®è·æ‡‰åœ¨ 2% ä»¥å…§ã€‚
 
-### ¶Ã¼Æ
-ºØ¤l 20261212¡B¼ÒÀÀ 100,000 ¦¸¡FR »P Python ªº¶Ã¼Æ¤£¦P¡A¥Î T04¡BT05 ªº®e®t¤ñ¹ï¡C
+### äº‚æ•¸
+ç¨®å­ 20261212ã€æ¨¡æ“¬ 100,000 æ¬¡ï¼›R èˆ‡ Python çš„äº‚æ•¸ä¸åŒï¼Œç”¨ T04ã€T05 çš„å®¹å·®æ¯”å°ã€‚
 
-### ¤wª¾­­¨î
-- ­¹ÃÄ¸p¸ê®Æ¦h¬°¥Íªº©Î§N­á¥¼²i½Õªº­¹«~
-- Á`ºÒ¤ô¤Æ¦Xª«¨S¦³¼Ğ·Ç®t¡A¥H¦P«~¶µ¨ä¥LÀç¾i¯Àªº¥­§¡ CV ¸É¤W
-- ¼ö¶q SD ªº±Àºâ°²³]¤T¤jÀç¾i¯À©¼¦¹¿W¥ß
-- °t³t©T©w¡A¤£·í§@»~®t
+### å·²çŸ¥é™åˆ¶
+- é£Ÿè—¥ç½²è³‡æ–™å¤šç‚ºç”Ÿçš„æˆ–å†·å‡æœªçƒ¹èª¿çš„é£Ÿå“
+- ç¸½ç¢³æ°´åŒ–åˆç‰©æ²’æœ‰æ¨™æº–å·®ï¼Œä»¥åŒå“é …å…¶ä»–ç‡Ÿé¤Šç´ çš„å¹³å‡ CV è£œä¸Š
+- ç†±é‡ SD çš„æ¨ç®—å‡è¨­ä¸‰å¤§ç‡Ÿé¤Šç´ å½¼æ­¤ç¨ç«‹
+- é…é€Ÿå›ºå®šï¼Œä¸ç•¶ä½œèª¤å·®
