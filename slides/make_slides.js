@@ -2,7 +2,6 @@
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require(process.env.PPTX_SKILL_DIR + "/scripts/apply_theme.js"); // 由 pptx 技能提供
 
-const A = "/home/claude/statsoft-snack-calorie/site/assets/";
 const THEME = {
   name: "Night Market",
   headFontFace: "Microsoft JhengHei", bodyFontFace: "Microsoft JhengHei",
@@ -37,15 +36,21 @@ function section(title, slides) { pres.addSection({ title }); return title; }
 let sec = section("題目與動機");
 let s = pres.addSlide({ sectionTitle: sec });
 s.background = { color: "1C1433" };
-s.addImage({ path: A + "art/header.jpg", x: 3.0, y: 0, w: 10.33, h: 5.81, objectName: "頁首插圖",
-  altText: "夜市小巷與燈籠精靈" });
-s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 5.81, w: 13.33, h: 1.69, fill: { color: "1C1433" }, line: { color: "1C1433" } });
-s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 4.6, h: 5.81, fill: { color: "1C1433", transparency: 8 }, line: { color: "1C1433", transparency: 100 } });
-s.addText("雞排要跑多久？", TB({ x: 0.6, y: 1.6, w: 4.6, h: 1.0, fontSize: 40, bold: true, color: "FF9A6B" }));
-s.addText("宵夜熱量換算可以信多少", TB({ x: 0.6, y: 2.6, w: 4.4, h: 1.2, fontSize: 28, bold: true }));
+s.addText("雞排要跑多久？", TB({ x: 0.8, y: 1.5, w: 6.5, h: 1.1, fontSize: 44, bold: true, color: "FF9A6B" }));
+s.addText("宵夜熱量換算可以信多少", TB({ x: 0.8, y: 2.65, w: 6.5, h: 0.8, fontSize: 32, bold: true }));
+s.addText("一份宵夜相當於多少運動，答案是一個範圍", TB({ x: 0.8, y: 3.6, w: 6.5, h: 0.6, color: "B9ADD6" }));
+// 範圍示意：90% 範圍的橫條＋單點換算的位置（示範數字）
+card(s, 7.6, 1.5, 5.1, 3.2, "範圍示意");
+s.addText("一份炸雞排要慢跑幾分鐘？", TB({ x: 7.9, y: 1.75, w: 4.6, h: 0.5, fontSize: 20, color: "B9ADD6" }));
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.2, y: 3.0, w: 3.9, h: 0.38, rectRadius: 0.19, fill: { color: "FF9A6B", transparency: 45 }, line: { color: "FF9A6B", width: 1 }, objectName: "90% 範圍" });
+s.addShape(pres.shapes.LINE, { x: 8.2 + 3.9 * (86 - 58) / (127 - 58), y: 2.85, w: 0, h: 0.68, line: { color: "F1ECFA", width: 3 }, objectName: "單點" });
+s.addText("58", TB({ x: 7.8, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, color: "FF9A6B", align: "center" }));
+s.addText("86", TB({ x: 8.2 + 3.9 * (86 - 58) / (127 - 58) - 0.4, y: 2.38, w: 0.8, h: 0.45, fontSize: 20, bold: true, align: "center" }));
+s.addText("127", TB({ x: 11.7, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, color: "FF9A6B", align: "center" }));
+s.addText("單點換算 86 分鐘；90% 範圍 58–127 分鐘（示範數字）", TB({ x: 7.9, y: 4.0, w: 4.6, h: 0.6, fontSize: 16, color: "B9ADD6" }));
 s.addText([{ text: "115-1 程式設計與統計軟體｜", options: {} }, todo("組別、成員姓名")],
-  TB({ x: 0.6, y: 6.15, w: 12, h: 0.6, fontSize: 20, color: "B9ADD6" }));
-s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員。");
+  TB({ x: 0.8, y: 6.15, w: 12, h: 0.6, fontSize: 20, color: "B9ADD6" }));
+s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員；右側範圍示意在換成真實資料後更新數字。");
 
 // ---------- 2 動機 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -57,7 +62,7 @@ s.addText("一份炸雞排＝慢跑 86 分鐘", TB({ x: 0.9, y: 3.9, w: 5, h: 0.
 s.addText("（體重 60 公斤、慢跑 MET 7.0，示範數字）", TB({ x: 0.9, y: 4.45, w: 5.1, h: 0.5, fontSize: 18, color: "B9ADD6" }));
 card(s, 7.1, 1.5, 5.6, 3.6, "考慮不確定性");
 s.addText("考慮熱量與個人差異後", TB({ x: 7.4, y: 1.75, w: 5, h: 0.5, color: "B9ADD6" }));
-s.addText("57–129 分鐘", TB({ x: 7.4, y: 2.4, w: 5.1, h: 1.3, fontSize: 60, bold: true, color: "FF9A6B" }));
+s.addText("58–127 分鐘", TB({ x: 7.4, y: 2.4, w: 5.1, h: 1.3, fontSize: 60, bold: true, color: "FF9A6B" }));
 s.addText([todo("換成真實資料的數字")], TB({ x: 7.4, y: 3.9, w: 5, h: 0.6, fontSize: 20 }));
 s.addShape(pres.shapes.RIGHT_ARROW, { x: 6.3, y: 3.0, w: 0.7, h: 0.6, fill: { color: "FF9A6B" }, line: { color: "FF9A6B" } });
 s.addText("PACE 標示：把熱量換成運動時間印在食品上。相對於不標示，可能減少點餐熱量（Daley 2020）；但比只標熱量多出的效果不明確（Seyedhamzeh 2018）。",
@@ -99,12 +104,18 @@ s.addNotes("講者：組員 B（約 20 秒）。兩種誤差都以對數常態�
 // ---------- 5 發現 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("有用的性質：比較時，體重和代謝差異都會抵消", { placeholder: "title" });
-s.addImage({ path: A + "characters/base.jpg", x: 0.6, y: 1.7, w: 3.6, h: 3.6, rounding: false, objectName: "燈籠精靈", altText: "燈籠精靈角色" });
 s.addText("同一個人做同一種運動比較兩份宵夜時，體重、代謝快慢和 MET 同時出現在兩邊，互相抵消。",
-  TB({ x: 4.7, y: 1.7, w: 8.0, h: 1.5 }));
-card(s, 4.7, 3.4, 8.0, 1.5, "公式");
-s.addText("P(A＞B)＝Φ( ln(L_A ÷ L_B) ÷ √(σ_A² ＋ σ_B²) )", TB({ x: 5.0, y: 3.75, w: 7.5, h: 0.8, fontSize: 22, bold: true, color: "FF9A6B" }));
-s.addText("所以比較的可靠度有精確公式，可以拿模擬驗證；式中 σ 只含食物熱量的誤差。", TB({ x: 4.7, y: 5.3, w: 8.0, h: 0.8, color: "B9ADD6" }));
+  TB({ x: 0.6, y: 1.45, w: 12.1, h: 0.9 }));
+[["A", "L_A"], ["B", "L_B"]].forEach(([h, Lx], i) => {
+  const x = 0.6 + i * 6.25;
+  card(s, x, 2.55, 5.85, 1.5, h + " 的分鐘數");
+  s.addText(h + " 的分鐘數", TB({ x: x + 0.3, y: 2.7, w: 5.3, h: 0.45, fontSize: 18, color: "B9ADD6" }));
+  s.addText(Lx + " ÷（MET×體重×代謝）", TB({ x: x + 0.3, y: 3.2, w: 5.3, h: 0.6, fontSize: 24, bold: true }));
+});
+s.addText("括號內兩邊相同 → 比較時只剩 L_A 與 L_B 的不確定性", TB({ x: 0.6, y: 4.2, w: 12.1, h: 0.5, fontSize: 20, color: "FFE3A3", align: "center" }));
+card(s, 2.2, 4.85, 8.9, 1.1, "公式");
+s.addText("P(A＞B)＝Φ( ln(L_A ÷ L_B) ÷ √(σ_A² ＋ σ_B²) )", TB({ x: 2.5, y: 5.15, w: 8.3, h: 0.6, fontSize: 24, bold: true, color: "FF9A6B", align: "center" }));
+s.addText("式中 σ 只含食物熱量的誤差；可以拿模擬驗證。", TB({ x: 0.6, y: 6.15, w: 12.1, h: 0.5, fontSize: 20, color: "B9ADD6", align: "center" }));
 s.addNotes("講者：組員 B（約 20 秒）。這是代數上必然成立的性質（不是實證發現），讓網頁可以不跑模擬、直接用公式。");
 
 // ---------- 6 結果一 ----------
@@ -131,16 +142,15 @@ s.addNotes("講者：組員 B（約 40 秒）。");
 // ---------- 8 網站 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("網站：一條故事線", { placeholder: "title" });
-[["①", "選一份宵夜", "看運動時間範圍"], ["②", "運動組合", "相當的機率"], ["③", "跟另一份比", "可靠度與滑桿"], ["④", "角色卡", "5 種運動風格"]]
+[["①", "選一份宵夜", "看運動時間範圍"], ["②", "運動組合", "相當的機率"], ["③", "跟另一份比", "可靠度與滑桿"], ["④", "結果摘要", "可複製、下載"]]
   .forEach(([n, h, d], i) => {
     const x = 0.6 + i * 3.1;
     card(s, x, 1.5, 2.85, 2.4, "步驟 " + n);
     s.addText(n + " " + h, TB({ x: x + 0.25, y: 1.75, w: 2.4, h: 0.6, bold: true, color: "FF9A6B" }));
     s.addText(d, TB({ x: x + 0.25, y: 2.5, w: 2.4, h: 1.2, color: "B9ADD6" }));
   });
-["walk", "jog", "cycle", "badminton", "mix"].forEach((k, i) => {
-  s.addImage({ path: A + "characters/" + k + ".jpg", x: 0.6 + i * 2.5, y: 4.3, w: 2.1, h: 2.1, objectName: "角色 " + k, altText: "燈籠精靈角色：" + k });
-});
+card(s, 0.6, 4.2, 12.1, 2.4, "網站截圖位置");
+s.addText([todo("放網站畫面截圖（換成真實資料後）")], TB({ x: 0.9, y: 5.15, w: 11.5, h: 0.6, align: "center" }));
 s.addNotes("講者：組員 A 實際操作網站示範（約 40 秒）。");
 
 // ---------- 9 驗證 ----------
@@ -200,7 +210,7 @@ s.addText([
   { text: "Daley et al. (2020) J Epidemiol Community Health 74(3):269–275", options: { breakLine: true } },
   { text: "Seyedhamzeh et al. (2018) Int J Behav Nutr Phys Act 15:88", options: { breakLine: true } },
   { text: "Urban et al. (2011) JAMA 306(3):287–293", options: { breakLine: true } },
-  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）；插圖由 Google Gemini 生成" },
+  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）" },
 ], TB({ x: 0.6, y: 3.8, w: 12.1, h: 2.8, fontSize: 18, color: "B9ADD6", paraSpaceAfter: 6 }));
 s.addNotes("講者：兩人。");
 
