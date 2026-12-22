@@ -156,17 +156,18 @@ s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審�
 
 // ---------- 8 網站 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
-s.addText("網站：一條故事線", { placeholder: "title" });
-[["①", "選一份宵夜", "看運動時間範圍"], ["②", "運動組合", "相當的機率"], ["③", "跟另一份比", "可靠度與滑桿"], ["④", "結果摘要", "可複製、下載"]]
-  .forEach(([n, h, d], i) => {
+s.addText("網站：三個工具，各一個分頁", { placeholder: "title" });
+[["宵夜換算", "要運動多久？", "四種運動的範圍"], ["運動夠不夠", "今天的運動夠嗎？", "機率＋還差幾分鐘"], ["兩份比較", "A 真的比 B 高嗎？", "可靠度＋比較矩陣"], ["研究結果", "整體發現", "R 圖表與驗證"]]
+  .forEach(([h, q, d], i) => {
     const x = 0.6 + i * 3.1;
-    card(s, x, 1.5, 2.85, 2.4, "步驟 " + n);
-    s.addText(n + " " + h, TB({ x: x + 0.25, y: 1.75, w: 2.4, h: 0.6, bold: true, color: "FF9A6B" }));
-    s.addText(d, TB({ x: x + 0.25, y: 2.5, w: 2.4, h: 1.2, color: "B9ADD6" }));
+    card(s, x, 1.5, 2.85, 2.4, "分頁 " + h);
+    s.addText(h, TB({ x: x + 0.25, y: 1.7, w: 2.4, h: 0.6, bold: true, color: "FF9A6B" }));
+    s.addText(q, TB({ x: x + 0.25, y: 2.35, w: 2.4, h: 0.6, fontSize: 20 }));
+    s.addText(d, TB({ x: x + 0.25, y: 2.95, w: 2.4, h: 0.8, fontSize: 18, color: "B9ADD6" }));
   });
-s.addImage({ path: __dirname + "/assets/site_step1.png", x: 0.6, y: 4.15, w: 12.1, h: 2.45,
-  altText: "網站第 ① 段截圖：選了雞排（生雞腿肉），右側顯示慢跑 16–54 分鐘（90% 範圍），最可能 30 分鐘。" });
-s.addNotes("講者：組員 A 實際操作網站示範（約 40 秒）。");
+s.addImage({ path: __dirname + "/assets/site_tabs.png", x: 0.6, y: 4.15, w: 12.1, h: 2.45,
+  altText: "網站截圖：上方六個分頁，目前在「宵夜換算」分頁，下方是體重與份量設定。" });
+s.addNotes("講者：組員 A 實際操作網站示範（約 40 秒）：依序點三個工具分頁；在比較矩陣點一格，示範帶入兩份比較；切回宵夜換算，示範會記住上一個選的宵夜。");
 
 // ---------- 9 驗證 ----------
 sec = section("驗證與 AI 協作");
