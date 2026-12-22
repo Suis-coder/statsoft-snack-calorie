@@ -134,11 +134,16 @@ fig2 <- ggplot(scan, aes(CV, 方向機率, group = 比較, colour = 類型)) +
   scale_colour_manual(values = c("會低於 90%（6 組）" = "#D55E00", "一直高於 90%（9 組）" = "grey55")) +
   geom_hline(yintercept = TH, linetype = "dashed", colour = "red") +
   geom_vline(xintercept = mean(foods$熱量CV), linetype = "dotted", colour = "blue", linewidth = 1) +
-  annotate("text", x = c(0.40, 0.40, 0.40, 0.40, 0.40, 0.195), y = c(0.86, 0.72, 0.58, 0.53, 0.93, 0.62),
-           hjust = 1, size = 5.3, family = FONT,
-           label = c("蔥油餅 vs 肉包、珍奶", "雞排 vs 肉包、珍奶", "雞排 vs 蔥油餅", "肉包 vs 珍奶", "門檻 90%",
-                     sprintf("資料平均 CV ≈ %.0f%%", 100 * mean(foods$熱量CV)))) +
-  scale_x_continuous(labels = scales::percent) +
+  # 線的名稱寫在右端外側，用短線連到對應的線（y 是線尾高度，yend 是文字高度）
+  annotate("segment", x = 0.402, xend = 0.418, y = c(0.745, 0.643, 0.616, 0.505),
+           yend = c(0.745, 0.665, 0.595, 0.505), colour = "#D55E00") +
+  annotate("text", x = 0.422, y = c(0.745, 0.665, 0.595, 0.505), hjust = 0, size = 4.6, family = FONT,
+           colour = "#D55E00",
+           label = c("蔥油餅 vs 肉包、珍奶", "雞排 vs 肉包、珍奶", "雞排 vs 蔥油餅", "肉包 vs 珍奶")) +
+  annotate("text", x = c(0.422, 0.195), y = c(0.925, 0.62), hjust = c(0, 1), size = 4.6, family = FONT,
+           label = c("門檻 90%", sprintf("資料平均 CV ≈ %.0f%%", 100 * mean(foods$熱量CV)))) +
+  scale_x_continuous(labels = scales::percent, limits = c(0, 0.58), breaks = seq(0, 0.4, 0.1),
+                     minor_breaks = NULL) +
   scale_y_continuous(labels = scales::percent) +
   labs(x = "熱量誤差 CV（兩份設為相同）", y = "判斷正確的機率", colour = NULL,
        title = "誤差多大時，兩種宵夜的比較就不可靠？",
