@@ -126,28 +126,31 @@ crit <- do.call(rbind, lapply(split(scan, scan$比較), function(d) {
 write.csv(scan, "results/critical_scan.csv", row.names = FALSE, fileEncoding = "UTF-8")
 write.csv(crit, "results/critical_cv.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
-# 圖 2 用顏色分兩群：掃描到 40% 仍可靠的，和中途掉到門檻以下的
-flip <- crit$比較[!is.na(crit$臨界CV)]
-scan$類型 <- ifelse(scan$比較 %in% flip, "會低於 90%（6 組）", "一直高於 90%（9 組）")
-fig2 <- ggplot(scan, aes(CV, 方向機率, group = 比較, colour = 類型)) +
-  geom_line(linewidth = 0.8) +
-  scale_colour_manual(values = c("會低於 90%（6 組）" = "#D55E00", "一直高於 90%（9 組）" = "grey55")) +
-  geom_hline(yintercept = TH, linetype = "dashed", colour = "red") +
-  geom_vline(xintercept = mean(foods$熱量CV), linetype = "dotted", colour = "blue", linewidth = 1) +
-  # 線的名稱寫在右端外側，用短線連到對應的線（y 是線尾高度，yend 是文字高度）
-  annotate("segment", x = 0.402, xend = 0.418, y = c(0.745, 0.643, 0.616, 0.505),
-           yend = c(0.745, 0.665, 0.595, 0.505), colour = "#D55E00") +
-  annotate("text", x = 0.422, y = c(0.745, 0.665, 0.595, 0.505), hjust = 0, size = 4.6, family = FONT,
-           colour = "#D55E00",
-           label = c("蔥油餅 vs 肉包、珍奶", "雞排 vs 肉包、珍奶", "雞排 vs 蔥油餅", "肉包 vs 珍奶")) +
-  annotate("text", x = c(0.422, 0.195), y = c(0.925, 0.62), hjust = c(0, 1), size = 4.6, family = FONT,
-           label = c("門檻 90%", sprintf("資料平均 CV ≈ %.0f%%", 100 * mean(foods$熱量CV)))) +
-  scale_x_continuous(labels = scales::percent, limits = c(0, 0.58), breaks = seq(0, 0.4, 0.1),
-                     minor_breaks = NULL) +
-  scale_y_continuous(labels = scales::percent) +
-  labs(x = "熱量誤差 CV（兩份設為相同）", y = "判斷正確的機率", colour = NULL,
-       title = "誤差多大時，兩種宵夜的比較就不可靠？",
-       caption = paste0(SRC, "6 品項、15 組比較；CV 每 2% 一點，每點模擬 2 萬次"))
+# 圖 2 一列是一組比較，長條＝誤差要到多大，比較才會不可靠；掃到 40% 都可靠的合成一列
+bar <- crit[!is.na(crit$臨界CV), ]
+bar$標籤 <- scales::percent(bar$臨界CV)
+bar$比較 <- sub("雞排（生雞腿肉）", "雞排", bar$比較)
+rest <- sum(is.na(crit$臨界CV))
+bar <- rbind(bar, data.frame(比較 = "含花生或滷蛋白", 臨界CV = 0.40,
+                             標籤 = paste0("超過 40%（", rest, " 組）")))
+bar$比較 <- reorder(bar$比較, bar$臨界CV)
+avg <- mean(foods$熱量CV)
+fig2 <- ggplot(bar, aes(臨界CV, 比較)) +
+  geom_col(aes(fill = 比較 == "含花生或滷蛋白"), width = 0.6, show.legend = FALSE) +
+  scale_fill_manual(values = c("FALSE" = "#4A6FA5", "TRUE" = "grey70")) +
+  geom_vline(xintercept = avg, linetype = "dashed", colour = "grey25", linewidth = 0.8) +
+  geom_text(aes(label = 標籤), hjust = 0, nudge_x = 0.007, size = 6.3, family = FONT) +
+  annotate("text", x = avg + 0.007, y = nrow(bar) + 0.75, hjust = 0, size = 5.6, family = FONT,
+           label = sprintf("資料平均誤差約 %.0f%%", 100 * avg)) +
+  scale_x_continuous(labels = scales::percent, limits = c(0, 0.65), breaks = seq(0, 0.4, 0.1),
+                     expand = c(0, 0)) +
+  scale_y_discrete(expand = expansion(add = c(0.5, 1.1))) +
+  labs(x = "熱量誤差 CV（兩份設為相同）", y = NULL,
+       title = "熱量誤差到多大，比較就不可靠？",
+       subtitle = "長條越長，比較越可信（不可靠＝判斷正確的機率低於 90%）",
+       caption = paste0(SRC, "6 品項、15 組比較；CV 每 2% 一點，每點模擬 2 萬次；雞排為生雞腿肉")) +
+  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+        plot.subtitle = element_text(size = 15), axis.text.y = element_text(colour = "black"))
 save_fig(fig2, "figures/fig2_critical_scan.png")
 
 
