@@ -1,5 +1,5 @@
-# 04_check_python.py  ¿W¥ßÀË®Ö»P´ú¸Õ¡]Python¡^
-# ¥ý¶]§¹ 03_simulate.R ¦A°õ¦æ
+# 04_check_python.py  ç¨ç«‹æª¢æ ¸èˆ‡æ¸¬è©¦ï¼ˆPythonï¼‰
+# å…ˆè·‘å®Œ 03_simulate.R å†åŸ·è¡Œ
 import json
 from pathlib import Path
 
@@ -7,21 +7,21 @@ import numpy as np
 import pandas as pd
 
 foods = pd.read_csv("data/processed/foods.csv", encoding="utf-8")
-ex = pd.read_csv("data/processed/exercises.csv", encoding="utf-8", dtype={"Compendium¥N½X": str})
+ex = pd.read_csv("data/processed/exercises.csv", encoding="utf-8", dtype={"Compendiumä»£ç¢¼": str})
 with open("data/processed/params.json", encoding="utf-8") as f:
     p = json.load(f)
 r_min = pd.read_csv("results/minutes_summary.csv", encoding="utf-8")
 r_pw = pd.read_csv("results/pairwise_reliability.csv", encoding="utf-8")
 
-KG = p["°Ñ¦ÒÅé­«(kg)"]
-K = p["MET´«ºâ«Y¼Æ(kcal/kg/h)"]
-N = p["¼ÒÀÀ¦¸¼Æ"]
-if p["¨Ï¥Î²b®ø¯Ó(MET-1)"]:
-    ex["¦³®ÄMET"] = ex["MET"] - 1
+KG = p["åƒè€ƒé«”é‡(kg)"]
+K = p["METæ›ç®—ä¿‚æ•¸(kcal/kg/h)"]
+N = p["æ¨¡æ“¬æ¬¡æ•¸"]
+if p["ä½¿ç”¨æ·¨æ¶ˆè€—(MET-1)"]:
+    ex["æœ‰æ•ˆMET"] = ex["MET"] - 1
 else:
-    ex["¦³®ÄMET"] = ex["MET"]
-foods["¨C¥÷¼ö¶q"] = foods["¨C¥÷§J¼Æ"] / 100 * foods["¨C100§J¼ö¶q(kcal)"]
-rng = np.random.default_rng(p["¶Ã¼ÆºØ¤l"])
+    ex["æœ‰æ•ˆMET"] = ex["MET"]
+foods["æ¯ä»½ç†±é‡"] = foods["æ¯ä»½å…‹æ•¸"] / 100 * foods["æ¯100å…‹ç†±é‡(kcal)"]
+rng = np.random.default_rng(p["äº‚æ•¸ç¨®å­"])
 
 def rmult(n, cv):
     s = np.sqrt(np.log(1 + cv**2))
@@ -29,8 +29,8 @@ def rmult(n, cv):
 
 results = []
 def record(tid, what, expected, actual, ok):
-    results.append({"´ú¸Õ½s¸¹": tid, "¤º®e": what, "¹w´Á": expected,
-                    "¹ê»Ú": actual, "§P©w": "³q¹L" if ok else "¥¢±Ñ"})
+    results.append({"æ¸¬è©¦ç·¨è™Ÿ": tid, "å…§å®¹": what, "é æœŸ": expected,
+                    "å¯¦éš›": actual, "åˆ¤å®š": "é€šéŽ" if ok else "å¤±æ•—"})
 
 
 
@@ -38,65 +38,65 @@ def record(tid, what, expected, actual, ok):
 
 
 
-# T01 ¸ê®Æ¡G¨S¦³¯Ê­È¡B§J¼Æ > 0¡BCV ¦b 0¡V1¡Bfood_id ¤£­«½Æ
-ok = (foods[["¨C¥÷§J¼Æ", "¨C100§J¼ö¶q(kcal)", "¼ö¶qCV"]].notna().all().all()
-      and (foods["¨C¥÷§J¼Æ"] > 0).all()
-      and foods["¼ö¶qCV"].between(0, 1).all()
+# T01 è³‡æ–™ï¼šæ²’æœ‰ç¼ºå€¼ã€å…‹æ•¸ > 0ã€CV åœ¨ 0â€“1ã€food_id ä¸é‡è¤‡
+ok = (foods[["æ¯ä»½å…‹æ•¸", "æ¯100å…‹ç†±é‡(kcal)", "ç†±é‡CV"]].notna().all().all()
+      and (foods["æ¯ä»½å…‹æ•¸"] > 0).all()
+      and foods["ç†±é‡CV"].between(0, 1).all()
       and foods["food_id"].is_unique)
-record("T01", "foods.csv Äæ¦ì§¹¾ã¡B¼Æ­È½d³ò¦X²z¡Bfood_id ¤£­«½Æ", "¥þ³¡¦¨¥ß", str(ok), ok)
+record("T01", "foods.csv æ¬„ä½å®Œæ•´ã€æ•¸å€¼ç¯„åœåˆç†ã€food_id ä¸é‡è¤‡", "å…¨éƒ¨æˆç«‹", str(ok), ok)
 
-# T02 ¸ê®Æ¡G¨C 100 §J¼ö¶q¦b¦X²z½d³ò 20¡V700 kcal
-lo, hi = foods["¨C100§J¼ö¶q(kcal)"].min(), foods["¨C100§J¼ö¶q(kcal)"].max()
-ok = foods["¨C100§J¼ö¶q(kcal)"].between(20, 700).all()
-record("T02", "¨C100§J¼ö¶q¦b 20¡V700 kcal¡]¬Ã¥¤¡Bº±³J¥Õ¥»¨Ó´N§C¡^", "¥þ³¡¦b½d³ò¤º", f"{lo}¡V{hi}", ok)
+# T02 è³‡æ–™ï¼šæ¯ 100 å…‹ç†±é‡åœ¨åˆç†ç¯„åœ 20â€“700 kcal
+lo, hi = foods["æ¯100å…‹ç†±é‡(kcal)"].min(), foods["æ¯100å…‹ç†±é‡(kcal)"].max()
+ok = foods["æ¯100å…‹ç†±é‡(kcal)"].between(20, 700).all()
+record("T02", "æ¯100å…‹ç†±é‡åœ¨ 20â€“700 kcalï¼ˆçå¥¶ã€æ»·è›‹ç™½æœ¬ä¾†å°±ä½Žï¼‰", "å…¨éƒ¨åœ¨ç¯„åœå…§", f"{lo}â€“{hi}", ok)
 
-# T03 ¤wª¾µª®×¡G¨S¦³»~®t®É¡A¤ÀÄÁ¼Æ = ¼ö¶q ¡Ñ 60 ¡Ò (MET ¡Ñ «Y¼Æ ¡Ñ Åé­«)
-m = r_min.merge(foods[["food_id", "¨C¥÷¼ö¶q"]], on="food_id")
-m = m.merge(ex[["exercise_id", "¦³®ÄMET"]], on="exercise_id")
-hand = m["¨C¥÷¼ö¶q"] * 60 / (m["¦³®ÄMET"] * K * KG)
-diff = float(np.max(np.abs(hand - m["ÂI¦ô­p¤ÀÄÁ"])))
-record("T03", "µL»~®t®Éªº¤ÀÄÁ¼Æ¡]¤âºâ¤½¦¡ vs R¡^", "®t¶Z < 0.001 ¤À", f"{diff:.6f}", diff < 1e-3)
-
-
+# T03 å·²çŸ¥ç­”æ¡ˆï¼šæ²’æœ‰èª¤å·®æ™‚ï¼Œåˆ†é˜æ•¸ = ç†±é‡ Ã— 60 Ã· (MET Ã— ä¿‚æ•¸ Ã— é«”é‡)
+m = r_min.merge(foods[["food_id", "æ¯ä»½ç†±é‡"]], on="food_id")
+m = m.merge(ex[["exercise_id", "æœ‰æ•ˆMET"]], on="exercise_id")
+hand = m["æ¯ä»½ç†±é‡"] * 60 / (m["æœ‰æ•ˆMET"] * K * KG)
+diff = float(np.max(np.abs(hand - m["é»žä¼°è¨ˆåˆ†é˜"])))
+record("T03", "ç„¡èª¤å·®æ™‚çš„åˆ†é˜æ•¸ï¼ˆæ‰‹ç®—å…¬å¼ vs Rï¼‰", "å·®è· < 0.001 åˆ†", f"{diff:.6f}", diff < 1e-3)
 
 
 
 
-# T04 Python ­«·s¼ÒÀÀªº¤À¦ì¼Æ¡A¸ò R ¬Û®t < 2%
+
+
+# T04 Python é‡æ–°æ¨¡æ“¬çš„åˆ†ä½æ•¸ï¼Œè·Ÿ R ç›¸å·® < 2%
 worst = 0.0
 for _, r in r_min.iterrows():
     f = foods[foods["food_id"] == r["food_id"]].iloc[0]
     e = ex[ex["exercise_id"] == r["exercise_id"]].iloc[0]
-    kcal = f["¨C¥÷¼ö¶q"] * rmult(N, f["¼ö¶qCV"])
-    burn = e["¦³®ÄMET"] * K * KG / 60 * rmult(N, p["­Ó¤H®t²§"])
+    kcal = f["æ¯ä»½ç†±é‡"] * rmult(N, f["ç†±é‡CV"])
+    burn = e["æœ‰æ•ˆMET"] * K * KG / 60 * rmult(N, p["å€‹äººå·®ç•°"])
     q = np.quantile(kcal / burn, [0.05, 0.5, 0.95])
-    r_q = r[["P05", "¤¤¦ì¼Æ", "P95"]].to_numpy(float)
+    r_q = r[["P05", "ä¸­ä½æ•¸", "P95"]].to_numpy(float)
     worst = max(worst, float(np.max(np.abs(q - r_q) / r_q)))
-record("T04", "Python »P R ªº¤À¦ì¼Æ¡]P05¡B¤¤¦ì¼Æ¡BP95¡^", "¬Û¹ï®t < 2%", f"³Ì¤j {worst:.2%}", worst < 0.02)
+record("T04", "Python èˆ‡ R çš„åˆ†ä½æ•¸ï¼ˆP05ã€ä¸­ä½æ•¸ã€P95ï¼‰", "ç›¸å°å·® < 2%", f"æœ€å¤§ {worst:.2%}", worst < 0.02)
 
-# T05 ¨â¨â¤ñ¸û¾÷²v¡APython »P R ¬Û®t < 0.01
-by_name = foods.set_index("«~¦W")
+# T05 å…©å…©æ¯”è¼ƒæ©ŸçŽ‡ï¼ŒPython èˆ‡ R ç›¸å·® < 0.01
+by_name = foods.set_index("å“å")
 diffs = []
 for _, r in r_pw.iterrows():
-    a = by_name.loc[r["¥Ò"]]
-    b = by_name.loc[r["¤A"]]
-    x = np.mean(a["¨C¥÷¼ö¶q"] * rmult(N, a["¼ö¶qCV"]) > b["¨C¥÷¼ö¶q"] * rmult(N, b["¼ö¶qCV"]))
-    diffs.append(abs(x - r["P¥Ò¤j©ó¤A"]))
-record("T05", "¨â¨â¤ñ¸û¾÷²v¡]Python vs R¡^", "µ´¹ï®t < 0.01", f"³Ì¤j {max(diffs):.4f}", max(diffs) < 0.01)
+    a = by_name.loc[r["ç”²"]]
+    b = by_name.loc[r["ä¹™"]]
+    x = np.mean(a["æ¯ä»½ç†±é‡"] * rmult(N, a["ç†±é‡CV"]) > b["æ¯ä»½ç†±é‡"] * rmult(N, b["ç†±é‡CV"]))
+    diffs.append(abs(x - r["Pç”²å¤§æ–¼ä¹™"]))
+record("T05", "å…©å…©æ¯”è¼ƒæ©ŸçŽ‡ï¼ˆPython vs Rï¼‰", "çµ•å°å·® < 0.01", f"æœ€å¤§ {max(diffs):.4f}", max(diffs) < 0.01)
 
 
 
 
 
-# T06 Ãä¬É¡GCV = 0 ®É¡A¼ö¶q¤ñ¸û°ªªº¨º¤@­Ó¡u¤@©w¡v¤ñ¸û¤j
-i = foods["¨C¥÷¼ö¶q"].idxmax()
-j = foods["¨C¥÷¼ö¶q"].idxmin()
-x = np.mean(foods.loc[i, "¨C¥÷¼ö¶q"] * rmult(1000, 0) > foods.loc[j, "¨C¥÷¼ö¶q"] * rmult(1000, 0))
-record("T06", "Ãä¬É¡GCV=0 ®É¤ñ¸û¾÷²v", "1.0", f"{x}", x == 1.0)
+# T06 é‚Šç•Œï¼šCV = 0 æ™‚ï¼Œç†±é‡æ¯”è¼ƒé«˜çš„é‚£ä¸€å€‹ã€Œä¸€å®šã€æ¯”è¼ƒå¤§
+i = foods["æ¯ä»½ç†±é‡"].idxmax()
+j = foods["æ¯ä»½ç†±é‡"].idxmin()
+x = np.mean(foods.loc[i, "æ¯ä»½ç†±é‡"] * rmult(1000, 0) > foods.loc[j, "æ¯ä»½ç†±é‡"] * rmult(1000, 0))
+record("T06", "é‚Šç•Œï¼šCV=0 æ™‚æ¯”è¼ƒæ©ŸçŽ‡", "1.0", f"{x}", x == 1.0)
 
-# T07 ²Î­p¡G¼ÒÀÀ¦¸¼Æ°÷¤£°÷¡]¾÷²vªº³Ì¤j¼Ð·Ç»~ 0.5/¡ÔN < 0.005¡^
+# T07 çµ±è¨ˆï¼šæ¨¡æ“¬æ¬¡æ•¸å¤ ä¸å¤ ï¼ˆæ©ŸçŽ‡çš„æœ€å¤§æ¨™æº–èª¤ 0.5/âˆšN < 0.005ï¼‰
 se = 0.5 / np.sqrt(N)
-record("T07", "¼ÒÀÀ¦¸¼Æ¨¬°÷¡G¾÷²vªº³Ì¤j¼Ð·Ç»~", "< 0.005", f"{se:.5f}", se < 0.005)
+record("T07", "æ¨¡æ“¬æ¬¡æ•¸è¶³å¤ ï¼šæ©ŸçŽ‡çš„æœ€å¤§æ¨™æº–èª¤", "< 0.005", f"{se:.5f}", se < 0.005)
 
 out = pd.DataFrame(results)
 Path("tests").mkdir(exist_ok=True)

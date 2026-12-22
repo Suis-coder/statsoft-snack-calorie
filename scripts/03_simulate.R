@@ -3,10 +3,17 @@ library(jsonlite)
 library(ragg)
 
 FONT <- switch(Sys.info()[["sysname"]],
-               Windows = "Microsoft JhengHei", Darwin = "PingFang TC", "")
-theme_set(theme_minimal(base_family = FONT, base_size = 12))
-save_fig <- function(file) {
-  ggsave(file, width = 8, height = 5, dpi = 200, device = ragg::agg_png)
+               Windows = "Microsoft JhengHei", Darwin = "PingFang TC", "Noto Sans CJK TC")
+theme_set(theme_minimal(base_family = FONT, base_size = 20) +
+            theme(axis.text = element_text(size = 20), legend.text = element_text(size = 20),
+                  plot.caption = element_text(size = 11.5, hjust = 0),
+                  plot.title.position = "plot", plot.caption.position = "plot",
+                  plot.title = element_text(size = 22),
+                  legend.position = "bottom", legend.margin = margin(0, 0, 0, 0),
+                  legend.box.spacing = unit(4, "pt")))
+SRC <- "è³‡æ–™ï¼šé£Ÿè—¥ç½²é£Ÿå“ç‡Ÿé¤Šæˆåˆ†è³‡æ–™é›†ï¼ˆ2026-12-15 ä¸‹è¼‰ï¼‰ã€2024 Adult Compendiumã€Byrne ç­‰äººï¼ˆ2005ï¼‰\n"
+save_fig <- function(fig, file) {
+  ggsave(file, fig, width = 8, height = 5, dpi = 200, bg = "white", device = ragg::agg_png)
 }
 
 dir.create("results", showWarnings = FALSE)
@@ -16,24 +23,24 @@ dir.create("figures", showWarnings = FALSE)
 
 foods <- read.csv("data/processed/foods.csv", fileEncoding = "UTF-8", check.names = FALSE)
 ex <- read.csv("data/processed/exercises.csv", fileEncoding = "UTF-8", check.names = FALSE,
-               colClasses = c(Compendium¥N½X = "character"))
+               colClasses = c(Compendiumä»£ç¢¼ = "character"))
 p <- fromJSON("data/processed/params.json")
-N  <- p[["¼ÒÀÀ¦¸¼Æ"]]
-KG <- p[["°Ñ¦ÒÅé­«(kg)"]]
-TH <- p[["ªùÂe"]]
-K  <- p[["MET´«ºâ«Y¼Æ(kcal/kg/h)"]]
-ex$¦³®ÄMET <- if (isTRUE(p[["¨Ï¥Î²b®ø¯Ó(MET-1)"]])) ex$MET - 1 else ex$MET
-foods$¨C¥÷¼ö¶q <- foods$¨C¥÷§J¼Æ / 100 * foods[["¨C100§J¼ö¶q(kcal)"]]
+N  <- p[["æ¨¡æ“¬æ¬¡æ•¸"]]
+KG <- p[["åƒè€ƒé«”é‡(kg)"]]
+TH <- p[["é–€æª»"]]
+K  <- p[["METæ›ç®—ä¿‚æ•¸(kcal/kg/h)"]]
+ex$æœ‰æ•ˆMET <- if (isTRUE(p[["ä½¿ç”¨æ·¨æ¶ˆè€—(MET-1)"]])) ex$MET - 1 else ex$MET
+foods$æ¯ä»½ç†±é‡ <- foods$æ¯ä»½å…‹æ•¸ / 100 * foods[["æ¯100å…‹ç†±é‡(kcal)"]]
 
 
 rmult <- function(n, cv) {
   s <- sqrt(log(1 + cv^2))
   exp(rnorm(n, mean = -s^2 / 2, sd = s))
 }
-draw_kcal <- function(i, n = N, cv = foods$¼ö¶qCV[i], scale = 1) {
-  foods$¨C¥÷¼ö¶q[i] * scale * rmult(n, cv)
+draw_kcal <- function(i, n = N, cv = foods$ç†±é‡CV[i], scale = 1) {
+  foods$æ¯ä»½ç†±é‡[i] * scale * rmult(n, cv)
 }
-draw_burn <- function(met, n = N, indiv = p[["­Ó¤H®t²§"]], kg = KG) {
+draw_burn <- function(met, n = N, indiv = p[["å€‹äººå·®ç•°"]], kg = KG) {
   met * K * kg / 60 * rmult(n, indiv)
 }
 
@@ -41,57 +48,58 @@ draw_burn <- function(met, n = N, indiv = p[["­Ó¤H®t²§"]], kg = KG) {
 
 
 
-set.seed(p[["¶Ã¼ÆºØ¤l"]])
+set.seed(p[["äº‚æ•¸ç¨®å­"]])
 rows <- list()
 for (i in seq_len(nrow(foods))) {
   kcal <- draw_kcal(i)
   for (j in seq_len(nrow(ex))) {
-    mins <- kcal / draw_burn(ex$¦³®ÄMET[j])
+    mins <- kcal / draw_burn(ex$æœ‰æ•ˆMET[j])
     q <- quantile(mins, c(0.05, 0.5, 0.95))
     rows[[length(rows) + 1]] <- data.frame(
-      food_id = foods$food_id[i], «~¦W = foods$«~¦W[i],
-      exercise_id = ex$exercise_id[j], ¹B°Ê = ex$¹B°Ê¦WºÙ[j],
-      ÂI¦ô­p¤ÀÄÁ = foods$¨C¥÷¼ö¶q[i] / (ex$¦³®ÄMET[j] * K * KG / 60),
-      P05 = q[1], ¤¤¦ì¼Æ = q[2], P95 = q[3])
+      food_id = foods$food_id[i], å“å = foods$å“å[i],
+      exercise_id = ex$exercise_id[j], é‹å‹• = ex$é‹å‹•åç¨±[j],
+      é»ä¼°è¨ˆåˆ†é˜ = foods$æ¯ä»½ç†±é‡[i] / (ex$æœ‰æ•ˆMET[j] * K * KG / 60),
+      P05 = q[1], ä¸­ä½æ•¸ = q[2], P95 = q[3])
   }
 }
 minutes <- do.call(rbind, rows)
 write.csv(minutes, "results/minutes_summary.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
-ggplot(minutes, aes(x = ¤¤¦ì¼Æ, y = reorder(«~¦W, ¤¤¦ì¼Æ), colour = ¹B°Ê)) +
+fig1 <- ggplot(minutes, aes(x = ä¸­ä½æ•¸, y = reorder(å“å, ä¸­ä½æ•¸), colour = é‹å‹•, shape = é‹å‹•)) +
   geom_pointrange(aes(xmin = P05, xmax = P95), position = position_dodge(width = 0.6)) +
-  labs(x = "»İ­n¹B°Êªº¤ÀÄÁ¼Æ¡]ÂI = ¤¤¦ì¼Æ¡A½u = 90% °Ï¶¡¡^", y = NULL,
-       title = sprintf("¤@¥÷®d©]­n¹B°Ê¦h¤[¡H¡]Åé­« %d kg¡^", KG))
-save_fig("figures/fig1_minutes.png")
+  labs(x = "é‹å‹•åˆ†é˜æ•¸ï¼ˆé»ï¼ä¸­ä½æ•¸ï¼Œç·šï¼90% ç¯„åœï¼‰", y = NULL, colour = NULL, shape = NULL,
+       title = sprintf("ä¸€ä»½å®µå¤œè¦é‹å‹•å¤šä¹…ï¼Ÿï¼ˆé«”é‡ %d kgï¼‰", KG),
+       caption = paste0(SRC, "6 å“é … Ã— 4 é‹å‹•ï¼Œæ¯çµ„æ¨¡æ“¬ 10 è¬æ¬¡"))
+save_fig(fig1, "figures/fig1_minutes.png")
 
 
 prob_equivalent <- function(food_id, plan, n = N) {
   i <- match(food_id, foods$food_id)
   kcal <- draw_kcal(i, n)
-  ind <- rmult(n, p[["­Ó¤H®t²§"]])
+  ind <- rmult(n, p[["å€‹äººå·®ç•°"]])
   burned <- 0
   for (eid in names(plan)) {
-    met <- ex$¦³®ÄMET[ex$exercise_id == eid]
+    met <- ex$æœ‰æ•ˆMET[ex$exercise_id == eid]
     burned <- burned + met * K * KG / 60 * plan[[eid]] * ind
   }
   mean(burned >= kcal)
 }
 example_plan <- list(jog = 60, walk_brisk = 30)
-cat("½d¨Ò¡G", foods$«~¦W[1], "¥Î ºC¶]60¤À+§Ö¨«30¤À ©è¾Pªº¾÷²v =",
+cat("ç¯„ä¾‹ï¼š", foods$å“å[1], "ç”¨ æ…¢è·‘60åˆ†+å¿«èµ°30åˆ† æŠµéŠ·çš„æ©Ÿç‡ =",
     round(prob_equivalent(foods$food_id[1], example_plan), 3), "\n")
 
 
 
-pair_prob <- function(i, j, cv_i = foods$¼ö¶qCV[i], cv_j = foods$¼ö¶qCV[j], n = N) {
+pair_prob <- function(i, j, cv_i = foods$ç†±é‡CV[i], cv_j = foods$ç†±é‡CV[j], n = N) {
   mean(draw_kcal(i, n, cv_i) > draw_kcal(j, n, cv_j))
 }
 pairs <- t(combn(nrow(foods), 2))
 pw <- data.frame(
-  ¥Ò = foods$«~¦W[pairs[, 1]], ¤A = foods$«~¦W[pairs[, 2]],
-  ¥Ò¨C¥÷¼ö¶q = foods$¨C¥÷¼ö¶q[pairs[, 1]], ¤A¨C¥÷¼ö¶q = foods$¨C¥÷¼ö¶q[pairs[, 2]],
-  P¥Ò¤j©ó¤A = apply(pairs, 1, function(r) pair_prob(r[1], r[2])))
-pw$¸û½T©wªº¤è¦V¾÷²v <- pmax(pw$P¥Ò¤j©ó¤A, 1 - pw$P¥Ò¤j©ó¤A)
-pw$¥i¾a <- pw$¸û½T©wªº¤è¦V¾÷²v >= TH
+  ç”² = foods$å“å[pairs[, 1]], ä¹™ = foods$å“å[pairs[, 2]],
+  ç”²æ¯ä»½ç†±é‡ = foods$æ¯ä»½ç†±é‡[pairs[, 1]], ä¹™æ¯ä»½ç†±é‡ = foods$æ¯ä»½ç†±é‡[pairs[, 2]],
+  Pç”²å¤§æ–¼ä¹™ = apply(pairs, 1, function(r) pair_prob(r[1], r[2])))
+pw$è¼ƒç¢ºå®šçš„æ–¹å‘æ©Ÿç‡ <- pmax(pw$Pç”²å¤§æ–¼ä¹™, 1 - pw$Pç”²å¤§æ–¼ä¹™)
+pw$å¯é  <- pw$è¼ƒç¢ºå®šçš„æ–¹å‘æ©Ÿç‡ >= TH
 write.csv(pw, "results/pairwise_reliability.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
 
@@ -106,66 +114,78 @@ for (k in seq_len(nrow(pairs))) {
     x <- pair_prob(i, j, cv, cv, n = 20000)
     max(x, 1 - x)
   })
-  scan_list[[k]] <- data.frame(¤ñ¸û = paste(foods$«~¦W[i], "vs", foods$«~¦W[j]),
-                               CV = cv_grid, ¤è¦V¾÷²v = pr)
+  scan_list[[k]] <- data.frame(æ¯”è¼ƒ = paste(foods$å“å[i], "vs", foods$å“å[j]),
+                               CV = cv_grid, æ–¹å‘æ©Ÿç‡ = pr)
 }
 scan <- do.call(rbind, scan_list)
 
-crit <- do.call(rbind, lapply(split(scan, scan$¤ñ¸û), function(d) {
-  below <- d$CV[d$¤è¦V¾÷²v < TH]
-  data.frame(¤ñ¸û = d$¤ñ¸û[1], Á{¬ÉCV = if (length(below) > 0) min(below) else NA)
+crit <- do.call(rbind, lapply(split(scan, scan$æ¯”è¼ƒ), function(d) {
+  below <- d$CV[d$æ–¹å‘æ©Ÿç‡ < TH]
+  data.frame(æ¯”è¼ƒ = d$æ¯”è¼ƒ[1], è‡¨ç•ŒCV = if (length(below) > 0) min(below) else NA)
 }))
 write.csv(scan, "results/critical_scan.csv", row.names = FALSE, fileEncoding = "UTF-8")
 write.csv(crit, "results/critical_cv.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
-ggplot(scan, aes(CV, ¤è¦V¾÷²v, group = ¤ñ¸û)) +
-  geom_line(alpha = 0.4) +
+# åœ– 2 ç”¨é¡è‰²åˆ†å…©ç¾¤ï¼šæƒæåˆ° 40% ä»å¯é çš„ï¼Œå’Œä¸­é€”æ‰åˆ°é–€æª»ä»¥ä¸‹çš„
+flip <- crit$æ¯”è¼ƒ[!is.na(crit$è‡¨ç•ŒCV)]
+scan$é¡å‹ <- ifelse(scan$æ¯”è¼ƒ %in% flip, "æœƒä½æ–¼ 90%ï¼ˆ6 çµ„ï¼‰", "ä¸€ç›´é«˜æ–¼ 90%ï¼ˆ9 çµ„ï¼‰")
+fig2 <- ggplot(scan, aes(CV, æ–¹å‘æ©Ÿç‡, group = æ¯”è¼ƒ, colour = é¡å‹)) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(values = c("æœƒä½æ–¼ 90%ï¼ˆ6 çµ„ï¼‰" = "#D55E00", "ä¸€ç›´é«˜æ–¼ 90%ï¼ˆ9 çµ„ï¼‰" = "grey55")) +
   geom_hline(yintercept = TH, linetype = "dashed", colour = "red") +
-  geom_vline(xintercept = mean(foods$¼ö¶qCV), linetype = "dotted", colour = "blue") +
+  geom_vline(xintercept = mean(foods$ç†±é‡CV), linetype = "dotted", colour = "blue", linewidth = 1) +
+  annotate("text", x = c(0.40, 0.40, 0.40, 0.40, 0.40, 0.195), y = c(0.86, 0.72, 0.58, 0.53, 0.93, 0.62),
+           hjust = 1, size = 5.3, family = FONT,
+           label = c("è”¥æ²¹é¤… vs è‚‰åŒ…ã€çå¥¶", "é›æ’ vs è‚‰åŒ…ã€çå¥¶", "é›æ’ vs è”¥æ²¹é¤…", "è‚‰åŒ… vs çå¥¶", "é–€æª» 90%",
+                     sprintf("è³‡æ–™å¹³å‡ CV â‰ˆ %.0f%%", 100 * mean(foods$ç†±é‡CV)))) +
   scale_x_continuous(labels = scales::percent) +
-  labs(x = "¼ö¶q»~®t CV", y = "¤ñ¸û¤è¦V¥¿½Tªº¾÷²v",
-       title = "»~®t¦h¤j®É¡A¨âºØ®d©]ªº¤ñ¸û´N¤£¥i¾a¡H",
-       subtitle = "¬õµê½u = ªùÂe¡FÂÅÂI½u = ­¹ÃÄ¸p¸ê®Æ±Àºâªº¥­§¡ CV")
-save_fig("figures/fig2_critical_scan.png")
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = "ç†±é‡èª¤å·® CVï¼ˆå…©ä»½è¨­ç‚ºç›¸åŒï¼‰", y = "åˆ¤æ–·æ­£ç¢ºçš„æ©Ÿç‡", colour = NULL,
+       title = "èª¤å·®å¤šå¤§æ™‚ï¼Œå…©ç¨®å®µå¤œçš„æ¯”è¼ƒå°±ä¸å¯é ï¼Ÿ",
+       caption = paste0(SRC, "6 å“é …ã€15 çµ„æ¯”è¼ƒï¼›CV æ¯ 2% ä¸€é»ï¼Œæ¯é»æ¨¡æ“¬ 2 è¬æ¬¡"))
+save_fig(fig2, "figures/fig2_critical_scan.png")
 
 
 
 
-# ±Ó·P«×¡G­Ó¤H®t²§ 10%¡B15%¡B19%¡B25% ®É¡AºC¶]¤ÀÄÁ¼Æªº 90% °Ï¶¡¦³¦h¼e
-set.seed(p[["¶Ã¼ÆºØ¤l"]] + 1)
+# æ•æ„Ÿåº¦ï¼šå€‹äººå·®ç•° 10%ã€15%ã€19%ã€25% æ™‚ï¼Œæ…¢è·‘åˆ†é˜æ•¸çš„ 90% å€é–“æœ‰å¤šå¯¬
+set.seed(p[["äº‚æ•¸ç¨®å­"]] + 1)
 jog <- which(ex$exercise_id == "jog")
 sens_list <- list()
 for (ind in c(0.10, 0.15, 0.19, 0.25)) {
   for (i in seq_len(nrow(foods))) {
-    mins <- draw_kcal(i) / draw_burn(ex$¦³®ÄMET[jog], indiv = ind)
+    mins <- draw_kcal(i) / draw_burn(ex$æœ‰æ•ˆMET[jog], indiv = ind)
     q <- quantile(mins, c(0.05, 0.95))
     sens_list[[length(sens_list) + 1]] <- data.frame(
-      ­Ó¤H®t²§ = ind, «~¦W = foods$«~¦W[i], °Ï¶¡¼e«× = q[2] - q[1])
+      å€‹äººå·®ç•° = ind, å“å = foods$å“å[i], å€é–“å¯¬åº¦ = q[2] - q[1])
   }
 }
 sens <- do.call(rbind, sens_list)
 write.csv(sens, "results/sensitivity.csv", row.names = FALSE, fileEncoding = "UTF-8")
-ggplot(sens, aes(­Ó¤H®t²§, °Ï¶¡¼e«×, colour = «~¦W)) + geom_line() + geom_point() +
+fig3 <- ggplot(sens, aes(å€‹äººå·®ç•°, å€é–“å¯¬åº¦, colour = å“å, shape = å“å)) + geom_line() + geom_point(size = 3) +
   scale_x_continuous(labels = scales::percent) +
-  labs(x = "­Ó¤H®t²§¡]¥NÁÂ²v CV¡^", y = "ºC¶]¤ÀÄÁ¼Æ 90% °Ï¶¡¼e«×", title = "­Ó¤H®t²§ªº±Ó·P«×")
-save_fig("figures/fig3_sensitivity.png")
+  labs(x = "å€‹äººå·®ç•°ï¼ˆä»£è¬ç‡ CVï¼‰", y = "ç¯„åœå¯¬åº¦ï¼ˆåˆ†é˜ï¼‰", colour = NULL, shape = NULL,
+       title = "å€‹äººå·®ç•°è¶Šå¤§ï¼Œæ…¢è·‘ 90% ç¯„åœè¶Šå¯¬",
+       caption = paste0(SRC, "6 å“é …ï¼Œæ¯çµ„æ¨¡æ“¬ 10 è¬æ¬¡ï¼›é«”é‡ 60 kg")) +
+  theme(legend.position = "right")
+save_fig(fig3, "figures/fig3_sensitivity.png")
 
 
 
 
-# ´ú¸Õ±¡¹Ò¡G¤p¥÷¡]¡Ñ0.75¡^¡B¤¤¥÷¡]¡Ñ1¡^¡B¤j¥÷¡]¡Ñ1.25¡^
-set.seed(p[["¶Ã¼ÆºØ¤l"]] + 2)
+# æ¸¬è©¦æƒ…å¢ƒï¼šå°ä»½ï¼ˆÃ—0.75ï¼‰ã€ä¸­ä»½ï¼ˆÃ—1ï¼‰ã€å¤§ä»½ï¼ˆÃ—1.25ï¼‰
+set.seed(p[["äº‚æ•¸ç¨®å­"]] + 2)
 scen_list <- list()
 for (s in c(0.75, 1, 1.25)) {
   for (i in seq_len(nrow(foods))) {
-    mins <- draw_kcal(i, scale = s) / draw_burn(ex$¦³®ÄMET[jog])
+    mins <- draw_kcal(i, scale = s) / draw_burn(ex$æœ‰æ•ˆMET[jog])
     scen_list[[length(scen_list) + 1]] <- data.frame(
-      ¥÷¶q­¿¼Æ = s, «~¦W = foods$«~¦W[i], ºC¶]¤¤¦ì¼Æ = median(mins))
+      ä»½é‡å€æ•¸ = s, å“å = foods$å“å[i], æ…¢è·‘ä¸­ä½æ•¸ = median(mins))
   }
 }
 scen <- do.call(rbind, scen_list)
 write.csv(scen, "results/serving_scenarios.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
-# °O¿ı R »P®M¥óª©¥»¡]README ­n¥Î¡^
+# è¨˜éŒ„ R èˆ‡å¥—ä»¶ç‰ˆæœ¬ï¼ˆREADME è¦ç”¨ï¼‰
 writeLines(capture.output(sessionInfo()), "results/sessionInfo_R.txt")
-cat("§¹¦¨¡Cµ²ªG¦b results/¡A¹Ï¦b figures/\n")
+cat("å®Œæˆã€‚çµæœåœ¨ results/ï¼Œåœ–åœ¨ figures/\n")

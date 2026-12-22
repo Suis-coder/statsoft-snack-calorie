@@ -1,3 +1,3 @@
-SHA256 ªº data\raw\tfda_nutrition_20261214.csv Âø´ê:
+SHA256 çš„ data\raw\tfda_nutrition_20261214.csv é›œæ¹Š:
 8f6ce23302a929326786824e988c1a874811e01cc71a3f169dee97d6173d414b
-CertUtil: -hashfile ©R¥O¦¨¥\§¹¦¨¡C
+CertUtil: -hashfile å‘½ä»¤æˆåŠŸå®Œæˆã€‚
