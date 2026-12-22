@@ -9,29 +9,28 @@
 <body>
 
 <header class="topnav">
-  <a class="brand" href="#top">一份宵夜要運動多久？</a>
+  <a class="brand" href="#home">一份宵夜要運動多久？</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">選單</button>
-  <nav id="nav-links" aria-label="頁面導覽">
-    <a href="#summary">摘要</a>
-    <a href="#play">互動展示</a>
-    <a href="#results">主要結果</a>
-    <a href="#media">報告與媒體</a>
-    <a href="#code">程式與資料</a>
-    <a href="#history">合作歷程</a>
-    <a href="#ai">AI 協作</a>
-    <a href="#team">成員與分工</a>
-    <a href="#cite">公開與引用</a>
+  <nav id="nav-links" aria-label="分頁">
+    <a href="#home" data-page="home">首頁</a>
+    <a href="#convert" data-page="convert">宵夜換算</a>
+    <a href="#enough" data-page="enough">運動夠不夠</a>
+    <a href="#compare" data-page="compare">兩份比較</a>
+    <a href="#results" data-page="results">研究結果</a>
+    <a href="#info" data-page="info">專題資訊</a>
   </nav>
 </header>
 
 <div id="demo-banner" class="demo-banner" hidden>目前為示範數據，非真實結果</div>
 
-<section class="hero" id="top">
+<main>
+<div class="page" id="home" data-page="home">
+<section class="hero">
   <div class="hero-text">
     <p class="kicker">115-1 程式設計與統計軟體｜組別 G__</p>
     <h1>一份宵夜要運動多久？<br><span class="h1-sub">熱量換算的不確定性與比較可靠度</span></h1>
     <p class="lead">一份宵夜相當於多少運動，答案其實是一個範圍。來看看這個範圍有多大，以及兩份宵夜的比較什麼時候才可靠。</p>
-    <a class="btn btn-primary" href="#play">開始試試</a>
+    <a class="btn btn-primary" href="#convert">開始試試</a>
   </div>
   <div class="hero-stats" aria-live="polite">
     <div class="hero-stat">
@@ -49,17 +48,29 @@
   </div>
 </section>
 
-<main>
-
 <section id="summary" class="section">
   <h2>專題摘要</h2>
   <p>常見的「一份宵夜要跑幾分鐘」忽略了熱量誤差與個人代謝差異。本專題以食藥署食品營養成分資料集的 6 種宵夜與 2024 Adult Compendium 的 MET 值，用對數常態模型合併兩種誤差。體重 60 公斤慢跑時，一份雞排（生雞腿肉）的單點換算是 31 分鐘，90% 範圍卻是 16–54 分鐘；6 種宵夜的上下限相差 1.9 到 4.7 倍。15 組比較中有 9 組可靠度達 90%，但都是熱量相差 3 倍以上的組合；熱量在 189–271 大卡的 4 種宵夜彼此比較，可靠度只有 54–73%。限制是多數品項只有 2 筆抽驗、多為未烹調食材、未含份量差異。</p>
   <p class="muted small">AI 初稿，組員 A 修改中（與書面報告摘要相同）。</p>
 </section>
 
-<section id="play" class="section">
-  <h2>互動展示</h2>
 
+<section class="section" aria-labelledby="entry-title">
+  <h2 id="entry-title">想知道什麼？</h2>
+  <div class="entry-grid">
+    <a class="entry card" href="#convert"><span class="entry-h">宵夜換算</span><span class="entry-q">我吃的這份宵夜，要運動多久？</span><span class="entry-a">看四種運動的分鐘數範圍</span></a>
+    <a class="entry card" href="#enough"><span class="entry-h">運動夠不夠</span><span class="entry-q">我今天的運動，抵得過這份宵夜嗎？</span><span class="entry-a">看機率，以及還差幾分鐘</span></a>
+    <a class="entry card" href="#compare"><span class="entry-h">兩份比較</span><span class="entry-q">A 真的比 B 熱量高嗎？</span><span class="entry-a">看比較的可靠度與臨界誤差</span></a>
+    <a class="entry card" href="#results"><span class="entry-h">研究結果</span><span class="entry-q">整體來說發現了什麼？</span><span class="entry-a">模擬結果的圖與結論</span></a>
+    <a class="entry card" href="#info"><span class="entry-h">專題資訊</span><span class="entry-q">報告、程式、合作與 AI 協作</span><span class="entry-a">評分與查證用的所有資料</span></a>
+  </div>
+</section>
+</div>
+<div class="page" id="convert" data-page="convert" hidden>
+<section class="section page-head">
+  <h2>宵夜換算</h2>
+  <p class="lead">一份宵夜相當於多少運動？答案是一個範圍：中間 90% 的可能，以及最可能的分鐘數。</p>
+</section>
   <div class="settings card">
     <div class="field">
       <label for="weight">體重（公斤）</label>
@@ -77,9 +88,9 @@
     </fieldset>
   </div>
 
-  <!-- ① -->
+  <!-- 宵夜換算（規格書 4.1） -->
   <article class="step card" id="step1" aria-labelledby="s1-title">
-    <h3 id="s1-title"><span class="num">①</span> 選一份宵夜：相當於多少運動？</h3>
+    <h3 id="s1-title">選一份宵夜</h3>
     <div class="step-grid">
       <div class="step-input">
         <div class="snack-grid" id="snacks-a" role="radiogroup" aria-label="選擇宵夜"></div>
@@ -103,15 +114,43 @@
     <details class="explain">
       <summary>為什麼是範圍，不是一個數字？</summary>
       <p>同一種宵夜，每次抽驗的熱量都不完全一樣，食藥署資料庫記錄了多次抽驗之間的差異。每個人運動時消耗的熱量也不同，同樣慢跑 30 分鐘，有人消耗得多、有人少。兩種差異合在一起，換算出的運動時間就是一個範圍。這裡顯示中間 90% 的範圍，以及最可能的數字。</p>
-      <p class="formula">中位數 T₀ = 熱量 ÷（MET × 體重）× 60；90% 範圍 = T₀ × exp(±1.645 × √(σ_f² + σ_p²))，σ_f、σ_p 分別由食物熱量與個人代謝的變異係數換算。</p>
+      <p class="formula">單點換算 T₀ = 熱量 ÷（MET × 體重）× 60；中位數 = T₀ × exp((σ_p² − σ_f²) ÷ 2)；90% 範圍 = 中位數 × exp(±1.645 × √(σ_f² + σ_p²))。σ_f、σ_p 由食物熱量與個人代謝的變異係數換算，σ = √ln(1 + CV²)；標示熱量與個人消耗都當作平均數。</p>
     </details>
   </article>
 
-  <!-- ② -->
+
+  <p class="disclaimer">本工具的結果是根據公開資料和統計模型推估的範圍，只供參考，不是醫療或營養建議。偶爾吃一份宵夜，不需要刻意用運動補償。</p>
+</div>
+<div class="page" id="enough" data-page="enough" hidden>
+<section class="section page-head">
+  <h2>運動夠不夠</h2>
+  <p class="lead">輸入今天做了哪些運動，看它「相當於這份宵夜」的機率，以及要達到 90% 還差幾分鐘。</p>
+</section>
+  <div class="settings card">
+    <div class="field">
+      <label for="weight-e">體重（公斤）</label>
+      <input id="weight-e" type="number" inputmode="decimal" min="30" max="150" step="1" value="60" aria-describedby="weight-e-help weight-e-err">
+      <p id="weight-e-help" class="help">只在你的瀏覽器裡計算，不會儲存或上傳。</p>
+      <p id="weight-e-err" class="error" role="alert"></p>
+    </div>
+    <fieldset class="field">
+      <legend>份量</legend>
+      <div class="seg" id="portion-e">
+        <label><input type="radio" name="portion-e" value="small">小份</label>
+        <label><input type="radio" name="portion-e" value="medium" checked>中份</label>
+        <label><input type="radio" name="portion-e" value="large">大份</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- 運動夠不夠（規格書 4.2） -->
   <article class="step card" id="step2" aria-labelledby="s2-title">
-    <h3 id="s2-title"><span class="num">②</span> 你的運動組合，相當於這份宵夜嗎？</h3>
+    <h3 id="s2-title">輸入你的運動</h3>
     <div class="step-grid">
       <div class="step-input">
+        <p class="field-label">宵夜</p>
+        <div class="snack-grid snack-grid-sm" id="snacks-e" role="radiogroup" aria-label="選擇宵夜"></div>
+        <p class="field-label">運動（分鐘）</p>
         <div class="ex-list" id="ex-list"></div>
         <p class="error" id="ex-err" role="alert"></p>
 
@@ -132,17 +171,43 @@
     </div>
     <details class="explain">
       <summary>這個機率是怎麼算的？</summary>
-      <p>你的運動組合消耗多少熱量、這份宵夜實際有多少熱量，兩者都不是固定的數字。這裡計算的是「運動消耗 ≥ 宵夜熱量」的機率。運動量剛好等於單點換算時，機率只有 50%；想要達到 90%，運動量需要比單點換算再多一些。</p>
-      <p class="formula">P = Φ( ln(B₀ ÷ L) ÷ √(σ_p² + σ_f²) )，其中 B₀ = 體重 × Σ(MET × 小時)，L 是這份宵夜的熱量。</p>
+      <p>你的運動組合消耗多少熱量、這份宵夜實際有多少熱量，兩者都不是固定的數字。這裡計算的是「運動消耗 ≥ 宵夜熱量」的機率。運動量剛好等於單點換算時，機率只有一半左右；想要達到 90%，運動量需要比單點換算再多一些。</p>
+      <p class="formula">P = Φ( (ln(B₀ ÷ L) + (σ_f² − σ_p²) ÷ 2) ÷ √(σ_p² + σ_f²) )，其中 B₀ = 體重 × Σ(MET × 小時)，L 是這份宵夜的標示熱量（平均數）。</p>
     </details>
   </article>
 
-  <!-- ③ -->
+  <!-- 結果摘要卡（規格書 4.6，v1.6） -->
+  <article class="card" id="card-box" aria-labelledby="cb-title">
+    <h3 id="cb-title">我的結果摘要</h3>
+    <p class="sub" id="cb-prompt">輸入運動之後，就能把結果整理成一張摘要卡。</p>
+    <button type="button" class="btn btn-primary" id="make-card" hidden>產生結果摘要</button>
+    <div class="card-result" id="card-result" hidden>
+      <img id="card-img" alt="">
+      <div class="card-actions">
+        <button type="button" class="btn" id="copy-card">複製文字</button>
+        <button type="button" class="btn" id="download-card">下載圖片</button>
+        <p class="sub muted" id="card-status" role="status"></p>
+      </div>
+    </div>
+  </article>
+
+
+  <p class="disclaimer">本工具的結果是根據公開資料和統計模型推估的範圍，只供參考，不是醫療或營養建議。偶爾吃一份宵夜，不需要刻意用運動補償。</p>
+</div>
+<div class="page" id="compare" data-page="compare" hidden>
+<section class="section page-head">
+  <h2>兩份比較</h2>
+  <p class="lead">「A 比 B 熱量高」這句話有多可靠？熱量越接近、誤差越大，就越分不出來。</p>
+</section>
+  <!-- 兩份比較（規格書 4.3） -->
   <article class="step card" id="step3" aria-labelledby="s3-title">
-    <h3 id="s3-title"><span class="num">③</span> 跟另一份宵夜比，哪個比較「重」？</h3>
+    <h3 id="s3-title">選兩份宵夜</h3>
     <div class="step-grid">
       <div class="step-input">
-        <div class="snack-grid" id="snacks-b" role="radiogroup" aria-label="選擇要比較的宵夜"></div>
+        <p class="field-label">A：第一份</p>
+        <div class="snack-grid snack-grid-sm" id="snacks-ca" role="radiogroup" aria-label="選擇第一份宵夜"></div>
+        <p class="field-label">B：要比較的另一份</p>
+        <div class="snack-grid snack-grid-sm" id="snacks-b" role="radiogroup" aria-label="選擇要比較的宵夜"></div>
         <div class="slider-box" id="slider-box" hidden>
           <label for="err-slider" id="slider-label">熱量誤差</label>
           <div class="slider-wrap">
@@ -169,38 +234,24 @@
     <details class="explain">
       <summary>為什麼體重不影響比較？什麼是臨界誤差？</summary>
       <p>同一個人比較兩份宵夜時，體重和代謝快慢會同時放大或縮小兩邊的換算結果，所以互相抵消，只需要看兩份宵夜的熱量和誤差。臨界誤差是指：熱量誤差大到多少時，「A 比 B 熱量高」的可靠度會掉到 90% 以下。兩份熱量差越多，臨界誤差就越大。</p>
-      <p class="formula">P(A > B) = Φ( ln(L_A ÷ L_B) ÷ √(σ_A² + σ_B²) )；兩者誤差相同時，臨界 σ* = |ln(L_A ÷ L_B)| ÷ (√2 × 1.2816)，再換算成相對誤差 √(exp(σ*²) − 1)。</p>
+      <p class="formula">P(A > B) = Φ( (ln(L_A ÷ L_B) − (σ_A² − σ_B²) ÷ 2) ÷ √(σ_A² + σ_B²) )；兩者誤差相同時平移項為 0，臨界 σ* = |ln(L_A ÷ L_B)| ÷ (√2 × 1.2816)，再換算成相對誤差 √(exp(σ*²) − 1)。</p>
     </details>
   </article>
 
   <!-- 全品項比較矩陣（規格書 4.4） -->
   <article class="card" id="matrix-card" aria-labelledby="mx-title">
     <h3 id="mx-title">所有宵夜兩兩比較</h3>
-    <p class="sub muted">每一格是「左邊這一列的宵夜，比上方這一欄的宵夜熱量高」的可靠度，以資料估計的誤差計算。點一下格子，就會把這兩份帶進上面的 ① 和 ③。</p>
+    <p class="sub muted">每一格是「左邊這一列的宵夜，比上方這一欄的宵夜熱量高」的可靠度，以資料估計的誤差計算。點一下格子，就會把這兩份帶進上面的比較。</p>
     <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
     <p class="chart-alt" id="matrix-summary"></p>
   </article>
 
-  <!-- 結果摘要卡（規格書 4.6，v1.6） -->
-  <article class="card" id="card-box" aria-labelledby="cb-title">
-    <h3 id="cb-title"><span class="num">④</span> 我的結果摘要</h3>
-    <p class="sub" id="cb-prompt">在 ② 選好運動之後，就能把結果整理成一張摘要卡。</p>
-    <button type="button" class="btn btn-primary" id="make-card" hidden>產生結果摘要</button>
-    <div class="card-result" id="card-result" hidden>
-      <img id="card-img" alt="">
-      <div class="card-actions">
-        <button type="button" class="btn" id="copy-card">複製文字</button>
-        <button type="button" class="btn" id="download-card">下載圖片</button>
-        <p class="sub muted" id="card-status" role="status"></p>
-      </div>
-    </div>
-  </article>
 
   <p class="disclaimer">本工具的結果是根據公開資料和統計模型推估的範圍，只供參考，不是醫療或營養建議。偶爾吃一份宵夜，不需要刻意用運動補償。</p>
-</section>
-
-<section id="results" class="section">
-  <h2>主要結果</h2>
+</div>
+<div class="page" id="results" data-page="results" hidden>
+<section class="section" aria-labelledby="results-title">
+  <h2 id="results-title">研究結果</h2>
   <p class="muted small">圖由組員 B 以 R 模擬 10 萬次產生（亂數種子 20261212；體重 60 公斤、中份）。資料：食藥署食品營養成分資料集（2026-12-15 下載）、2024 Adult Compendium、Byrne 等人（2005）。圖中的「炸雞排」即雞排（生雞腿肉）。</p>
   <figure class="result-fig">
     <a href="assets/img/fig1_minutes.png" title="開啟原尺寸"><img src="assets/img/fig1_minutes.png" width="1600" height="1000" loading="lazy" alt="各宵夜換算成 4 種運動的分鐘數，點為中位數，線為 90% 範圍。慢跑時雞排約 16–54 分鐘，油炸花生仁約 92–174 分鐘，滷蛋白約 3–5 分鐘。"></a>
@@ -218,6 +269,15 @@
   <p>網站的精確公式與組員 B 的 R 模擬互相獨立計算：24 組運動分鐘數最大相對差 0.56%，15 組比較的機率最大差 0.0033；瀏覽器自動測試比對 420 項畫面數字，0 項不符。細節見書面報告第 6 章與 <code>tests/</code>。</p>
 </section>
 
+</div>
+<div class="page" id="info" data-page="info" hidden>
+<section class="section page-head">
+  <h2>專題資訊</h2>
+  <p class="lead">評分與查證用的資料都在這一頁。</p>
+  <nav class="toc" aria-label="本頁目錄">
+    <a href="#media">報告與媒體</a><a href="#code">程式與資料</a><a href="#history">合作歷程</a><a href="#ai">AI 協作</a><a href="#team">成員與分工</a><a href="#cite">公開與引用</a>
+  </nav>
+</section>
 <section id="media" class="section">
   <h2>報告與媒體</h2>
   <ul class="todo-list">
@@ -314,6 +374,7 @@
   <p class="todo">（待填：公開範圍、更新日期）</p>
 </section>
 
+</div>
 </main>
 
 <footer class="footer">

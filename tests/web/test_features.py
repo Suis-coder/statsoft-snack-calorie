@@ -1,5 +1,5 @@
 """
-W12 比較矩陣、W14 結果摘要卡離線下載、展開解說、頁首關鍵數字。
+W12 比較矩陣、W14 結果摘要卡離線下載、展開解說、頁首關鍵數字；v2.0 分頁間記住選擇與體重同步。
 （v1.6 起不使用角色圖與運動風格分類，原 W13 測試移除。）
 執行：python tests/web/test_features.py（需要 playwright 與 Chrome）
 """
@@ -28,7 +28,8 @@ async def main():
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.emulate_media(reduced_motion="reduce")
-        await pg.goto((ROOT / "site/index.htm").as_uri())
+        await pg.goto((ROOT / "site/index.htm").as_uri() + "#compare")  # v2.0 分頁：矩陣在「兩份比較」
+        await pg.wait_for_timeout(300)
 
         # W12：矩陣對稱、對角線空白、點擊帶入
         cells = await pg.evaluate("""() => { const m={}; document.querySelectorAll('#matrix button').forEach(b=>{m[b.dataset.a+'|'+b.dataset.b]=b.getAttribute('aria-label')}); return m; }""")
@@ -49,9 +50,20 @@ async def main():
         fids = await pg.evaluate("window.SNACK_DATA.foods.map(f=>f.id)")
         eids = await pg.evaluate("window.SNACK_DATA.exercises.map(e=>e.id)")
         await pg.click(f'#matrix button[data-a="{fids[0]}"][data-b="{fids[1]}"]')
-        a = await pg.get_attribute(f'#snacks-a [data-id="{fids[0]}"]', "aria-checked")
+        a = await pg.get_attribute(f'#snacks-ca [data-id="{fids[0]}"]', "aria-checked")
         b = await pg.get_attribute(f'#snacks-b [data-id="{fids[1]}"]', "aria-checked")
-        check("W12 點擊格子帶入 ① 與 ③", a == "true" and b == "true")
+        check("W12 點擊格子帶入兩份比較的 A 與 B", a == "true" and b == "true")
+        # v2.0「記住上一個選擇」：在比較選的 A，切到其他工具也已選好
+        await pg.evaluate("location.hash = '#enough'"); await pg.wait_for_timeout(200)
+        e_sel = await pg.get_attribute(f'#snacks-e [data-id="{fids[0]}"]', "aria-checked")
+        await pg.evaluate("location.hash = '#convert'"); await pg.wait_for_timeout(200)
+        c_sel = await pg.get_attribute(f'#snacks-a [data-id="{fids[0]}"]', "aria-checked")
+        check("記住上一個選擇：三個工具共用第一份宵夜", e_sel == "true" and c_sel == "true")
+        # 兩組體重輸入同步
+        await pg.fill("#weight", "72"); await pg.dispatch_event("#weight", "input")
+        check("體重在兩個工具間同步", await pg.input_value("#weight-e") == "72")
+        await pg.fill("#weight", "60"); await pg.dispatch_event("#weight", "input")
+        await pg.evaluate("location.hash = '#enough'"); await pg.wait_for_timeout(200)
 
         # 角色卡：未選運動時按鈕隱藏
         check("摘要卡：未選運動時按鈕隱藏", await pg.is_hidden("#make-card"))
@@ -74,9 +86,11 @@ async def main():
         check("摘要卡：輸入改變後舊卡片隱藏", await pg.is_hidden("#card-result"))
 
         # 最長的情況：四種運動都選＋比較結果，文字不得壓到底部註記（組員 A 曾回報的重疊問題）
+        await pg.evaluate("location.hash = '#compare'"); await pg.wait_for_timeout(200)
         longest = await pg.evaluate("window.SNACK_DATA.foods.map(f=>[f.name.length,f.id]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])")
-        await pg.click(f'#snacks-a [data-id="{longest[0]}"]')
+        await pg.click(f'#snacks-ca [data-id="{longest[0]}"]')
         await pg.click(f'#snacks-b [data-id="{longest[1]}"]')
+        await pg.evaluate("location.hash = '#enough'"); await pg.wait_for_timeout(200)
         for eid in eids:
             await pg.fill(f"#ex-{eid}", "175"); await pg.dispatch_event(f"#ex-{eid}", "change")
         # 模擬較寬的中文字型（例如 Windows 的微軟正黑體），讓折行更多
@@ -99,6 +113,7 @@ async def main():
         check("頁面沒有 JavaScript 錯誤", not errs, errs)
         await pg.click("#make-card"); await pg.wait_for_selector("#card-result:not([hidden])")
         await (await pg.query_selector("#card-box")).screenshot(path=OUT / "cardbox.png")
+        await pg.evaluate("location.hash = '#compare'"); await pg.wait_for_timeout(200)
         await (await pg.query_selector("#matrix-card")).screenshot(path=OUT / "matrix.png")
         await br.close()
     print(f"\n{'全部通過' if not fails else str(len(fails)) + ' 項失敗'}")

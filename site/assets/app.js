@@ -1,4 +1,5 @@
-/* 互動故事線（規格書第 4 節）。計算全部在 model.js；本檔只負責畫面。不使用任何儲存。 */
+/* 網站互動（規格書 v2.0：分頁＋三個獨立工具）。計算全部在 model.js；本檔只負責畫面。不使用任何儲存。
+   三個工具各自有宵夜選擇，但共用 state.foodA，所以會記住上一個選擇（只在網頁開著時）。 */
 (function () {
   "use strict";
   var SnackModelUI = window.SnackModelUI = {};
@@ -329,6 +330,7 @@
       var b = e.target.closest("button[data-a]");
       if (!b) return;
       state.foodA = b.dataset.a; state.foodB = b.dataset.b; state.commonCv = null;
+      $("err-slider").value = 20;
       renderAll();
       $("step3").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
     });
@@ -447,24 +449,37 @@
   }
 
   /* ---------- 共用設定 ---------- */
+  function pickA(id) {
+    state.foodA = id;
+    if (state.foodB === id) state.foodB = null;
+    renderAll();
+  }
   function renderAll() {
-    renderCards($("snacks-a"), state.foodA, null, function (id) {
-      state.foodA = id;
-      if (state.foodB === id) state.foodB = null;
-      renderAll();
-    });
+    /* 三個工具的「第一份宵夜」共用同一個選擇：在任一處選了，其他工具也會帶入 */
+    ["snacks-a", "snacks-e", "snacks-ca"].forEach(function (id) { renderCards($(id), state.foodA, null, pickA); });
     renderStep1(); renderStep2(); renderStep3();
   }
 
-  $("weight").addEventListener("input", function (ev) {
-    var v = Number(ev.target.value);
-    state.weightOk = ev.target.value !== "" && isFinite(v) && v >= 30 && v <= 150;
-    $("weight-err").textContent = state.weightOk ? "" : "請輸入 30 到 150 之間的數字";
-    if (state.weightOk) state.weight = v;
-    renderStep1(); renderStep2();
+  /* 體重與份量在「宵夜換算」「運動夠不夠」各有一組輸入，兩組互相同步 */
+  var WEIGHT_IDS = [["weight", "weight-err"], ["weight-e", "weight-e-err"]];
+  WEIGHT_IDS.forEach(function (pair) {
+    $(pair[0]).addEventListener("input", function (ev) {
+      var raw = ev.target.value, v = Number(raw);
+      state.weightOk = raw !== "" && isFinite(v) && v >= 30 && v <= 150;
+      if (state.weightOk) state.weight = v;
+      WEIGHT_IDS.forEach(function (q) {
+        if (q[0] !== pair[0]) $(q[0]).value = raw;
+        $(q[1]).textContent = state.weightOk ? "" : "請輸入 30 到 150 之間的數字";
+      });
+      renderStep1(); renderStep2();
+    });
   });
-  document.querySelectorAll('input[name="portion"]').forEach(function (r) {
-    r.addEventListener("change", function () { state.portion = r.value; renderAll(); });
+  document.querySelectorAll('input[name="portion"], input[name="portion-e"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      state.portion = r.value;
+      document.querySelectorAll('input[name="portion"], input[name="portion-e"]').forEach(function (o) { o.checked = o.value === state.portion; });
+      renderAll();
+    });
   });
   $("err-slider").addEventListener("input", function (ev) {
     state.commonCv = Number(ev.target.value) / 100; renderStep3();
@@ -472,6 +487,42 @@
   $("slider-reset").addEventListener("click", function () {
     state.commonCv = null; $("err-slider").value = 20; renderStep3();
   });
+
+  /* ---------- 分頁（規格書 v2.0）：網址 #convert 等；指向分頁內區塊的連結（如 #ai）會切到所在分頁再捲動 ---------- */
+  var PAGES = ["home", "convert", "enough", "compare", "results", "info"];
+  var currentPage = null;
+  function showPage() {
+    var key = decodeURIComponent(location.hash.replace(/^#/, "")) || "home";
+    var target = document.getElementById(key), pageId = "home";
+    if (PAGES.indexOf(key) >= 0) pageId = key;
+    else if (target && target.closest(".page")) pageId = target.closest(".page").id;
+    else target = null;
+    var first = currentPage === null, changed = pageId !== currentPage;
+    PAGES.forEach(function (id) { $(id).hidden = id !== pageId; });
+    document.querySelectorAll("#nav-links a[data-page]").forEach(function (a) {
+      if (a.dataset.page === pageId) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    currentPage = pageId;
+    if (target && PAGES.indexOf(key) < 0) target.scrollIntoView();
+    else if (changed) {
+      /* 瀏覽器會先跳到同名的分頁元素，這裡再回到頂端，避免標題被固定導覽列蓋住 */
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () { window.scrollTo(0, 0); });
+      /* 使用者切換分頁時把焦點移到標題（螢幕閱讀器會念出新分頁）；第一次載入不移動焦點 */
+      var h = $(pageId).querySelector("h1, h2");
+      if (h && !first) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }
+    if (pageId === "convert" && chart1) chart1.resize();
+    if (pageId === "compare" && chart3) chart3.resize();
+    SnackModelUI.page = pageId;
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* 直接開啟 index.htm#compare 時，瀏覽器在載入完成後才跳到錨點；載入後再回到頂端一次 */
+  window.addEventListener("load", function () {
+    if (PAGES.indexOf(location.hash.replace(/^#/, "")) >= 0) setTimeout(function () { window.scrollTo(0, 0); }, 0);
+  });
+  window.addEventListener("hashchange", showPage);
+  SnackModelUI.showPage = showPage;
 
   /* 導覽列（手機） */
   var tg = document.querySelector(".nav-toggle"), nav = $("nav-links");
@@ -499,6 +550,7 @@
   buildExerciseRows();
   renderMatrix();
   renderAll();
+  showPage();
   $("make-card").addEventListener("click", makeCard);
   $("copy-card").addEventListener("click", copyCard);
   $("download-card").addEventListener("click", downloadCard);
@@ -509,5 +561,6 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { threshold: 0.08 });
     document.querySelectorAll(".step, .section > h2").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+    /* 分頁切換後新出現的區塊也要能淡入：observer 在元素顯示時才會觸發，不需另外處理 */
   }
 })();

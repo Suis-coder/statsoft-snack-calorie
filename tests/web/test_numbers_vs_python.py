@@ -57,7 +57,8 @@ async def main():
         br = await pw.chromium.launch(**launch_kwargs())
         pg = await br.new_page(viewport={"width": 1366, "height": 900})
         await pg.emulate_media(reduced_motion="reduce")  # 關閉數字滾動，直接讀最終值
-        await pg.goto((ROOT / "site/index.htm").as_uri())
+        await pg.goto((ROOT / "site/index.htm").as_uri() + "#convert")  # v2.0：分頁，先切到「宵夜換算」
+        await pg.wait_for_timeout(300)
 
         # ---------- ① 每個品項 × 份量 × 體重，四種運動 ----------
         for w in (45, 60, 90):
@@ -87,11 +88,12 @@ async def main():
         # ---------- ② 幾組運動組合 ----------
         await pg.fill("#weight", "60"); await pg.dispatch_event("#weight", "input")
         await pg.check('input[name="portion"][value="medium"]')
+        await pg.evaluate("location.hash = '#enough'"); await pg.wait_for_timeout(300)  # 切到「運動夠不夠」
         ids = [e["exercise_id"] for e in exs if e["exercise_id"] != "jog"]  # 依資料的運動代碼組合
         combos = [{ids[0]: 30}, {"jog": 60}, {"jog": 120, ids[-1]: 60}, {ids[1]: 45, ids[0]: 45},
                   {i: 180 for i in ids + ["jog"]}]
         for f in foods:
-            await pg.click(f'#snacks-a [data-id="{f["food_id"]}"]')
+            await pg.click(f'#snacks-e [data-id="{f["food_id"]}"]')
             L = kcal(f)
             sf = sig(float(f["熱量CV"]))
             s = math.sqrt(sf ** 2 + SP ** 2)
@@ -114,8 +116,9 @@ async def main():
                     fails.append(f"② 提示 {f['品名']} {combo}: 畫面 {hint} 預期 {exp_hint}")
 
         # ---------- ③ 所有有序配對 ----------
+        await pg.evaluate("location.hash = '#compare'"); await pg.wait_for_timeout(300)  # 切到「兩份比較」
         for a, b in permutations(foods, 2):
-            await pg.click(f'#snacks-a [data-id="{a["food_id"]}"]')
+            await pg.click(f'#snacks-ca [data-id="{a["food_id"]}"]')
             await pg.click(f'#snacks-b [data-id="{b["food_id"]}"]')
             LA, LB = kcal(a), kcal(b)
             d = math.log(LA / LB)
