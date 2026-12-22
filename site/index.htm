@@ -53,7 +53,8 @@
 
 <section id="summary" class="section">
   <h2>專題摘要</h2>
-  <p class="todo">（待填：真實結果出來後由 AI 撰寫初稿、組員 A 修改，150–250 字）</p>
+  <p>常見的「一份宵夜要跑幾分鐘」忽略了熱量誤差與個人代謝差異。本專題以食藥署食品營養成分資料集的 6 種宵夜與 2024 Adult Compendium 的 MET 值，用對數常態模型合併兩種誤差。體重 60 公斤慢跑時，一份雞排（生雞腿肉）的單點換算是 31 分鐘，90% 範圍卻是 16–54 分鐘；6 種宵夜的上下限相差 1.9 到 4.7 倍。15 組比較中有 9 組可靠度達 90%，但都是熱量相差 3 倍以上的組合；熱量在 189–271 大卡的 4 種宵夜彼此比較，可靠度只有 54–73%。限制是多數品項只有 2 筆抽驗、多為未烹調食材、未含份量差異。</p>
+  <p class="muted small">AI 初稿，組員 A 修改中（與書面報告摘要相同）。</p>
 </section>
 
 <section id="play" class="section">
@@ -200,7 +201,21 @@
 
 <section id="results" class="section">
   <h2>主要結果</h2>
-  <p class="todo">（待填：R 產生的圖表與每張圖一句結論、測試摘要）</p>
+  <p class="muted small">圖由組員 B 以 R 模擬 10 萬次產生（亂數種子 20261212；體重 60 公斤、中份）。資料：食藥署食品營養成分資料集（2026-12-15 下載）、2024 Adult Compendium、Byrne 等人（2005）。圖中的「炸雞排」即雞排（生雞腿肉）。</p>
+  <figure class="result-fig">
+    <a href="assets/img/fig1_minutes.png" title="開啟原尺寸"><img src="assets/img/fig1_minutes.png" width="1600" height="1000" loading="lazy" alt="各宵夜換算成 4 種運動的分鐘數，點為中位數，線為 90% 範圍。慢跑時雞排約 16–54 分鐘，油炸花生仁約 92–174 分鐘，滷蛋白約 3–5 分鐘。"></a>
+    <figcaption><strong>圖 3　一份宵夜要運動多久</strong>　同一份宵夜的運動分鐘數是一個範圍：上下限相差 1.9 到 4.7 倍；即使熱量完全準確，光是個人代謝差異就差約 1.9 倍。</figcaption>
+  </figure>
+  <figure class="result-fig">
+    <a href="assets/img/fig3_sensitivity.png" title="開啟原尺寸"><img src="assets/img/fig3_sensitivity.png" width="1600" height="1000" loading="lazy" alt="個人代謝 CV 從 10% 到 25%，各宵夜慢跑分鐘數 90% 範圍的寬度都變寬，油炸花生仁從 45 分鐘增加到 109 分鐘。"></a>
+    <figcaption><strong>圖 4　個人差異的敏感度</strong>　熱量誤差越小的品項，範圍越受個人差異的假設影響。</figcaption>
+  </figure>
+  <figure class="result-fig">
+    <a href="assets/img/fig2_critical_scan.png" title="開啟原尺寸"><img src="assets/img/fig2_critical_scan.png" width="1600" height="1000" loading="lazy" alt="15 組比較的可靠度隨熱量 CV 從 0% 到 40% 下降；紅色虛線為 90% 門檻，藍色點線為資料平均 CV 約 20%。"></a>
+    <figcaption><strong>圖 5　誤差多大時比較就不可靠</strong>　15 組比較中 9 組可靠度達 90%，但都是熱量差 3 倍以上的組合；熱量在 189–271 大卡的 4 種宵夜彼此比較，可靠度只有 54–73%。</figcaption>
+  </figure>
+  <h3>數字怎麼驗證</h3>
+  <p>網站的精確公式與組員 B 的 R 模擬互相獨立計算：24 組運動分鐘數最大相對差 0.56%，15 組比較的機率最大差 0.0033；瀏覽器自動測試比對 420 項畫面數字，0 項不符。細節見書面報告第 6 章與 <code>tests/</code>。</p>
 </section>
 
 <section id="media" class="section">

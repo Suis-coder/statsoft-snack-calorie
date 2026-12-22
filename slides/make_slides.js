@@ -88,6 +88,8 @@ s.addNotes("講者：組員 B（約 20 秒）。");
 // ---------- 4 系統流程（新增）----------
 // 圖由 docs/diagrams/make_diagrams.py 產生（深色版），與網站、報告同一份來源
 const DG = __dirname + "/../docs/diagrams/";
+const FGB = __dirname + "/../figures/";  // 組員 B 的 R 圖
+
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("資料怎麼變成結果：兩條路線互相核對", { placeholder: "title" });
 s.addImage({ path: DG + "system_flow_dark.png", x: 1.77, y: 1.35, w: 9.79, h: 5.55,
@@ -131,22 +133,26 @@ s.addNotes("講者：組員 B（約 20 秒）。這是代數上必然成立的�
 sec = section("展示與成果");
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("一份宵夜相當於多少運動", { placeholder: "title" });
-card(s, 0.6, 1.5, 7.6, 5.0, "圖 3 位置");
-s.addText([todo("放圖 3：各宵夜慢跑分鐘數的 90% 範圍（R 產生）")], TB({ x: 0.9, y: 3.6, w: 7.0, h: 0.8, align: "center" }));
-s.addText([todo("主要發現一句")], TB({ x: 8.6, y: 1.7, w: 4.1, h: 2.0 }));
-s.addText([todo("範圍寬度約為單點的幾成")], TB({ x: 8.6, y: 4.0, w: 4.1, h: 2.0, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 40 秒）。");
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 1.5, w: 7.6, h: 4.95, rectRadius: 0.12, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, objectName: "圖底" });
+s.addImage({ path: FGB + "fig1_minutes.png", x: 0.75, y: 1.6, w: 7.3, h: 4.56,
+  altText: "各宵夜換算成 4 種運動的分鐘數，點為中位數、線為 90% 範圍；慢跑時雞排約 16–54 分鐘。" });
+s.addText("同一份宵夜，運動分鐘數是一個範圍", TB({ x: 8.6, y: 1.6, w: 4.1, h: 1.3, bold: true }));
+s.addText("1.9–4.7 倍", TB({ x: 8.6, y: 3.0, w: 4.1, h: 0.9, fontSize: 44, bold: true, color: "FF9A6B" }));
+s.addText("6 種宵夜的上下限相差倍數；即使熱量完全準確，光是個人差異就差約 1.9 倍", TB({ x: 8.6, y: 3.95, w: 4.1, h: 1.9, fontSize: 20, color: "B9ADD6" }));
+s.addText("圖：組員 B 以 R 模擬；體重 60 公斤、中份", TB({ x: 0.6, y: 6.5, w: 7.6, h: 0.4, fontSize: 14, color: "B9ADD6" }));
+s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）點是中位數、線是 90% 範圍。蔥油餅的範圍最寬（15–73 分鐘），因為熱量 CV 最高；花生和滷蛋白的熱量誤差很小，範圍幾乎全來自個人差異。圖中的「炸雞排」即雞排（生雞腿肉）。");
 
 // ---------- 7 結果二 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("哪些比較可以相信", { placeholder: "title" });
-card(s, 0.6, 1.5, 7.6, 5.0, "矩陣位置");
-s.addText([todo("放比較矩陣或臨界誤差圖")], TB({ x: 0.9, y: 3.6, w: 7.0, h: 0.8, align: "center" }));
-s.addText("？／15", TB({ x: 8.6, y: 1.6, w: 4.1, h: 1.2, fontSize: 60, bold: true, color: "FF9A6B" }));
-s.addText("組的可靠度 ≥ 90%", TB({ x: 8.6, y: 2.9, w: 4.1, h: 0.6 }));
-s.addText([todo("填入組數")], TB({ x: 8.6, y: 3.6, w: 4.1, h: 0.5, fontSize: 18 }));
-s.addText([todo("哪些組合分不出來、原因")], TB({ x: 8.6, y: 4.5, w: 4.1, h: 1.8, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 40 秒）。");
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 1.5, w: 7.6, h: 4.95, rectRadius: 0.12, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, objectName: "圖底" });
+s.addImage({ path: FGB + "fig2_critical_scan.png", x: 0.75, y: 1.6, w: 7.3, h: 4.56,
+  altText: "15 組比較的可靠度隨熱量 CV 從 0% 到 40% 下降；紅色虛線為 90% 門檻，藍色點線為資料平均 CV 約 20%。" });
+s.addText("9／15", TB({ x: 8.6, y: 1.5, w: 4.1, h: 1.1, fontSize: 60, bold: true, color: "FF9A6B" }));
+s.addText("組的可靠度 ≥ 90%，但都是熱量差 3 倍以上的組合", TB({ x: 8.6, y: 2.65, w: 4.1, h: 1.2 }));
+s.addText("熱量在 189–271 大卡的 4 種宵夜彼此比較：可靠度只有 54–73%", TB({ x: 8.6, y: 4.0, w: 4.1, h: 1.9, fontSize: 20, color: "B9ADD6" }));
+s.addText("圖：組員 B 以 R 模擬；兩份誤差設為相同，CV 0–40%", TB({ x: 0.6, y: 6.5, w: 7.6, h: 0.4, fontSize: 14, color: "B9ADD6" }));
+s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）每條線是一組比較。肉包與珍珠奶茶熱量幾乎相同（189 vs 190 大卡），2% 的誤差就分不出來；蔥油餅比肉包多 44% 熱量，可靠度也只有 73%。資料平均 CV 約 20%（藍線），6 組中有 5 組的臨界值不超過 20%。");
 
 // ---------- 8 網站 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -158,8 +164,8 @@ s.addText("網站：一條故事線", { placeholder: "title" });
     s.addText(n + " " + h, TB({ x: x + 0.25, y: 1.75, w: 2.4, h: 0.6, bold: true, color: "FF9A6B" }));
     s.addText(d, TB({ x: x + 0.25, y: 2.5, w: 2.4, h: 1.2, color: "B9ADD6" }));
   });
-card(s, 0.6, 4.2, 12.1, 2.4, "網站截圖位置");
-s.addText([todo("放網站畫面截圖（換成真實資料後）")], TB({ x: 0.9, y: 5.15, w: 11.5, h: 0.6, align: "center" }));
+s.addImage({ path: __dirname + "/assets/site_step1.png", x: 0.6, y: 4.15, w: 12.1, h: 2.45,
+  altText: "網站第 ① 段截圖：選了雞排（生雞腿肉），右側顯示慢跑 16–54 分鐘（90% 範圍），最可能 30 分鐘。" });
 s.addNotes("講者：組員 A 實際操作網站示範（約 40 秒）。");
 
 // ---------- 9 驗證 ----------
@@ -190,7 +196,10 @@ s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("結論與限制", { placeholder: "title" });
 card(s, 0.6, 1.5, 6.0, 5.0, "結論");
 s.addText("結論", TB({ x: 0.9, y: 1.75, w: 5.4, h: 0.6, bold: true, color: "FF9A6B" }));
-s.addText([todo("問題一的答案"), { text: "", options: { breakLine: true } }, todo("問題二的答案")], TB({ x: 0.9, y: 2.5, w: 5.4, h: 3.6 }));
+s.addText([
+  { text: "一份宵夜換算成運動是一個範圍，上下限差 1.9–4.7 倍（雞排慢跑 16–54 分鐘）", options: { bullet: true, breakLine: true } },
+  { text: "熱量差 3 倍以上的比較可信；常見宵夜熱量接近時分不出來（可靠度 54–73%）", options: { bullet: true } },
+], TB({ x: 0.9, y: 2.5, w: 5.4, h: 3.6, paraSpaceAfter: 14 }));
 card(s, 6.9, 1.5, 5.8, 5.0, "限制");
 s.addText("限制", TB({ x: 7.2, y: 1.75, w: 5.2, h: 0.6, bold: true, color: "FF9A6B" }));
 s.addText([

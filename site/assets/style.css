@@ -208,6 +208,10 @@ input[type="number"] { font: inherit; width: 110px; padding: 6px 10px; border-ra
 .timeline a { margin-left: 6px; }
 
 /* AI 協作流程 */
+.result-fig { margin: 12px 0 22px; }
+.result-fig img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; }
+.result-fig figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 8px; line-height: 1.6; }
+.result-fig figcaption strong { color: var(--text); }
 .diagram { margin: 10px 0 18px; }
 .diagram img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .diagram figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
