@@ -4,7 +4,7 @@
 
 | # | 測試者 | 日期 | 作業系統與軟體版本 | 版本（commit 或 release） | 跑的部分與指令 | 結果 | 失敗與修正 |
 |---|---|---|---|---|---|---|---|
-| 1 | 沈宥卉（組員 B）本人執行 | 2026-12-23 | Windows 11（10.0.26200.9974）；Python 3.14.6（Anaconda，新建 `.venv`）、Node.js 26.15.1 | （待組員 B 補） | 全新 clone 到新資料夾後執行網站與測試：`node tests/web/test_model.js`、`python tests/web/check_vs_simulation.py`、`python tests/web/check_vs_teamB.py`、開啟 `site/index.htm` | 三個測試全部通過：13 項；公式與模擬最大相對差 0.06%、最大差 0.08 個百分點；與 R 模擬 24 組最大相對差 0.56%、15 組最大差 0.0033。網站六個分頁：（待組員 B 補） | 執行過程未見失敗；R1 的 Windows 路徑修正在實機確認有效 |
+| 1 | 沈宥卉（組員 B）本人執行 | 2026-12-23 | Windows 11（10.0.26200.9974）；Python 3.14.6（Anaconda，新建 `.venv`）、Node.js 26.15.1 | （待組員 B 補） | 全新 clone 到新資料夾後執行網站與測試：`node tests/web/test_model.js`、`python tests/web/check_vs_simulation.py`、`python tests/web/check_vs_teamB.py`、開啟 `site/index.htm` | 三個測試全部通過：13 項；公式與模擬最大相對差 0.06%、最大差 0.08 個百分點；與 R 模擬 24 組最大相對差 0.56%、15 組最大差 0.0033。網站六個分頁都正常（組員 B 目視確認） | 執行過程未見失敗；R1 的 Windows 路徑修正在實機確認有效 |
 | 2 | 蘇翊瑄（組員 A） | | | | 資料與 R 模擬：下載原始資料、`scripts/01`–`04` | | |
 | 3 | Claude（AI，由沈宥卉委託；**預跑，不是真人重跑**） | 2026-12-23 | Ubuntu 24.04（雲端 Linux 容器）；Python 3.13.18、Node.js 22.24.0、Playwright 1.66.1、Chrome 159 | `0584e79` | 全新 clone、新建虛擬環境，依 README 安裝後執行：`test_model.js`、`check_vs_simulation.py`、`check_vs_teamB.py`、`test_hidden_states.py`、`test_features.py`、`run_check.py --real`；離線開啟 `site/index.htm` 點過六個分頁 | `test_features.py` **失敗**，其餘通過（數字見下方） | `ModuleNotFoundError: No module named 'PIL'`：`requirements.txt` 與 README 都沒有列出 Pillow。未修改 repo |
 | 4 | 同上 | 2026-12-23 | 同上，另手動安裝 Pillow 13.0.0 | `0584e79` | 只重跑 `test_features.py` | 通過（15 項） | 只在測試環境補裝套件；repo 的 `requirements.txt` 尚未修正 |
