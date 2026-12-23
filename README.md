@@ -46,6 +46,8 @@
 | 個人代謝差異參數 | Byrne et al. (2005) | 期刊論文 | 引用 |
 | Chart.js 4.6.3 | Chart.js 貢獻者 | npm | MIT（`site/assets/licenses/`） |
 
+**本專題的授權：**程式碼採 MIT（`LICENSE`）；報告、簡報、網站文字與圖表採 CC BY 4.0（`LICENSE-CONTENT.md`），轉載請標示出處。第三方資料與套件依上表各自的授權。
+
 參考文獻：
 
 - Byrne NM, et al. (2005). Metabolic equivalent: one size does not fit all. *J Appl Physiol*, 99(3), 1112–1119.
