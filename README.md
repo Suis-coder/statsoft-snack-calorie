@@ -1,6 +1,6 @@
 # 一份宵夜要運動多久？熱量換算的不確定性與比較可靠度
 
-115-1 程式設計與統計軟體 期末專題（組別：G__）
+115-1 程式設計與統計軟體 期末專題（組別：G18）
 
 > **協作規則**：本專案所有內容都要**先討論、由 AI 提出選項、人決定後才動手**，一切依架構進行，不隨意更動。使用任何 AI 工具時，請先把這條規則告訴它（Claude 系列的 agent 工具會自動讀取 `CLAUDE.md`）。
 
@@ -96,7 +96,7 @@ python skills/web-sim-crosscheck/run_check.py --real
 ## 最小範例
 
 1. 下載成果包並**完整解壓縮**（不要在壓縮檔裡直接開啟）。
-2. 打開解壓縮後的資料夾，雙擊 `index.htm`。不需要網路。
+2. 打開解壓縮後的資料夾，雙擊 `index.htm`（直接從 GitHub 下載時，檔案在 `site/` 裡）。不需要網路。
 3. 在「① 選一份宵夜」點「雞排（生雞腿肉）」，右側會顯示慢跑約 16–54 分鐘的 90% 範圍（中份、60 公斤）。
 
 核對網站數字：`python skills/web-sim-crosscheck/run_check.py --real`，應顯示「全部通過」（約 5 分鐘）。示範模式需先執行 `python python/06_make_datajs.py --demo`，跑完記得改回真實資料。
@@ -107,7 +107,7 @@ python skills/web-sim-crosscheck/run_check.py --real
 |---|---|
 | `node tests/web/test_model.js` | 計算模組單元測試 |
 | `python tests/web/check_vs_simulation.py` | 精確公式 vs. 蒙地卡羅模擬 |
-| `python tests/web/test_numbers_vs_python.py` | 網站畫面數字 vs. Python 獨立計算（608 項） |
+| `python tests/web/test_numbers_vs_python.py` | 網站畫面數字 vs. Python 獨立計算（真實資料 420 項，示範資料 608 項） |
 | `python tests/web/check_vs_teamB.py` | 網站公式 vs. 組員 B 的 R 模擬結果 |
 | `python tests/web/test_hidden_states.py` | 未選擇時應隱藏的元件 |
 | `python tests/web/test_features.py` | 比較矩陣、結果摘要卡、下載、頁面不含 AI 圖像 |
@@ -193,7 +193,6 @@ docs/diagrams/     流程圖（make_diagrams.py 產生，網站／報告／簡�
 
 ## 已知問題與限制
 
-- 網站目前使用**示範數據**，頁首有橫幅標示；真實資料交接後替換。
 - 份量（每份克數）部分為假設值，網站會標示「此品項份量為假設值」。
 - 食藥署資料樣本數小（6 項中 5 項只有 2 筆抽驗），CV 估計不穩定；總碳水化合物沒有標準差，以同品項其他營養素的平均 CV 補上。
 - MET 值是族群平均，個人差異以文獻參數近似；未校正 Byrne (2005) 所報告的平均偏差（安靜消耗比 1 MET 低約 20%），這個偏差對運動消耗換算的影響方向與大小不確定；且假設個人差異與體重無關。
