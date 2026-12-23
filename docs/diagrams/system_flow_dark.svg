@@ -51,10 +51,9 @@
 <text x="884" y="308" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">T01–T08</text>
 <rect x="1003.92" y="239" width="68.08" height="22" rx="11" fill="#3D3166"/>
 <text x="1037.96" y="255" font-size="13" font-weight="700" fill="#F1ECFA" text-anchor="middle">Python</text>
-<rect x="1130" y="160" width="175" height="110" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="1130" y="160" width="175" height="110" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
 <text x="1144" y="190" font-size="18" font-weight="700" fill="#F1ECFA" text-anchor="start">報告與簡報</text>
 <text x="1144" y="216" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">圖 3–4、結果</text>
-<text x="1293" y="260" font-size="13" font-weight="700" fill="#FF9A6B" text-anchor="end">規劃中</text>
 <rect x="850" y="380" width="470" height="170" rx="16" fill="#241A40" stroke="#8E80B8" stroke-opacity="0.35"/>
 <text x="866" y="405" font-size="15" font-weight="700" fill="#B9ADD6" text-anchor="start">網站線｜組員 A</text>
 <rect x="870" y="420" width="210" height="115" rx="12" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>

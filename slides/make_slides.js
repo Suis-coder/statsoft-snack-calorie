@@ -51,7 +51,7 @@ s.addText(String(R1.hi), TB({ x: 11.7, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, co
 s.addText("單點換算 31 分鐘；90% 範圍 16–54 分鐘（食藥署生雞腿肉資料）", TB({ x: 7.9, y: 4.0, w: 4.6, h: 0.6, fontSize: 16, color: "B9ADD6" }));
 s.addText([{ text: "115-1 程式設計與統計軟體｜第 18 組｜蘇翊瑄、沈宥卉", options: {} }],
   TB({ x: 0.8, y: 6.15, w: 12, h: 0.6, fontSize: 20, color: "B9ADD6" }));
-s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員；右側範圍示意在換成真實資料後更新數字。");
+s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員；右側是真實資料算出的範圍示意。");
 
 // ---------- 2 動機 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -106,7 +106,7 @@ s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("資料怎麼變成結果：兩條路線互相核對", { placeholder: "title" });
 s.addImage({ path: DG + "system_flow_dark.png", x: 1.77, y: 1.35, w: 9.79, h: 5.55,
   altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。" });
-s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。虛線是尚未完成的步驟，交件前更新。");
+s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。圖中各步驟都已完成。");
 
 // ---------- 4 模型 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -136,8 +136,8 @@ s.addText("同一個人做同一種運動比較兩份宵夜時，體重、代謝
   s.addText(Lx + " ÷（MET×體重×代謝）", TB({ x: x + 0.3, y: 3.2, w: 5.3, h: 0.6, fontSize: 24, bold: true }));
 });
 s.addText("括號內兩邊相同 → 比較時只剩 L_A 與 L_B 的不確定性", TB({ x: 0.6, y: 4.2, w: 12.1, h: 0.5, fontSize: 20, color: "FFE3A3", align: "center" }));
-card(s, 2.2, 4.85, 8.9, 1.1, "公式");
-s.addText("P(A＞B)＝Φ( ln(L_A ÷ L_B) ÷ √(σ_A² ＋ σ_B²) )", TB({ x: 2.5, y: 5.15, w: 8.3, h: 0.6, fontSize: 24, bold: true, color: "FF9A6B", align: "center" }));
+card(s, 0.6, 4.85, 12.1, 1.1, "公式");
+s.addText("P(A＞B)＝Φ( (ln(L_A÷L_B) − (σ_A²−σ_B²)/2) ÷ √(σ_A²＋σ_B²) )", TB({ x: 0.9, y: 5.15, w: 11.5, h: 0.6, fontSize: 24, bold: true, color: "FF9A6B", align: "center" }));
 s.addText("式中 σ 只含食物熱量的誤差；可以拿模擬驗證。", TB({ x: 0.6, y: 6.15, w: 12.1, h: 0.5, fontSize: 20, color: "B9ADD6", align: "center" }));
 s.addNotes("講者：組員 B（約 20 秒）。這是代數上必然成立的性質（不是實證發現），讓網頁可以不跑模擬、直接用公式。");
 
@@ -237,7 +237,7 @@ s.addText([
   { text: "Daley et al. (2020) J Epidemiol Community Health 74(3):269–275", options: { breakLine: true } },
   { text: "Seyedhamzeh et al. (2018) Int J Behav Nutr Phys Act 15:88", options: { breakLine: true } },
   { text: "Urban et al. (2011) JAMA 306(3):287–293", options: { breakLine: true } },
-  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）" },
+  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）｜本專題：程式 MIT、文字與圖 CC BY 4.0" },
 ], TB({ x: 0.6, y: 3.8, w: 12.1, h: 2.8, fontSize: 18, color: "B9ADD6", paraSpaceAfter: 6 }));
 s.addNotes("講者：兩人。");
 
