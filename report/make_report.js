@@ -8,7 +8,6 @@ const {
 const FONT = { ascii: "Calibri", hAnsi: "Calibri", eastAsia: "Microsoft JhengHei" };
 const t = (text, o = {}) => new TextRun({ text, font: FONT, size: 24, ...o });
 const todo = (text) => new TextRun({ text: "【待填】" + text, font: FONT, size: 24, highlight: "yellow" });
-const draft = (text) => new TextRun({ text: "【AI 初稿，組員 A 修改】" + text, font: FONT, size: 20, color: "8A5A00", italics: true });
 const P = (runs, o = {}) => new Paragraph({ children: Array.isArray(runs) ? runs : [t(runs)], spacing: { after: 120, line: 360 }, ...o });
 const H1 = (s) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: s, font: FONT })] });
 const H3 = (s) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun({ text: s, font: FONT })] });
@@ -50,11 +49,9 @@ const children = [
   P([t("GitHub：github.com/Suis-coder/statsoft-snack-calorie｜影片："), todo("雲端連結")], { alignment: AlignmentType.CENTER }),
 
   H1("摘要"),
-  P([draft("與網站摘要共用。")]),
   P("常見的「一份宵夜要跑幾分鐘」忽略了熱量誤差與個人代謝差異。本專題以食藥署食品營養成分資料集的 6 種宵夜與 2024 Adult Compendium 的 MET 值，用對數常態模型合併兩種誤差。體重 60 公斤慢跑時，一份雞排（生雞腿肉）的單點換算是 31 分鐘，90% 範圍卻是 16–54 分鐘；6 種宵夜的上下限相差 1.9 到 4.7 倍。15 組比較中有 9 組可靠度達 90%，但都是熱量相差 3 倍以上的組合；熱量在 189–271 大卡的 4 種宵夜彼此比較，可靠度只有 54–73%。限制是多數品項只有 2 筆抽驗、多為未烹調食材、未含份量差異。"),
 
   H1("1  動機與問題"),
-  P([draft("")]),
   P("網路上常把食物熱量換算成運動時間，例如「一份雞排要慢跑多少分鐘」。這種「運動熱量當量」（Physical Activity Calorie Equivalent, PACE）甚至被提議印在食品標示上。Daley 等人（2020）的統合分析發現，與其他標示或不標示相比，附上 PACE 標示時每餐被選擇的熱量平均約少 65 大卡；Seyedhamzeh 等人（2018）則發現，若只跟「只標熱量」比較，PACE 標示沒有顯著的額外效果。也就是說，PACE 可能有助於減少熱量選擇，但相對於熱量標示的額外效果仍不明確。"),
   P("不論效果如何，這類換算幾乎都只給一個數字，忽略了兩種不確定性：同一種食物每次的熱量並不相同（Urban 等人在 2011 年實測 269 項餐廳餐點，整體平均與標示接近，但有 19% 的餐點比標示多出 100 大卡以上），以及每個人運動時的消耗也不同。單一數字因此可能給人過度精確的印象。"),
   P("本專題提出兩個問題："),
@@ -129,7 +126,6 @@ const children = [
   P([t("（4）臨界誤差。", { bold: true }), t("令 σ_A＝σ_B＝σ，P(A＞B)＝Φ(|ln(L_A／L_B)|／(√2 σ))。設它等於 90%，因為 Φ⁻¹(0.90)＝1.2816，解得 σ*＝|ln(L_A／L_B)|／(√2 × 1.2816)，再用（1）換回 CV*＝√(exp(σ*²) − 1)。")]),
 
   H1("4  系統設計"),
-  P([draft("依「需求 → 理念 → 功能 → 架構」的順序撰寫（12/22 組員 A 決定）。")]),
   H2("4.1  使用者與問題"),
   P("主要使用者是想知道「一份宵夜要運動多久」的一般人，以及評分與互評的老師和同學。常見的換算只給一個數字，例如「一份雞排要跑 30 分鐘」，讓人以為很精確；實際上熱量有抽驗差異，每個人的代謝也不同。使用者真正會問的有三個問題：我吃的這份要運動多久？今天的運動夠不夠？兩份宵夜哪一份熱量比較高？網站就以這三個問題設計三個工具，各放在一個分頁。"),
   H2("4.2  設計理念"),
@@ -201,7 +197,7 @@ const children = [
   P("小結：熱量差好幾倍的比較不受誤差影響；但常見宵夜的熱量往往很接近，這時「A 比 B 要多跑幾分鐘」的說法並不可信。"),
 
   H1("6  測試與 AI 驗證"),
-  P([draft("以下為 12/15 換成組員 B 真實資料後的結果。")]),
+  P([t("以下為 12/15 換成組員 B 真實資料後的結果。")]),
   P("數字的正確性以三層互相獨立的方式驗證："),
   table(["層次", "方法", "結果"], [
     ["公式", "網站精確公式與 40 萬次蒙地卡羅模擬比較", "分位數相對差 < 0.1%；機率差 < 0.1 個百分點"],
@@ -219,7 +215,6 @@ const children = [
   P([t("AI 協作方面，研究問題的轉向、規格書 12 項決定中有 8 項未照 AI 建議，以及上述手動測試，都記錄在 docs/ai-log/。組員 B 的 T01–T08（資料範圍、已知答案、跨語言比對、邊界、模擬次數、失敗情境）全部通過，見 tests/test_results.csv；組員 B 使用 AI 的過程與修正見 docs/ai-log/06_memberB_data_simulation.md。")]),
 
   H1("7  限制與反思"),
-  P([draft("")]),
   B("每份克數採食藥署的每單位重，不一定等於實際買到的一份；不同店家的份量差異可能大於小、中、大份的設定。花生的結論特別受份量影響（5.2 節）。"),
   B("樣本數：6 個品項中有 5 個在食藥署只有 2 筆抽驗（珍珠奶茶 4 筆），這是資料來源本身的限制。樣本數 2 時，標準差的 90% 信賴區間約為估計值的 0.5 到 16 倍，因此資料算出的 CV 只當參考點；結論以臨界誤差為主：組員 B 的掃描顯示，15 組比較中有 9 組即使兩份的 CV 都高到 40%（掃描上限），可靠度仍在 90% 以上，不受 CV 估計不準的影響；其餘 6 組的臨界 CV 介於 2% 到 22%，結論取決於 CV 的大小。"),
   B("食藥署資料多為生的或未烹調的食品，例如「雞排」是生雞腿肉、未裹粉油炸，蔥油餅未煎；實際吃到的熱量通常更高，分鐘數應視為偏低的估計。網站把該品項標為「雞排（生雞腿肉）」並顯示資料說明。"),
@@ -238,6 +233,7 @@ const children = [
     ["組員 B：沈宥卉", "資料篩選與熱量 CV（Python）、R 模擬與圖表、Python 核對、資料字典、測試 T01–T08；報告第 2、3、5 章", "蘇翊瑄"],
   ], [2000, 5526, 1500]),
   cap("表 5　分工"),
+  P([t("各章初稿由 Claude（AI）依組員的決定與紀錄撰寫，再由負責的組員審閱修改；AI 在各階段的用途、人工決策與修正見第 6 章與 docs/ai-log/。")]),
 
   H1("參考資料"),
   P("Byrne, N. M., Hills, A. P., Hunter, G. R., Weinsier, R. L., & Schutz, Y. (2005). Metabolic equivalent: One size does not fit all. Journal of Applied Physiology, 99(3), 1112–1119."),
