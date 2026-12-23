@@ -165,7 +165,9 @@
     exercises.forEach(function (e) {
       var row = document.createElement("div"); row.className = "ex-row";
       var id = "ex-" + e.id;
-      row.innerHTML = '<label for="' + id + '">' + e.name + '</label>' +
+      var spr = window.SNACK_SPRITES && window.SNACK_SPRITES[e.id];
+      var ico = spr ? '<span class="ex-icon" aria-hidden="true" style="background-image:url(&quot;' + spr + '&quot;)"></span>' : "";
+      row.innerHTML = '<label for="' + id + '">' + ico + e.name + '</label>' +
         '<span class="stepper"><button type="button" class="btn" aria-label="' + e.name + '減 5 分鐘">－</button>' +
         '<input id="' + id + '" type="number" min="0" max="180" step="5" value="0" inputmode="numeric">' +
         '<button type="button" class="btn" aria-label="' + e.name + '加 5 分鐘">＋</button></span>' +
@@ -225,6 +227,7 @@
       $("s3-critical").textContent = ""; $("s3-note").textContent = "";
       $("chart3-box").hidden = true; $("chart3-alt").textContent = "";
       $("s3-big").textContent = "—"; $("s3-big")._nums = null;
+      $("s3-bar").hidden = true; $("s3-bar-note").hidden = true;
       $("s3-bubble").textContent = "選第二份宵夜進行比較。"; return;
     }
     var A = food(state.foodA), B = food(state.foodB);
@@ -243,6 +246,12 @@
         pct(c.reliability) + "</strong>。";
     }
     setNumbers($("s3-big"), state.commonCv === 0 && c.heavier !== "same" ? "100%" : prob(c.reliability));
+    /* 可靠度條（v2.1）：白線是 90% 門檻 */
+    var rel = state.commonCv === 0 && c.heavier !== "same" ? 1 : c.reliability;
+    $("s3-bar").hidden = false; $("s3-bar-note").hidden = false;
+    $("s3-fill").style.width = Math.max(0, Math.min(100, rel * 100)) + "%";
+    $("s3-bar").setAttribute("role", "img");
+    $("s3-bar").setAttribute("aria-label", "可靠度 " + (state.commonCv === 0 && c.heavier !== "same" ? "100%" : prob(c.reliability)) + "，門檻在 90%");
     $("s3-bubble").textContent = c.heavier === "same" ? "兩份熱量相同，無法區分。"
       : (c.reliability >= THRESH ? "熱量差距夠大，比較結果可靠。" : "兩份熱量太接近，少量誤差就無法區分。");
     $("s3-critical").innerHTML = c.heavier === "same" ? "" :

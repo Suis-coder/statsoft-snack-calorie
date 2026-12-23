@@ -389,3 +389,23 @@ body { font-synthesis: none; }
 .nav-toggle { font: inherit; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--accent);
   border-radius: 0; padding: 2px 10px; box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
 .nav-toggle:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* ---------- v2.1 像素小人 ---------- */
+.ex-icon { display: inline-block; width: 24px; height: 24px; margin-right: 6px; vertical-align: -6px;
+  background: center / 24px 24px no-repeat; image-rendering: pixelated; }
+.ex-row { grid-template-columns: 7.8em auto 1fr; }
+.tile { position: relative; }
+.runner { position: absolute; left: 14px; top: 50%; width: 48px; height: 48px; margin-top: -24px;
+  background: var(--px-jog) center / 48px 48px no-repeat; image-rendering: pixelated; animation: px-run 0.6s steps(1) infinite; }
+@keyframes px-run { 0% { background-image: var(--px-jog); } 50% { background-image: var(--px-jog2); } }
+.mascot-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; }
+.mascot { display: block; width: 80px; height: 90px; flex: none; background: var(--px-mascot) center / 80px 90px no-repeat; image-rendering: pixelated; }
+.bubble { position: relative; background: var(--card); border: var(--px) solid var(--edge); box-shadow: 4px 4px 0 var(--shadow);
+  padding: 6px 12px; font-size: 16px; }
+.bubble::before { content: ""; position: absolute; left: -11px; top: 50%; margin-top: -6px; width: 8px; height: 12px;
+  background: var(--edge); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+#s3-bar { margin-bottom: 30px; }
+@media (max-width: 760px) {
+  .ex-row { grid-template-columns: 6.6em auto auto; }
+  .runner { width: 36px; height: 36px; margin-top: -18px; background-size: 36px 36px; left: 8px; }
+}
