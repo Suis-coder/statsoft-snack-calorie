@@ -105,7 +105,7 @@ const FGB = __dirname + "/../figures/";  // 組員 B 的 R 圖
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("資料怎麼變成結果：兩條路線互相核對", { placeholder: "title" });
 s.addImage({ path: DG + "system_flow_dark.png", x: 1.77, y: 1.35, w: 9.79, h: 5.55,
-  altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。" });
+  altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。" });
 s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。圖中各步驟都已完成。");
 
 // ---------- 4 模型 ----------
@@ -197,6 +197,27 @@ s.addText("另外：公式 vs. 40 萬次模擬相對差 < 0.1%；組員 B 的 R 
 s.addNotes("講者：組員 A（約 50 秒）。數字為 12/15 換成真實資料後的結果。");
 
 // ---------- 10 AI 協作 ----------
+// ---------- 可重用的 AI skill（12/23 新增，指引 p.13：簡報須介紹可重用 skill）----------
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
+s.addText("可重用的 AI skill：網站數字核對", { placeholder: "title" });
+s.addText("web-sim-crosscheck｜換資料、改公式、交件前執行；一個指令跑完六項檢查", TB({ x: 0.6, y: 1.35, w: 12.1, h: 0.5, fontSize: 22, color: "B9ADD6" }));
+["前置檢查", "資料一致", "單元測試", "公式對模擬", "畫面對 Python", "網站對 R"].forEach((t, i) => {
+  const x = 0.6 + i * 2.05;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.05, w: 1.8, h: 0.95, rectRadius: 0.1,
+    fill: { color: i === 1 ? "4A2E3A" : "2A1F4A" }, line: { color: i === 1 ? "FF9A6B" : "8E80B8", width: 1 }, objectName: "步驟 " + (i + 1) });
+  s.addText([{ text: "步驟 " + (i + 1), options: { fontSize: 14, color: "B9ADD6", breakLine: true } }, { text: t, options: { fontSize: 18, bold: true } }], TB({ x: x + 0.05, y: 2.05, w: 1.7, h: 0.95, align: "center", valign: "middle" }));
+  if (i < 5) s.addShape(pres.shapes.LINE, { x: x + 1.82, y: 2.52, w: 0.2, h: 0, line: { color: "8E80B8", width: 1.5, endArrowType: "triangle" }, objectName: "箭頭" });
+});
+s.addText("第 2 步不通過就停止，後面的比對沒有意義", TB({ x: 0.6, y: 3.1, w: 12.1, h: 0.4, fontSize: 18, color: "FF9A6B" }));
+card(s, 0.6, 3.7, 5.95, 2.3, "案例 1 正常");
+s.addText("案例 1：正常資料", TB({ x: 0.9, y: 3.85, w: 5.4, h: 0.5, bold: true }));
+s.addText("六項全部通過，約 12 秒；換成真實資料後第 6 步與組員 B 的 R 結果比對，最大相對差 0.56%", TB({ x: 0.9, y: 4.45, w: 5.4, h: 1.4, fontSize: 20, color: "B9ADD6" }));
+card(s, 6.75, 3.7, 5.95, 2.3, "案例 2 異常");
+s.addText("案例 2：資料改了、網頁沒更新", TB({ x: 7.05, y: 3.85, w: 5.4, h: 0.5, bold: true, color: "FF9A6B" }));
+s.addText("在第 2 步停止，並指出是哪一項、哪個欄位不一致；沒有這個 skill 時，只會看到 64 項數字對不上，找不出原因", TB({ x: 7.05, y: 4.45, w: 5.4, h: 1.4, fontSize: 20, color: "B9ADD6" }));
+s.addText("說明文件與兩次使用紀錄：skills/web-sim-crosscheck/", TB({ x: 0.6, y: 6.2, w: 12.1, h: 0.4, fontSize: 16, color: "B9ADD6" }));
+s.addNotes("講者：組員 A（約 30 秒）。這個 skill 把前一頁的核對流程整理成可以重複使用的工具，放在 skills/web-sim-crosscheck，有說明文件和兩次使用紀錄。重點是第 2 步：資料和網頁不一致時會停下來指出原因，不會繼續產生看起來正常的結果。skill 只負責提醒與檢查，不能宣告統計結論正確。");
+
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("人在 AI 協作中做了什麼", { placeholder: "title" });
 s.addImage({ path: DG + "ai_workflow_dark.png", x: 0.8, y: 1.3, w: 11.72, h: 5.6,
