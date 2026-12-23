@@ -46,6 +46,7 @@
 | 2024 Adult Compendium of Physical Activities | Compendium 研究團隊 | 官方網站，查詢日期：2026-12-15 | 依官網條款，引用出處 |
 | 個人代謝差異參數 | Byrne et al. (2005) | 期刊論文 | 引用 |
 | Chart.js 4.6.3 | Chart.js 貢獻者 | npm | MIT（`site/assets/licenses/`） |
+| Fusion Pixel 12px Proportional TC 字型（未修改） | TakWolf | npm（@fontsource 5.3.1） | SIL OFL 1.1（`site/assets/licenses/`） |
 
 **本專題的授權：**程式碼採 MIT（`LICENSE`）；報告、簡報、網站文字與圖表採 CC BY 4.0（`LICENSE-CONTENT.md`），轉載請標示出處。第三方資料與套件依上表各自的授權。
 
