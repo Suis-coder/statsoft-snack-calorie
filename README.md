@@ -19,10 +19,10 @@
 
 | 項目 | 狀態 |
 |---|---|
-| 網站（六個分頁：三個工具＋研究結果＋專題資訊） | 完成（v2.0，12/22），使用真實資料；不使用 AI 圖像 |
+| 網站（六個分頁：三個工具＋研究結果＋專題資訊） | 完成（v2.1，12/23），使用真實資料；不使用 AI 圖像 |
 | 真實資料（組員 B） | 12/15 交接完成；網站已換成真實資料，與 R 模擬比對一致 |
 | 報告、簡報 | 完成（Word／PDF、PPTX／PDF），待最後校對 |
-| 影片 | 講稿撰寫中，12/23 錄製 |
+| 影片 | 完成（6:53）；影片檔在成果包的 `media/`，字幕與文字稿在 repo 的 `media/` |
 
 ## 成員與分工
 
@@ -118,7 +118,7 @@ python skills/web-sim-crosscheck/run_check.py --real
 | `python tests/web/test_hidden_states.py` | 未選擇時應隱藏的元件 |
 | `python tests/web/test_features.py` | 比較矩陣、結果摘要卡、下載、頁面不含 AI 圖像 |
 
-結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T08 見 `tests/test_results.csv`（組員 B）。
+結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T08 見 `tests/test_results.csv`（組員 B）。請人實際試用網站的結果見 [docs/user_trial.md](docs/user_trial.md)。
 
 ## 資料與程式（組員 B）
 
