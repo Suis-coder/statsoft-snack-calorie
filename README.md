@@ -227,4 +227,4 @@ docs/diagrams/     流程圖（make_diagrams.py 產生，網站／報告／簡�
 ## 交件版本
 
 - 最終版本標籤：`final-v1.0`（交件前建立）
-- 對應 commit：＿＿＿
+- 對應 commit：見 [release 頁面](https://github.com/Suis-coder/statsoft-snack-calorie/releases)

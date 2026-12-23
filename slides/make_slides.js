@@ -251,7 +251,7 @@ s.addText("成果入口與參考資料", { placeholder: "title" });
 s.addText([
   { text: "成果網站：", options: { bold: true } }, { text: "交件資料夾 G18/index.htm（離線雙擊即可開啟）" }, { text: "", options: { breakLine: true } },
   { text: "GitHub：", options: { bold: true } }, { text: "github.com/Suis-coder/statsoft-snack-calorie", options: { breakLine: true } },
-  { text: "影片：", options: { bold: true } }, todo("雲端連結"),
+  { text: "影片：", options: { bold: true } }, { text: "G18 資料夾的 media/G18_Video.mp4（附字幕與文字稿）" },
 ], TB({ x: 0.6, y: 1.6, w: 12.1, h: 1.9, paraSpaceAfter: 8 }));
 s.addText([
   { text: "Byrne et al. (2005) J Appl Physiol 99(3):1112–1119", options: { breakLine: true } },
