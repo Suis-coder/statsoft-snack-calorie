@@ -79,7 +79,7 @@ pip install playwright           # 只有要跑網站自動測試時才需要
 playwright install chromium      # 電腦沒有 Chrome 時才需要
 ```
 
-R 套件：在 R 中先執行 `install.packages("renv")`（只需一次；repo 只附 `renv.lock`，不含 renv 套件本身），再執行 `renv::restore()`。
+R 套件：在 R 中先執行 `install.packages("renv")`（只需一次；repo 只附 `renv.lock`，不含 renv 套件本身），再執行 `renv::restore()`。第一次執行時會問要不要啟用專案，選 `1`；R 重新啟動後**再執行一次** `renv::restore()`，問是否繼續時輸入 `y`。Windows 出現「Rtools is required」的警告可以忽略（安裝的是已編譯好的套件）。
 
 ## 執行順序
 
@@ -144,7 +144,7 @@ python skills/web-sim-crosscheck/run_check.py --real
 - R 套件版本見 results/sessionInfo_R.txt；Python 套件見 requirements.txt
 
 #### 安裝
-R：在 RStudio 開啟專案後，Console 先執行 install.packages("renv")（只需一次），再執行 renv::restore()
+R：在 RStudio 開啟專案後，Console 先執行 install.packages("renv")（只需一次），再執行 renv::restore()；第一次會問要不要啟用專案，選 1，R 重新啟動後再執行一次 renv::restore()
 Python：
     python -m venv .venv
     .venv\Scripts\activate
@@ -162,6 +162,7 @@ Python：
 |---|---|---|
 | 01、02 | 未量測 | — |
 | 03 模擬與圖表 | 約 7 秒 | 組員 B 的電腦（Windows 11、R 4.6.1），12/23 以 `system.time()` 量測 |
+| 03 模擬與圖表 | 約 11 秒 | 組員 A 的電腦（Windows 11、R 4.6.1），12/23 非作者重跑時以 `system.time()` 量測 |
 | 04 核對 | 約 1 秒 | 雲端 Linux，12/23 由 Claude 量測 |
 
 03 的時間是用 12/22 改圖前的版本量的；模擬計算和現在相同，只有圖表的畫法不同。現在的版本在雲端 Linux 也約 7 秒。實際時間依電腦而異。
