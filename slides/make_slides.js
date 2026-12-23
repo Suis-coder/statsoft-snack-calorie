@@ -1,4 +1,4 @@
-// 期末簡報骨架（12 張，16:9）。數據處以【待填】標示；配色與網站一致。
+// 期末簡報（14 張，16:9）。尚待填入處以【待填】標示；配色與網站一致。
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require(process.env.PPTX_SKILL_DIR + "/scripts/apply_theme.js"); // 由 pptx 技能提供
 
@@ -105,7 +105,7 @@ const FGB = __dirname + "/../figures/";  // 組員 B 的 R 圖
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("資料怎麼變成結果：兩條路線互相核對", { placeholder: "title" });
 s.addImage({ path: DG + "system_flow_dark.png", x: 1.77, y: 1.35, w: 9.79, h: 5.55,
-  altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。" });
+  altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。" });
 s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。圖中各步驟都已完成。");
 
 // ---------- 4 模型 ----------
@@ -152,7 +152,7 @@ s.addText("同一份宵夜，運動分鐘數是一個範圍", TB({ x: 8.6, y: 1.
 s.addText("1.9–4.7 倍", TB({ x: 8.6, y: 3.0, w: 4.1, h: 0.9, fontSize: 44, bold: true, color: "FF9A6B" }));
 s.addText("6 種宵夜的上下限相差倍數；即使熱量完全準確，光是個人差異就差約 1.9 倍", TB({ x: 8.6, y: 3.95, w: 4.1, h: 1.9, fontSize: 20, color: "B9ADD6" }));
 s.addText("圖：組員 B 以 R 模擬；體重 60 公斤、中份", TB({ x: 0.6, y: 6.5, w: 7.6, h: 0.4, fontSize: 14, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）點是中位數、線是 90% 範圍。蔥油餅的範圍最寬（15–73 分鐘），因為熱量 CV 最高；花生和滷蛋白的熱量誤差很小，範圍幾乎全來自個人差異。雞排的資料是生雞腿肉，不是裹粉油炸的雞排。花生一份是 150 克，可能是一整包。");
+s.addNotes("講者：組員 B（約 40 秒）。點是中位數、線是 90% 範圍。蔥油餅的範圍最寬（15–73 分鐘），因為熱量 CV 最高；花生和滷蛋白的熱量誤差很小，範圍幾乎全來自個人差異。雞排的資料是生雞腿肉，不是裹粉油炸的雞排。花生一份是 150 克，可能是一整包。");
 
 // ---------- 7 結果二 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -164,7 +164,7 @@ s.addText("9／15", TB({ x: 8.6, y: 1.5, w: 4.1, h: 1.1, fontSize: 60, bold: tru
 s.addText("組的可靠度 ≥ 90%，但都是熱量差 3 倍以上的組合", TB({ x: 8.6, y: 2.65, w: 4.1, h: 1.2 }));
 s.addText("熱量在 189–271 大卡的 4 種宵夜彼此比較：可靠度只有 54–73%", TB({ x: 8.6, y: 4.0, w: 4.1, h: 1.9, fontSize: 20, color: "B9ADD6" }));
 s.addText("圖：組員 B 以 R 模擬；兩份誤差設為相同，CV 0–40%", TB({ x: 0.6, y: 6.5, w: 7.6, h: 0.4, fontSize: 14, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）每一列是一組比較，長條越長，代表能容忍的誤差越大、比較越可信；藍色是會變得不可靠的 6 組。肉包與珍珠奶茶熱量幾乎相同（189 vs 190 大卡），2% 的誤差就分不出來；蔥油餅比肉包多 44% 熱量，可靠度也只有 73%。資料平均 CV 約 20%（虛線）：6 組中有 4 組在 12% 以下就分不出來，蔥油餅的 2 組剛好在 20% 附近。最上面灰色的 9 組都含花生或滷蛋白，熱量差 3 倍以上；花生如果只吃 30 克，就不再是這樣了。");
+s.addNotes("講者：組員 B（約 40 秒）。每一列是一組比較，長條越長，代表能容忍的誤差越大、比較越可信；藍色是會變得不可靠的 6 組。肉包與珍珠奶茶熱量幾乎相同（189 vs 190 大卡），2% 的誤差就分不出來；蔥油餅比肉包多 44% 熱量，可靠度也只有 73%。資料平均 CV 約 20%（虛線）：6 組中有 4 組在 12% 以下就分不出來，蔥油餅的 2 組剛好在 20% 附近。最上面灰色的 9 組都含花生或滷蛋白，熱量差 3 倍以上；花生如果只吃 30 克，就不再是這樣了。");
 
 // ---------- 8 網站 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -197,6 +197,27 @@ s.addText("另外：公式 vs. 40 萬次模擬相對差 < 0.1%；組員 B 的 R 
 s.addNotes("講者：組員 A（約 50 秒）。數字為 12/15 換成真實資料後的結果。");
 
 // ---------- 10 AI 協作 ----------
+// ---------- 可重用的 AI skill（12/23 新增，指引 p.13：簡報須介紹可重用 skill）----------
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
+s.addText("可重用的 AI skill：網站數字核對", { placeholder: "title" });
+s.addText("web-sim-crosscheck｜換資料、改公式、交件前執行；一個指令跑完六項檢查", TB({ x: 0.6, y: 1.35, w: 12.1, h: 0.5, fontSize: 22, color: "B9ADD6" }));
+["前置檢查", "資料一致", "單元測試", "公式對模擬", "畫面對 Python", "網站對 R"].forEach((t, i) => {
+  const x = 0.6 + i * 2.05;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.05, w: 1.8, h: 0.95, rectRadius: 0.1,
+    fill: { color: i === 1 ? "4A2E3A" : "2A1F4A" }, line: { color: i === 1 ? "FF9A6B" : "8E80B8", width: 1 }, objectName: "步驟 " + (i + 1) });
+  s.addText([{ text: "步驟 " + (i + 1), options: { fontSize: 14, color: "B9ADD6", breakLine: true } }, { text: t, options: { fontSize: 18, bold: true } }], TB({ x: x + 0.05, y: 2.05, w: 1.7, h: 0.95, align: "center", valign: "middle" }));
+  if (i < 5) s.addShape(pres.shapes.LINE, { x: x + 1.82, y: 2.52, w: 0.2, h: 0, line: { color: "8E80B8", width: 1.5, endArrowType: "triangle" }, objectName: "箭頭" });
+});
+s.addText("第 2 步不通過就停止，後面的比對沒有意義", TB({ x: 0.6, y: 3.1, w: 12.1, h: 0.4, fontSize: 18, color: "FF9A6B" }));
+card(s, 0.6, 3.7, 5.95, 2.3, "案例 1 正常");
+s.addText("案例 1：正常資料", TB({ x: 0.9, y: 3.85, w: 5.4, h: 0.5, bold: true }));
+s.addText("六項全部通過，約 12 秒；換成真實資料後第 6 步與組員 B 的 R 結果比對，最大相對差 0.56%", TB({ x: 0.9, y: 4.45, w: 5.4, h: 1.4, fontSize: 20, color: "B9ADD6" }));
+card(s, 6.75, 3.7, 5.95, 2.3, "案例 2 異常");
+s.addText("案例 2：資料改了、網頁沒更新", TB({ x: 7.05, y: 3.85, w: 5.4, h: 0.5, bold: true, color: "FF9A6B" }));
+s.addText("在第 2 步停止，並指出是哪一項、哪個欄位不一致；沒有這個 skill 時，只會看到 64 項數字對不上，找不出原因", TB({ x: 7.05, y: 4.45, w: 5.4, h: 1.4, fontSize: 20, color: "B9ADD6" }));
+s.addText("說明文件與兩次使用紀錄：skills/web-sim-crosscheck/", TB({ x: 0.6, y: 6.2, w: 12.1, h: 0.4, fontSize: 16, color: "B9ADD6" }));
+s.addNotes("講者：組員 A（約 30 秒）。這個 skill 把前一頁的核對流程整理成可以重複使用的工具，放在 skills/web-sim-crosscheck，有說明文件和兩次使用紀錄。重點是第 2 步：資料和網頁不一致時會停下來指出原因，不會繼續產生看起來正常的結果。skill 只負責提醒與檢查，不能宣告統計結論正確。");
+
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("人在 AI 協作中做了什麼", { placeholder: "title" });
 s.addImage({ path: DG + "ai_workflow_dark.png", x: 0.8, y: 1.3, w: 11.72, h: 5.6,
@@ -228,7 +249,7 @@ s.addNotes("講者：兩人各一段（約 40 秒）。");
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("成果入口與參考資料", { placeholder: "title" });
 s.addText([
-  { text: "成果網站：", options: { bold: true } }, todo("交件資料夾的 index.htm"), { text: "", options: { breakLine: true } },
+  { text: "成果網站：", options: { bold: true } }, { text: "交件資料夾 G18/index.htm（離線雙擊即可開啟）" }, { text: "", options: { breakLine: true } },
   { text: "GitHub：", options: { bold: true } }, { text: "github.com/Suis-coder/statsoft-snack-calorie", options: { breakLine: true } },
   { text: "影片：", options: { bold: true } }, todo("雲端連結"),
 ], TB({ x: 0.6, y: 1.6, w: 12.1, h: 1.9, paraSpaceAfter: 8 }));

@@ -1,4 +1,4 @@
-// 期末報告骨架（Word）。組員 A 負責章節為 AI 初稿；組員 B 章節與所有數據處為待填（黃色標示）。
+// 期末報告（Word）。尚待填入處以【待填】標示（黃色標示）。
 const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell,
@@ -46,7 +46,8 @@ const children = [
     children: [new TextRun({ text: "熱量換算的不確定性與比較可靠度", font: FONT, size: 36, bold: true })] }),
   P([t("115-1 程式設計與統計軟體 期末專題｜第 18 組（G18）")], { alignment: AlignmentType.CENTER }),
   P([t("成員：蘇翊瑄" + (process.env.SID_A ? "（" + process.env.SID_A + "）" : "") + "、沈宥卉" + (process.env.SID_B ? "（" + process.env.SID_B + "）" : ""))], { alignment: AlignmentType.CENTER }),
-  P([t("成果網站、GitHub repo 與影片連結："), todo("交件版本確定後填入")], { alignment: AlignmentType.CENTER }),
+  P([t("成果網站：交件資料夾 G18/index.htm（離線開啟）")], { alignment: AlignmentType.CENTER }),
+  P([t("GitHub：github.com/Suis-coder/statsoft-snack-calorie｜影片："), todo("雲端連結")], { alignment: AlignmentType.CENTER }),
 
   H1("摘要"),
   P([draft("與網站摘要共用。")]),
