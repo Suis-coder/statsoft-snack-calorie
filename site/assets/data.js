@@ -2,8 +2,8 @@
 window.SNACK_DATA = {
   "meta": {
     "is_demo": false,
-    "generated_at": "2026-12-15",
-    "source_commit": "66d6b2f",
+    "generated_at": "2026-12-23",
+    "source_commit": "b52df1f",
     "sources": [
       "食藥署食品營養成分資料集",
       "2024 Adult Compendium of Physical Activities",
@@ -26,7 +26,7 @@ window.SNACK_DATA = {
     {
       "id": "chicken_cutlet",
       "name": "雞排（生雞腿肉）",
-      "source_name": "炸雞排",
+      "source_name": "雞排（生雞腿肉）",
       "serving_g": 113.0,
       "kcal_per_100g": 203.4,
       "kcal_cv": 0.3174,
