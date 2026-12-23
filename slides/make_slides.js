@@ -193,8 +193,9 @@ s.addText("怎麼確定數字是對的", { placeholder: "title" });
   s.addText(unit, TB({ x: x + 0.3, y: 3.1, w: 3.3, h: 0.6, bold: true }));
   s.addText(d, TB({ x: x + 0.3, y: 3.9, w: 3.3, h: 1.7, color: "B9ADD6" }));
 });
-s.addText("另外：公式 vs. 40 萬次模擬相對差 < 0.1%；組員 B 的 R vs. Python 0.54%", TB({ x: 0.6, y: 6.1, w: 12.1, h: 0.6, fontSize: 20, color: "B9ADD6" }));
-s.addNotes("講者：組員 A（約 50 秒）。數字為 12/15 換成真實資料後的結果。");
+s.addText("另外：公式 vs. 40 萬次模擬相對差 < 0.1%；組員 B 的 R vs. Python 0.54%", TB({ x: 0.6, y: 5.95, w: 12.1, h: 0.45, fontSize: 18, color: "B9ADD6" }));
+s.addText([{ text: "錯誤修正：", options: { bold: true, color: "FF9A6B" } }, { text: "非作者重跑時發現 renv.lock 漏記 R 套件，乾淨電腦跑不起來；已補齊並更新 README" }], TB({ x: 0.6, y: 6.4, w: 12.1, h: 0.45, fontSize: 18 }));
+s.addNotes("講者：組員 A（約 50 秒）。數字為 12/15 換成真實資料後的結果。最後一行：組員 A 在自己電腦從全新資料夾重跑 scripts/01–04，03 因 renv.lock 只記了 renv 而找不到 ggplot2；補裝並重新 snapshot 後全部通過，結果與組員 B 相同。");
 
 // ---------- 10 AI 協作 ----------
 // ---------- 可重用的 AI skill（12/23 新增，指引 p.13：簡報須介紹可重用 skill）----------
@@ -251,15 +252,16 @@ s.addText("成果入口與參考資料", { placeholder: "title" });
 s.addText([
   { text: "成果網站：", options: { bold: true } }, { text: "交件資料夾 G18/index.htm（離線雙擊即可開啟）" }, { text: "", options: { breakLine: true } },
   { text: "GitHub：", options: { bold: true } }, { text: "github.com/Suis-coder/statsoft-snack-calorie", options: { breakLine: true } },
-  { text: "影片：", options: { bold: true } }, { text: "G18 資料夾的 media/G18_Video.mp4（附字幕與文字稿）" },
-], TB({ x: 0.6, y: 1.6, w: 12.1, h: 1.9, paraSpaceAfter: 8 }));
+  { text: "影片：", options: { bold: true } }, { text: "G18 資料夾的 media/G18_Video.mp4（附字幕與文字稿）", options: { breakLine: true } },
+  { text: "AI 使用：", options: { bold: true } }, { text: "Claude 寫初稿、組員審閱修改；Gemini 插圖未採用｜見 docs/ai-log" },
+], TB({ x: 0.6, y: 1.5, w: 12.1, h: 2.3, paraSpaceAfter: 8 }));
 s.addText([
   { text: "Byrne et al. (2005) J Appl Physiol 99(3):1112–1119", options: { breakLine: true } },
   { text: "Daley et al. (2020) J Epidemiol Community Health 74(3):269–275", options: { breakLine: true } },
   { text: "Seyedhamzeh et al. (2018) Int J Behav Nutr Phys Act 15:88", options: { breakLine: true } },
   { text: "Urban et al. (2011) JAMA 306(3):287–293", options: { breakLine: true } },
   { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）；Fusion Pixel 字型（OFL 1.1）｜本專題：程式 MIT、文字與圖 CC BY 4.0" },
-], TB({ x: 0.6, y: 3.8, w: 12.1, h: 2.8, fontSize: 18, color: "B9ADD6", paraSpaceAfter: 6 }));
+], TB({ x: 0.6, y: 4.0, w: 12.1, h: 2.7, fontSize: 18, color: "B9ADD6", paraSpaceAfter: 4 }));
 s.addNotes("講者：兩人。");
 
 (async () => {
