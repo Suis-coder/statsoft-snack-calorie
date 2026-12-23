@@ -118,7 +118,7 @@ python skills/web-sim-crosscheck/run_check.py --real
 | `python tests/web/test_hidden_states.py` | 未選擇時應隱藏的元件 |
 | `python tests/web/test_features.py` | 比較矩陣、結果摘要卡、下載、頁面不含 AI 圖像 |
 
-結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T08 見 `tests/test_results.csv`（組員 B）。
+結果與修正紀錄見 `tests/web/README.md`；資料與模擬的測試 T01–T08 見 `tests/test_results.csv`（組員 B）。請人實際試用網站的結果見 [docs/user_trial.md](docs/user_trial.md)。
 
 ## 資料與程式（組員 B）
 
