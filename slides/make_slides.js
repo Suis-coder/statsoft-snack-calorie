@@ -51,7 +51,7 @@ s.addText(String(R1.hi), TB({ x: 11.7, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, co
 s.addText("單點換算 31 分鐘；90% 範圍 16–54 分鐘（食藥署生雞腿肉資料）", TB({ x: 7.9, y: 4.0, w: 4.6, h: 0.6, fontSize: 16, color: "B9ADD6" }));
 s.addText([{ text: "115-1 程式設計與統計軟體｜第 18 組｜蘇翊瑄、沈宥卉", options: {} }],
   TB({ x: 0.8, y: 6.15, w: 12, h: 0.6, fontSize: 20, color: "B9ADD6" }));
-s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員；右側範圍示意在換成真實資料後更新數字。");
+s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員；右側是真實資料算出的範圍示意。");
 
 // ---------- 2 動機 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
@@ -106,7 +106,7 @@ s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("資料怎麼變成結果：兩條路線互相核對", { placeholder: "title" });
 s.addImage({ path: DG + "system_flow_dark.png", x: 1.77, y: 1.35, w: 9.79, h: 5.55,
   altText: "系統流程圖：資料來源經 Python 整理成三個資料檔；分析線由組員 B 用 R 模擬並畫圖、Python 獨立重算核對；網站線由組員 A 轉成 data.js，網頁以精確公式計算；AI skill 核對兩者。虛線為規劃中。" });
-s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。虛線是尚未完成的步驟，交件前更新。");
+s.addNotes("講者：組員 B（約 25 秒）。分析線用模擬、網站線用精確公式，兩邊讀同一組資料檔但不共用程式，所以能互相核對。圖中各步驟都已完成。");
 
 // ---------- 4 模型 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });

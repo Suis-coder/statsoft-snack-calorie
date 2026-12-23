@@ -109,7 +109,7 @@ def system_flow(theme):
     s.text(866, 80, "分析線｜組員 B", size=15, color=t["muted"], weight=700)
     s.box(870, 95, 210, 110, ["模擬 10 萬次", "scripts/03", "→ results/、figures/"], tag="R")
     s.box(870, 230, 210, 110, ["獨立重算核對", "scripts/04", "T01–T08"], tag="Python")
-    s.box(1130, 160, 175, 110, ["報告與簡報", "圖 3–4、結果"], status=PLAN)
+    s.box(1130, 160, 175, 110, ["報告與簡報", "圖 3–4、結果"])
     # ④ 網站線（組員 A）
     s.add(f'<rect x="850" y="380" width="470" height="170" rx="16" fill="{t["lane"]}" stroke="{t["line"]}" stroke-opacity="0.35"/>')
     s.text(866, 405, "網站線｜組員 A", size=15, color=t["muted"], weight=700)
