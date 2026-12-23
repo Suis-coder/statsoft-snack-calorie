@@ -72,18 +72,30 @@ s.addNotes("講者：組員 A（約 20 秒）。單一數字給人過度精確�
 // ---------- 3 資料 ----------
 sec = section("資料與方法");
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
-s.addText("資料從哪裡來", { placeholder: "title" });
-[["食藥署", "食品營養成分資料集", "每 100 克熱量、多次抽驗的標準差"],
- ["Compendium", "2024 成人版", "快走、慢跑、騎車、羽球的 MET 值"],
- ["文獻", "Byrne 等人（2005）", "個人代謝差異，變異係數約 19%"]].forEach(([k, n, d], i) => {
+s.addText("資料從哪裡來，怎麼選出 6 種宵夜", { placeholder: "title" });
+[["食藥署", "食品營養成分資料集", "熱量與抽驗的標準差"],
+ ["Compendium", "2024 成人版", "4 種運動的 MET 值"],
+ ["文獻", "Byrne 等人（2005）", "個人代謝差異約 19%"]].forEach(([k, n, d], i) => {
   const x = 0.6 + i * 4.15;
-  card(s, x, 1.6, 3.85, 3.9, "資料卡 " + k);
-  s.addText(k, TB({ x: x + 0.3, y: 1.9, w: 3.3, h: 0.7, fontSize: 30, bold: true, color: "FF9A6B" }));
-  s.addText(n, TB({ x: x + 0.3, y: 2.7, w: 3.3, h: 1.0, bold: true }));
-  s.addText(d, TB({ x: x + 0.3, y: 3.8, w: 3.3, h: 1.5, color: "B9ADD6" }));
+  card(s, x, 1.4, 3.8, 1.75, "資料卡 " + k);
+  s.addText(k, TB({ x: x + 0.25, y: 1.52, w: 3.4, h: 0.5, bold: true, color: "FF9A6B" }));
+  s.addText(n, TB({ x: x + 0.25, y: 2.06, w: 3.4, h: 0.45, fontSize: 20, bold: true }));
+  s.addText(d, TB({ x: x + 0.25, y: 2.55, w: 3.4, h: 0.45, fontSize: 20, color: "B9ADD6" }));
 });
-s.addText([todo("選入的品項數與篩選規則")], TB({ x: 0.6, y: 5.9, w: 12.1, h: 0.6 }));
-s.addNotes("講者：組員 B（約 20 秒）。");
+// 篩選流程：59 → 21 → 6（規則依 scripts/01_screen_foods.py，數量依 data/processed/food_screening.csv）
+const FY = 3.5, FH = 3.3;
+[[0.6, 3.0, "59 個候選", [["關鍵字搜尋", "雞排、蔥油餅、滷、奶茶、油炸等"]]],
+ [4.2, 4.9, "21 項符合規則", [["規則 1：算得出誤差", "蛋白質、脂肪、碳水化合物中，至少 2 種有 2 個以上樣本"], ["規則 2：份量有依據", "食藥署有提供一份的重量"]]],
+ [9.7, 3.0, "選出 6 種", [["人工挑選", "同種食物只留一筆，並涵蓋各類宵夜"], ["結果", "雞排、花生、蔥油餅、肉包、滷蛋白、珍奶"]]]].forEach(([x, w, h, rows]) => {
+  card(s, x, FY, w, FH, "篩選 " + h);
+  s.addText(h, TB({ x: x + 0.25, y: FY + 0.15, w: w - 0.4, h: 0.55, fontSize: 26, bold: true, color: "FFE3A3" }));
+  s.addText(rows.flatMap(([r, d], i) => [
+    { text: r, options: { bold: true, breakLine: true, paraSpaceBefore: i ? 10 : 0 } },
+    { text: d, options: { color: "B9ADD6", breakLine: i < rows.length - 1 } },
+  ]), TB({ x: x + 0.25, y: FY + 0.8, w: w - 0.45, h: FH - 0.95, fontSize: 20 }));
+});
+[3.67, 9.17].forEach((x) => s.addShape(pres.shapes.RIGHT_ARROW, { x, y: FY + 1.4, w: 0.46, h: 0.45, fill: { color: "FF9A6B" }, line: { color: "FF9A6B" }, objectName: "箭頭" }));
+s.addNotes("講者：組員 B（約 40 秒）。規則 1：只有 1 個樣本就沒有標準差，無法估計熱量誤差；三大營養素中至少 2 種的樣本數 ≥ 2。規則 2：食藥署的「每單位重」要大於 0 克，一份的克數才有官方依據；冷凍馬鈴薯條是 0 克，所以沒有選入。符合的 21 項有很多是同一種食物的不同版本（例如 6 筆奶茶），所以最後由人工挑選。");
 
 // ---------- 4 系統流程（新增）----------
 // 圖由 docs/diagrams/make_diagrams.py 產生（深色版），與網站、報告同一份來源
@@ -140,19 +152,19 @@ s.addText("同一份宵夜，運動分鐘數是一個範圍", TB({ x: 8.6, y: 1.
 s.addText("1.9–4.7 倍", TB({ x: 8.6, y: 3.0, w: 4.1, h: 0.9, fontSize: 44, bold: true, color: "FF9A6B" }));
 s.addText("6 種宵夜的上下限相差倍數；即使熱量完全準確，光是個人差異就差約 1.9 倍", TB({ x: 8.6, y: 3.95, w: 4.1, h: 1.9, fontSize: 20, color: "B9ADD6" }));
 s.addText("圖：組員 B 以 R 模擬；體重 60 公斤、中份", TB({ x: 0.6, y: 6.5, w: 7.6, h: 0.4, fontSize: 14, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）點是中位數、線是 90% 範圍。蔥油餅的範圍最寬（15–73 分鐘），因為熱量 CV 最高；花生和滷蛋白的熱量誤差很小，範圍幾乎全來自個人差異。圖中的「炸雞排」即雞排（生雞腿肉）。");
+s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）點是中位數、線是 90% 範圍。蔥油餅的範圍最寬（15–73 分鐘），因為熱量 CV 最高；花生和滷蛋白的熱量誤差很小，範圍幾乎全來自個人差異。雞排的資料是生雞腿肉，不是裹粉油炸的雞排。花生一份是 150 克，可能是一整包。");
 
 // ---------- 7 結果二 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("哪些比較可以相信", { placeholder: "title" });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 1.5, w: 7.6, h: 4.95, rectRadius: 0.12, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, objectName: "圖底" });
 s.addImage({ path: FGB + "fig2_critical_scan.png", x: 0.75, y: 1.6, w: 7.3, h: 4.56,
-  altText: "15 組比較的可靠度隨熱量 CV 從 0% 到 40% 下降；紅色虛線為 90% 門檻，藍色點線為資料平均 CV 約 20%。" });
+  altText: "長條圖，長度為可靠度首次低於 90% 時的熱量 CV：肉包與珍珠奶茶 2%、雞排與蔥油餅 10%、雞排與珍珠奶茶 12%、雞排與肉包 12%、蔥油餅與肉包 20%、蔥油餅與珍珠奶茶 22%；含花生或滷蛋白的 9 組超過 40%。虛線為資料平均 CV 約 20%。" });
 s.addText("9／15", TB({ x: 8.6, y: 1.5, w: 4.1, h: 1.1, fontSize: 60, bold: true, color: "FF9A6B" }));
 s.addText("組的可靠度 ≥ 90%，但都是熱量差 3 倍以上的組合", TB({ x: 8.6, y: 2.65, w: 4.1, h: 1.2 }));
 s.addText("熱量在 189–271 大卡的 4 種宵夜彼此比較：可靠度只有 54–73%", TB({ x: 8.6, y: 4.0, w: 4.1, h: 1.9, fontSize: 20, color: "B9ADD6" }));
 s.addText("圖：組員 B 以 R 模擬；兩份誤差設為相同，CV 0–40%", TB({ x: 0.6, y: 6.5, w: 7.6, h: 0.4, fontSize: 14, color: "B9ADD6" }));
-s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）每條線是一組比較。肉包與珍珠奶茶熱量幾乎相同（189 vs 190 大卡），2% 的誤差就分不出來；蔥油餅比肉包多 44% 熱量，可靠度也只有 73%。資料平均 CV 約 20%（藍線），6 組中有 5 組的臨界值不超過 20%。");
+s.addNotes("講者：組員 B（約 40 秒）。（AI 初稿，待組員 B 審）每一列是一組比較，長條越長，代表能容忍的誤差越大、比較越可信；藍色是會變得不可靠的 6 組。肉包與珍珠奶茶熱量幾乎相同（189 vs 190 大卡），2% 的誤差就分不出來；蔥油餅比肉包多 44% 熱量，可靠度也只有 73%。資料平均 CV 約 20%（虛線）：6 組中有 4 組在 12% 以下就分不出來，蔥油餅的 2 組剛好在 20% 附近。最上面灰色的 9 組都含花生或滷蛋白，熱量差 3 倍以上；花生如果只吃 30 克，就不再是這樣了。");
 
 // ---------- 8 網站 ----------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
