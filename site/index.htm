@@ -252,7 +252,7 @@
 <div class="page" id="results" data-page="results" hidden>
 <section class="section" aria-labelledby="results-title">
   <h2 id="results-title">研究結果</h2>
-  <p class="muted small">圖由組員 B 以 R 模擬 10 萬次產生（亂數種子 20261212；體重 60 公斤、中份）。資料：食藥署食品營養成分資料集（2026-12-15 下載）、2024 Adult Compendium、Byrne 等人（2005）。圖中的「炸雞排」即雞排（生雞腿肉）。</p>
+  <p class="muted small">圖由組員 B 以 R 模擬 10 萬次產生（亂數種子 20261212；體重 60 公斤、中份）。資料：食藥署食品營養成分資料集（2026-12-15 下載）、2024 Adult Compendium、Byrne 等人（2005）。</p>
   <figure class="result-fig">
     <a href="assets/img/fig1_minutes.png" title="開啟原尺寸"><img src="assets/img/fig1_minutes.png" width="1600" height="1000" loading="lazy" alt="各宵夜換算成 4 種運動的分鐘數，點為中位數，線為 90% 範圍。慢跑時雞排約 16–54 分鐘，油炸花生仁約 92–174 分鐘，滷蛋白約 3–5 分鐘。"></a>
     <figcaption><strong>圖 3　一份宵夜要運動多久</strong>　同一份宵夜的運動分鐘數是一個範圍：上下限相差 1.9 到 4.7 倍；即使熱量完全準確，光是個人代謝差異就差約 1.9 倍。</figcaption>
@@ -309,7 +309,7 @@
     <li><span class="t-date">紀錄</span><div>會議與交接的完整紀錄（日期、方式、參與者、決議、追蹤）見 <a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/meetings/協作紀錄總表.md">協作紀錄總表</a>；只列可查證的內容，未記錄的不補寫。</div></li>
     <li><span class="t-date">11/26</span><div><strong>讀規定</strong>：逐頁閱讀期末專題指引，整理要問老師的問題。</div></li>
     <li><span class="t-date">11/28</span><div><strong>選題與方法</strong>：從「宵夜運動債機器人」出發；組員 A 質疑「誤差本來就很大」，研究問題改為「比較可不可靠」；拿掉機器人；確定使用食藥署資料與臨界誤差方法。</div></li>
-    <li><span class="t-date">12/12</span><div><strong>開工會議</strong>（方式未記錄）：決定題目名稱、品項規則、運動項目、參數來源、交接格式與分工。<a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/meetings/協作紀錄總表.md">協作紀錄</a></div></li>
+    <li><span class="t-date">12/12</span><div><strong>開工會議</strong>（線上，19:43–20:53）：決定題目名稱、品項規則、運動項目、參數來源、交接格式與分工。<a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/meetings/協作紀錄總表.md">協作紀錄</a></div></li>
     <li><span class="t-date">12/12</span><div><strong>規格書 v0.1 → v1.5</strong>：AI 撰寫初稿，組員 A 逐項審查決定。<a href="https://github.com/Suis-coder/statsoft-snack-calorie/blob/main/docs/spec_website.md">規格書與變更紀錄</a></div></li>
     <li><span class="t-date">12/12</span><div><strong>網站 v0.1 → v0.3</strong>：以 vibe coding 完成互動故事線、比較矩陣、結果卡；組員 A 手動測試回報 3 個問題並修正。</div></li>
     <li><span class="t-date">12/13</span><div><strong>AI skill 與文件</strong>：完成數值核對技能與兩次使用案例、README、AI 協作紀錄。</div></li>
@@ -385,7 +385,7 @@
   <h3>已知限制</h3>
   <ul>
     <li>食物熱量的誤差只包含成分的抽驗差異，不包含份量差異，因此範圍偏窄、比較的可靠度偏樂觀。臨界誤差本身不受影響，但用來對照的資料誤差範圍同樣未含份量差異，實際誤差可能更大。</li>
-    <li>運動消耗以毛 MET 計算（含安靜代謝），算出的分鐘數比只計額外消耗時少約 14%（慢跑）到 23%（快走）。</li>
+    <li>運動消耗以毛 MET 計算（含安靜代謝），算出的分鐘數比只計額外消耗時少約 13%（慢跑）到 25%（騎腳踏車）。</li>
     <li>個人差異以文獻的安靜代謝資料近似，未校正其平均偏差（對運動消耗的影響方向與大小不確定），也假設與體重無關。</li>
     <li>6 個品項中有 5 個在食藥署只有 2 筆抽驗，CV 本身很不穩定；因此結論以臨界誤差為主（15 組比較中有 9 組即使 CV 高到 40% 仍可靠）。</li>
     <li>食藥署資料多為生的或未烹調的食品，例如「雞排」是生雞腿肉、未油炸，實際吃到的熱量更高，分鐘數偏低。</li>

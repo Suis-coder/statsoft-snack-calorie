@@ -4,3 +4,4 @@ python-dateutil==4.0.0
 tzdata==2026.6
 # 以下為網站測試與 sim/ 示範程式需要（組員 A）
 scipy==1.18.1
+pillow==13.0.0

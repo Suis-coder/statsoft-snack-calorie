@@ -6,5 +6,38 @@
 |---|---|---|---|---|---|---|---|
 | 1 | 沈宥卉（組員 B） | | | | 網站與測試：`node tests/web/test_model.js`、`python tests/web/check_vs_simulation.py`、`python tests/web/check_vs_teamB.py`、開啟 `site/index.htm` | | |
 | 2 | 蘇翊瑄（組員 A） | | | | 資料與 R 模擬：下載原始資料、`scripts/01`–`04` | | |
+| 3 | Claude（AI，由沈宥卉委託；**預跑，不是真人重跑**） | 2026-12-23 | Ubuntu 24.04（雲端 Linux 容器）；Python 3.13.18、Node.js 22.24.0、Playwright 1.66.1、Chrome 159 | `0584e79` | 全新 clone、新建虛擬環境，依 README 安裝後執行：`test_model.js`、`check_vs_simulation.py`、`check_vs_teamB.py`、`test_hidden_states.py`、`test_features.py`、`run_check.py --real`；離線開啟 `site/index.htm` 點過六個分頁 | `test_features.py` **失敗**，其餘通過（數字見下方） | `ModuleNotFoundError: No module named 'PIL'`：`requirements.txt` 與 README 都沒有列出 Pillow。未修改 repo |
+| 4 | 同上 | 2026-12-23 | 同上，另手動安裝 Pillow 13.0.0 | `0584e79` | 只重跑 `test_features.py` | 通過（15 項） | 只在測試環境補裝套件；repo 的 `requirements.txt` 尚未修正 |
+| 5 | 同上（修正後重跑） | 2026-12-23 | 同第 3 列；依修正後的 `requirements.txt` 新建虛擬環境 | `117056e` | `run_check.py --real`、`test_hidden_states.py`、`test_features.py` | 全部通過 | R1–R5 已修正；R1 仍待 Windows 實機確認 |
 
 **確定性說明**：網站的數字由精確公式計算，每次相同；R 模擬固定亂數種子 20261212，同一台電腦重跑結果相同，不同 R 版本或平台可能有極小差異（容差見 `tests/test_results.csv` 的 T04、T05）。
+
+## 第 3、4 列（AI 預跑）的細節
+
+第 3、4 列是 AI 在雲端 Linux 執行的結果，只用來提早找出問題，**不能代替第 1 列的真人重跑**。
+
+| 測試 | 實際輸出 |
+|---|---|
+| `test_model.js` | 全部 13 項通過 |
+| `check_vs_simulation.py` | 全部通過；① 最大相對差 0.06%，②③ 最大差 0.08 個百分點 |
+| `check_vs_teamB.py` | 全部通過；分鐘數 24 組最大相對差 0.56%（容差 2%），兩兩比較 15 組最大差 0.0033（容差 0.01） |
+| `test_hidden_states.py` | 全部通過 |
+| `test_features.py` | 第一次失敗（缺 Pillow）；補裝後 15 項通過 |
+| `run_check.py --real` | 6 步全部通過，畫面數字 420 項、0 項不符（`skills/web-sim-crosscheck/reports/報告_20261223_033204.md`） |
+| 六個分頁 | 都能開啟，圖片都有載入，沒有 JavaScript 錯誤 |
+
+### 發現的問題
+
+R1–R5 的修正與本紀錄在同一個 PR，由組員 A 審查後才生效；R8、R9 已由組員 A 在 `0cbbe55` 用新的連結解決；R6、R7 沒有修改，待組員決定。
+
+| # | 問題 | 位置 | 依據 |
+|---|---|---|---|
+| R1 | `check_vs_simulation.py` 在 Windows 上預期會失敗：路徑的反斜線直接放進 JavaScript 字串，會被當成跳脫字元 | `tests/web/check_vs_simulation.py` 第 27 行 | 在 Linux 上把 Windows 格式的路徑代入同一行程式，node 回報 `Cannot find module`；**尚未在 Windows 實機確認** |
+| R2 | 缺少 Pillow | `requirements.txt`、README「環境」 | 第 3 列的失敗 |
+| R3 | 網站寫毛 MET 的分鐘數少約「14%（慢跑）到 23%（快走）」，與目前資料不符；應為 13%（慢跑）到 25%（騎腳踏車），README 是對的 | `site/index.htm` 第 380 行 | 1/MET：慢跑 1/7.5 = 13.3%，騎腳踏車 1/4.0 = 25%（`data/processed/exercises.csv`） |
+| R4 | 網站說明寫「圖中的『炸雞排』即雞排（生雞腿肉）」，但圖上已改名，這句過時 | `site/index.htm` 第 255 行 | 目視圖片 |
+| R5 | README「已知問題」仍寫「網站目前使用示範數據」；「最小範例」寫雙擊根目錄的 `index.htm`，實際在 `site/`；組別仍是 `G__`；測試表寫 608 項，真實資料是 420 項 | `README.md` | 對照 `site/`、`data.js` 與測試輸出 |
+| R6 | 網站仍有待填：報告、簡報、影片連結、交件版本與 commit。（組員 A 已補上公開範圍與更新日期（`1731c41`）、報告與簡報連結（`8590d1d`）；開工會議方式由組員 B 確認後補上；對話紀錄見 R8） | `site/index.htm`「專題資訊」分頁 | 目視頁面 |
+| R7 | 「運動夠不夠」直接打字輸入分鐘數時，要離開輸入格才會更新結果；按＋／－會立即更新 | `site/assets/app.js` 第 177–179 行 | 打字為瀏覽器實測，按鈕為閱讀程式（是否要改由組員決定） |
+| R8 | 網站仍寫「對話紀錄（去識別化）：【待補連結】」，但組員 A 已決定只交教師私密收件區 | `site/index.htm` 第 351 行 | `docs/ai-log/01_topic_and_method.md` 第 10 行 |
+| R9 | 合作歷程的「會議紀錄」連結打不開（GitHub 回應 400） | `site/index.htm` 第 311 行 | 以 curl 測試；組員 A 已改連到協作紀錄總表 |
