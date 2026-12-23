@@ -75,7 +75,7 @@ pip install playwright           # 只有要跑網站自動測試時才需要
 playwright install chromium      # 電腦沒有 Chrome 時才需要
 ```
 
-R 套件：在 R 中執行 `renv::restore()`。
+R 套件：在 R 中先執行 `install.packages("renv")`（只需一次；repo 只附 `renv.lock`，不含 renv 套件本身），再執行 `renv::restore()`。
 
 ## 執行順序
 
@@ -140,7 +140,7 @@ python skills/web-sim-crosscheck/run_check.py --real
 - R 套件版本見 results/sessionInfo_R.txt；Python 套件見 requirements.txt
 
 #### 安裝
-R：在 RStudio 開啟專案後，Console 執行 renv::restore()
+R：在 RStudio 開啟專案後，Console 先執行 install.packages("renv")（只需一次），再執行 renv::restore()
 Python：
     python -m venv .venv
     .venv\Scripts\activate

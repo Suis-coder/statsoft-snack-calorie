@@ -177,8 +177,8 @@ s.addText("網站：三個工具，各一個分頁", { placeholder: "title" });
     s.addText(q, TB({ x: x + 0.25, y: 2.35, w: 2.4, h: 0.6, fontSize: 20 }));
     s.addText(d, TB({ x: x + 0.25, y: 2.95, w: 2.4, h: 0.8, fontSize: 18, color: "B9ADD6" }));
   });
-s.addImage({ path: __dirname + "/assets/site_tabs.png", x: 0.6, y: 4.15, w: 12.1, h: 2.45,
-  altText: "網站截圖：上方六個分頁，目前在「宵夜換算」分頁，下方是體重與份量設定。" });
+s.addImage({ path: __dirname + "/assets/site_convert_result.png", x: 0.6, y: 4.15, w: 12.1, h: 2.45,
+  altText: "網站截圖：「宵夜換算」分頁選了雞排（生雞腿肉），右側顯示慢跑 16–54 分鐘的 90% 範圍。" });
 s.addNotes("講者：組員 A 實際操作網站示範（約 40 秒）：依序點三個工具分頁；在比較矩陣點一格，示範帶入兩份比較；切回宵夜換算，示範會記住上一個選的宵夜。");
 
 // ---------- 9 驗證 ----------
@@ -258,7 +258,7 @@ s.addText([
   { text: "Daley et al. (2020) J Epidemiol Community Health 74(3):269–275", options: { breakLine: true } },
   { text: "Seyedhamzeh et al. (2018) Int J Behav Nutr Phys Act 15:88", options: { breakLine: true } },
   { text: "Urban et al. (2011) JAMA 306(3):287–293", options: { breakLine: true } },
-  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）｜本專題：程式 MIT、文字與圖 CC BY 4.0" },
+  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）；Fusion Pixel 字型（OFL 1.1）｜本專題：程式 MIT、文字與圖 CC BY 4.0" },
 ], TB({ x: 0.6, y: 3.8, w: 12.1, h: 2.8, fontSize: 18, color: "B9ADD6", paraSpaceAfter: 6 }));
 s.addNotes("講者：兩人。");
 

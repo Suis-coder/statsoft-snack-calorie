@@ -108,7 +108,7 @@
 ## 片尾畫面（5 秒，不用旁白）
 
 > 參考資料：食藥署食品營養成分資料集；2024 Adult Compendium；Byrne et al. (2005)；Urban et al. (2011)
-> 授權：程式 MIT、文字與圖 CC BY 4.0；Chart.js（MIT）
+> 授權：程式 MIT、文字與圖 CC BY 4.0；Chart.js（MIT）、Fusion Pixel 字型（OFL 1.1）
 > AI 使用：Claude（Claude Opus 5.5、5.6）協助規劃、程式、文件與測試；決策與驗證由組員完成，紀錄見 GitHub `docs/ai-log/`
 
 ---

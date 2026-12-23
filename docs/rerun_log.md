@@ -4,11 +4,12 @@
 
 | # | 測試者 | 日期 | 作業系統與軟體版本 | 版本（commit 或 release） | 跑的部分與指令 | 結果 | 失敗與修正 |
 |---|---|---|---|---|---|---|---|
-| 1 | 沈宥卉（組員 B） | | | | 網站與測試：`node tests/web/test_model.js`、`python tests/web/check_vs_simulation.py`、`python tests/web/check_vs_teamB.py`、開啟 `site/index.htm` | | |
+| 1 | 沈宥卉（組員 B）本人執行 | 2026-12-23 | Windows 11（10.0.26200.9974）；Python 3.14.6（Anaconda，新建 `.venv`）、Node.js 26.15.1 | `ff2e57b` | 全新 clone 到新資料夾後執行網站與測試：`node tests/web/test_model.js`、`python tests/web/check_vs_simulation.py`、`python tests/web/check_vs_teamB.py`、開啟 `site/index.htm` | 三個測試全部通過：13 項；公式與模擬最大相對差 0.06%、最大差 0.08 個百分點；與 R 模擬 24 組最大相對差 0.56%、15 組最大差 0.0033。網站六個分頁都正常（組員 B 目視確認） | 執行過程未見失敗；R1 的 Windows 路徑修正在實機確認有效 |
 | 2 | 蘇翊瑄（組員 A） | | | | 資料與 R 模擬：下載原始資料、`scripts/01`–`04` | | |
 | 3 | Claude（AI，由沈宥卉委託；**預跑，不是真人重跑**） | 2026-12-23 | Ubuntu 24.04（雲端 Linux 容器）；Python 3.13.18、Node.js 22.24.0、Playwright 1.66.1、Chrome 159 | `0584e79` | 全新 clone、新建虛擬環境，依 README 安裝後執行：`test_model.js`、`check_vs_simulation.py`、`check_vs_teamB.py`、`test_hidden_states.py`、`test_features.py`、`run_check.py --real`；離線開啟 `site/index.htm` 點過六個分頁 | `test_features.py` **失敗**，其餘通過（數字見下方） | `ModuleNotFoundError: No module named 'PIL'`：`requirements.txt` 與 README 都沒有列出 Pillow。未修改 repo |
 | 4 | 同上 | 2026-12-23 | 同上，另手動安裝 Pillow 13.0.0 | `0584e79` | 只重跑 `test_features.py` | 通過（15 項） | 只在測試環境補裝套件；repo 的 `requirements.txt` 尚未修正 |
-| 5 | 同上（修正後重跑） | 2026-12-23 | 同第 3 列；依修正後的 `requirements.txt` 新建虛擬環境 | `117056e` | `run_check.py --real`、`test_hidden_states.py`、`test_features.py` | 全部通過 | R1–R5 已修正；R1 仍待 Windows 實機確認 |
+| 5 | 同上（修正後重跑） | 2026-12-23 | 同第 3 列；依修正後的 `requirements.txt` 新建虛擬環境 | `117056e` | `run_check.py --real`、`test_hidden_states.py`、`test_features.py` | 全部通過 | R1–R5 已修正；R1 的 Windows 實機確認見第 1 列 |
+| 6 | 沈宥卉（組員 B）本人執行 | 2026-12-23 | 同第 1 列 | `0b02f48`（像素風格改版；`git pull` 當時 main 的最新版） | 更新後開啟 `site/index.htm`，點過六個分頁（未重跑三個測試） | 六個分頁都正常（組員 B 目視確認） | 無。改版只動外觀，計算程式與資料未變；AI 在同一版重跑 `run_check.py --real`、`test_hidden_states.py`、`test_features.py`，全部通過 |
 
 **確定性說明**：網站的數字由精確公式計算，每次相同；R 模擬固定亂數種子 20261212，同一台電腦重跑結果相同，不同 R 版本或平台可能有極小差異（容差見 `tests/test_results.csv` 的 T04、T05）。
 
@@ -32,7 +33,7 @@ R1–R5 的修正與本紀錄在同一個 PR，由組員 A 審查後才生效；
 
 | # | 問題 | 位置 | 依據 |
 |---|---|---|---|
-| R1 | `check_vs_simulation.py` 在 Windows 上預期會失敗：路徑的反斜線直接放進 JavaScript 字串，會被當成跳脫字元 | `tests/web/check_vs_simulation.py` 第 27 行 | 在 Linux 上把 Windows 格式的路徑代入同一行程式，node 回報 `Cannot find module`；**尚未在 Windows 實機確認** |
+| R1 | `check_vs_simulation.py` 在 Windows 上預期會失敗：路徑的反斜線直接放進 JavaScript 字串，會被當成跳脫字元 | `tests/web/check_vs_simulation.py` 第 27 行 | 在 Linux 上把 Windows 格式的路徑代入同一行程式，node 回報 `Cannot find module`；修正後由組員 B 在 Windows 實機執行通過（第 1 列） |
 | R2 | 缺少 Pillow | `requirements.txt`、README「環境」 | 第 3 列的失敗 |
 | R3 | 網站寫毛 MET 的分鐘數少約「14%（慢跑）到 23%（快走）」，與目前資料不符；應為 13%（慢跑）到 25%（騎腳踏車），README 是對的 | `site/index.htm` 第 380 行 | 1/MET：慢跑 1/7.5 = 13.3%，騎腳踏車 1/4.0 = 25%（`data/processed/exercises.csv`） |
 | R4 | 網站說明寫「圖中的『炸雞排』即雞排（生雞腿肉）」，但圖上已改名，這句過時 | `site/index.htm` 第 255 行 | 目視圖片 |
