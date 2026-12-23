@@ -47,4 +47,4 @@
 - 需修正事項：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
 - 完成期限：＿＿＿＿＿＿　核定的替代要求：＿＿＿＿＿＿＿＿＿＿＿＿
 
-初稿由 Claude 依下列文件整理，待兩位組員確認。依據：[工作手冊](handbook_data_analysis.md)、[網站規格書](spec_website.md)、AI 協作紀錄 [01](ai-log/01_topic_and_method.md)、[02](ai-log/02_spec_decisions.md)，以及 12/12 開工會議議程與會議紀錄。
+初稿由 Claude 依下列文件整理，組員 B（沈宥卉）已於 2026-12-23 確認，待組員 A（蘇翊瑄）確認。依據：[工作手冊](handbook_data_analysis.md)、[網站規格書](spec_website.md)、AI 協作紀錄 [01](ai-log/01_topic_and_method.md)、[02](ai-log/02_spec_decisions.md)，以及 12/12 開工會議議程與會議紀錄。
