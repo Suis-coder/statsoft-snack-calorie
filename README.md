@@ -56,12 +56,12 @@
 
 ## 環境
 
-本專案在以下版本測試過（其他相近版本通常也可以）：
+網站與網站測試在以下環境執行過（組員 A 端，Linux）；組員 B 的資料處理與 R 模擬環境見下方〈資料處理與模擬〉的「環境」：
 
 | 工具 | 版本 | 用途 |
 |---|---|---|
-| Python | 3.13 | 資料處理、模擬、網站資料產生、測試 |
-| R | 4.3 | 獨立實作模擬、圖表（套件版本以 `renv.lock` 為準） |
+| Python | 3.13 | 網站資料產生、Python 模擬核對、測試 |
+| R | 4.6.1 | 組員 B 的模擬與圖表（套件版本以 `renv.lock` 為準） |
 | Node.js | 22 | 網站計算模組的單元測試 |
 | Playwright（Python） | 1.63 | 以瀏覽器自動測試網站 |
 | 瀏覽器 | Chrome 最新版 | 開啟網站 |
@@ -155,6 +155,11 @@ Python：
 #### 最小示例與預期輸出
 雞排（生雞腿肉）× 慢跑的中位數約 29.8 分鐘（90% 範圍 16.4–54.0），重跑的差距應在 2% 以內。
 
+#### 網路、API 與成本
+- 只有第 1 步下載食藥署原始檔需要網路；`data/processed/` 已附處理好的檔案，離線時可直接從第 3 步開始。
+- 不使用任何 API 或付費服務；網站開啟後不發出網路請求。
+- AI 只用在開發與撰寫過程（見 `docs/ai-log/`），重跑結果不需要 AI。
+
 #### 亂數
 種子 20261212、模擬 100,000 次；R 與 Python 的亂數不同，用 T04、T05 的容差比對。
 
@@ -170,7 +175,7 @@ Python：
 
 ![系統流程與 R／Python 分工](docs/diagrams/system_flow_light.svg)
 
-虛線框為規劃中、尚未交付的步驟。AI 協作流程與人工決策點見 [`docs/diagrams/ai_workflow_light.svg`](docs/diagrams/ai_workflow_light.svg)。修改圖的內容只改 `docs/diagrams/make_diagrams.py`，再執行 `python docs/diagrams/make_diagrams.py`。
+圖中各步驟都已完成。AI 協作流程與人工決策點見 [`docs/diagrams/ai_workflow_light.svg`](docs/diagrams/ai_workflow_light.svg)。修改圖的內容只改 `docs/diagrams/make_diagrams.py`，再執行 `python docs/diagrams/make_diagrams.py`。
 
 ## 資料夾結構
 

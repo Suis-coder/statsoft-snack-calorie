@@ -91,7 +91,5 @@
 <path d="M1080,120 L1325,120 L1325,645 L1305,645" fill="none" stroke="#8E80B8" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="30" y="600" width="44" height="26" rx="6" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6"/>
 <text x="84" y="619" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">已完成（真實資料）</text>
-<rect x="30" y="645" width="44" height="26" rx="6" fill="#2A1F4A" stroke="#8E80B8" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="84" y="664" font-size="15" font-weight="400" fill="#B9ADD6" text-anchor="start">規劃中（尚未完成）</text>
-<text x="30" y="715" font-size="14" font-weight="400" fill="#B9ADD6" text-anchor="start">截至 2026-12-15</text>
+<text x="30" y="670" font-size="14" font-weight="400" fill="#B9ADD6" text-anchor="start">截至 2026-12-23，各步驟均已完成</text>
 </svg>

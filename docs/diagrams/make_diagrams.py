@@ -139,9 +139,7 @@ def system_flow(theme):
     # 圖例
     s.add(f'<rect x="30" y="600" width="44" height="26" rx="6" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.6"/>')
     s.text(84, 619, "已完成（真實資料）", size=15, color=t["muted"])
-    s.add(f'<rect x="30" y="645" width="44" height="26" rx="6" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.6" stroke-dasharray="7 5"/>')
-    s.text(84, 664, "規劃中（尚未完成）", size=15, color=t["muted"])
-    s.text(30, 715, "截至 2026-12-15", size=14, color=t["muted"])
+    s.text(30, 670, "截至 2026-12-23，各步驟均已完成", size=14, color=t["muted"])
     return s
 
 

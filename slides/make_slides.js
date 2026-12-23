@@ -1,4 +1,4 @@
-// 期末簡報骨架（12 張，16:9）。數據處以【待填】標示；配色與網站一致。
+// 期末簡報（14 張，16:9）。尚待填入處以【待填】標示；配色與網站一致。
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require(process.env.PPTX_SKILL_DIR + "/scripts/apply_theme.js"); // 由 pptx 技能提供
 
@@ -249,7 +249,7 @@ s.addNotes("講者：兩人各一段（約 40 秒）。");
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
 s.addText("成果入口與參考資料", { placeholder: "title" });
 s.addText([
-  { text: "成果網站：", options: { bold: true } }, todo("交件資料夾的 index.htm"), { text: "", options: { breakLine: true } },
+  { text: "成果網站：", options: { bold: true } }, { text: "交件資料夾 G18/index.htm（離線雙擊即可開啟）" }, { text: "", options: { breakLine: true } },
   { text: "GitHub：", options: { bold: true } }, { text: "github.com/Suis-coder/statsoft-snack-calorie", options: { breakLine: true } },
   { text: "影片：", options: { bold: true } }, todo("雲端連結"),
 ], TB({ x: 0.6, y: 1.6, w: 12.1, h: 1.9, paraSpaceAfter: 8 }));
