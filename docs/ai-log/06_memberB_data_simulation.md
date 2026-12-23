@@ -35,7 +35,7 @@ GitHub 上的作者名稱與組員 B 的帳號不同，對照如下（README「�
 
 | commit | 顯示的作者 | 說明 |
 |---|---|---|
-| `4591dc4`、`5cb19f8` | YuHuei、flora071730 | 12/15 在 `flora071730/snack-exercise` 完成的資料處理、R 模擬、測試與文件，合併時保留原歷史（作者名稱待組員 B 確認） |
+| `4591dc4`、`5cb19f8` | YuHuei、flora071730 | 12/15 在 `flora071730/snack-exercise` 完成的資料處理、R 模擬、測試與文件，合併時保留原歷史（YuHuei 為組員 B 的本機 git 名稱，12/23 確認） |
 | `342006a`、`b3ab2b2`、`5c41727`、`b6622bb`、`a025651`、`3e72f97` | Claude | 組員 B 的 Claude 工作階段（`Claude-Session` 見各 commit 訊息）依審稿清單修改，組員 A 以 PR #1 合併（`b52df1f`） |
 
 ## 反思【待組員 B 用自己的話寫，2–3 句】
