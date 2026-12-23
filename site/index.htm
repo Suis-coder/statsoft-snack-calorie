@@ -28,6 +28,7 @@
 <section class="hero">
   <div class="hero-text">
     <p class="kicker">115-1 程式設計與統計軟體｜第 18 組（G18）｜蘇翊瑄、沈宥卉</p>
+    <div class="mascot-row" aria-hidden="true"><span class="mascot"></span><span class="bubble">一份雞排要跑多久？</span></div>
     <h1>一份宵夜要運動多久？<br><span class="h1-sub">熱量換算的不確定性與比較可靠度</span></h1>
     <p class="lead">一份宵夜相當於多少運動，答案其實是一個範圍。來看看這個範圍有多大，以及兩份宵夜的比較什麼時候才可靠。</p>
     <a class="btn btn-primary" href="#convert">開始試試</a>
@@ -100,6 +101,7 @@
       </div>
       <div class="step-output" aria-live="polite">
         <div class="tile">
+          <span class="runner" aria-hidden="true"></span>
           <div class="tile-value" id="s1-big">—</div>
           <div class="tile-unit">分鐘（慢跑，90% 範圍）</div>
           <div class="tile-sub" id="s1-big-sub"></div>
@@ -224,6 +226,11 @@
           <div class="tile-value" id="s3-big">—</div>
           <div class="tile-unit">判斷的可靠度</div>
         </div>
+        <div class="pbar xpbar" id="s3-bar" hidden>
+          <div class="pbar-fill" id="s3-fill"></div>
+          <div class="pbar-mark" style="left:90%"><span>90%</span></div>
+        </div>
+        <p class="help" id="s3-bar-note" hidden>條要超過白線（90%）才算「分得出來」；低於白線代表兩份熱量其實分不太出來。</p>
         <p class="headline" id="s3-headline"></p>
         <p class="sub" id="s3-critical"></p>
         <p class="sub muted" id="s3-note"></p>
