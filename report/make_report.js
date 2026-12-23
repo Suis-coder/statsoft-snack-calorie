@@ -44,7 +44,7 @@ const children = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 },
     children: [new TextRun({ text: "熱量換算的不確定性與比較可靠度", font: FONT, size: 36, bold: true })] }),
   P([t("115-1 程式設計與統計軟體 期末專題｜第 18 組（G18）")], { alignment: AlignmentType.CENTER }),
-  P([t("成員：蘇翊瑄" + (process.env.SID_A ? "（" + process.env.SID_A + "）" : "") + "、沈宥卉" + (process.env.SID_B ? "（" + process.env.SID_B + "）" : ""))], { alignment: AlignmentType.CENTER }),
+  P([t("成員：組員 A 蘇翊瑄" + (process.env.SID_A ? "（" + process.env.SID_A + "）" : "") + "、組員 B 沈宥卉" + (process.env.SID_B ? "（" + process.env.SID_B + "）" : ""))], { alignment: AlignmentType.CENTER }),
   P([t("成果網站：交件資料夾 G18/index.htm（離線開啟）")], { alignment: AlignmentType.CENTER }),
   P([t("GitHub：github.com/Suis-coder/statsoft-snack-calorie｜影片：media/G18_Video.mp4")], { alignment: AlignmentType.CENTER }),
 
