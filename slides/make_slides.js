@@ -136,8 +136,8 @@ s.addText("同一個人做同一種運動比較兩份宵夜時，體重、代謝
   s.addText(Lx + " ÷（MET×體重×代謝）", TB({ x: x + 0.3, y: 3.2, w: 5.3, h: 0.6, fontSize: 24, bold: true }));
 });
 s.addText("括號內兩邊相同 → 比較時只剩 L_A 與 L_B 的不確定性", TB({ x: 0.6, y: 4.2, w: 12.1, h: 0.5, fontSize: 20, color: "FFE3A3", align: "center" }));
-card(s, 2.2, 4.85, 8.9, 1.1, "公式");
-s.addText("P(A＞B)＝Φ( ln(L_A ÷ L_B) ÷ √(σ_A² ＋ σ_B²) )", TB({ x: 2.5, y: 5.15, w: 8.3, h: 0.6, fontSize: 24, bold: true, color: "FF9A6B", align: "center" }));
+card(s, 0.6, 4.85, 12.1, 1.1, "公式");
+s.addText("P(A＞B)＝Φ( (ln(L_A÷L_B) − (σ_A²−σ_B²)/2) ÷ √(σ_A²＋σ_B²) )", TB({ x: 0.9, y: 5.15, w: 11.5, h: 0.6, fontSize: 24, bold: true, color: "FF9A6B", align: "center" }));
 s.addText("式中 σ 只含食物熱量的誤差；可以拿模擬驗證。", TB({ x: 0.6, y: 6.15, w: 12.1, h: 0.5, fontSize: 20, color: "B9ADD6", align: "center" }));
 s.addNotes("講者：組員 B（約 20 秒）。這是代數上必然成立的性質（不是實證發現），讓網頁可以不跑模擬、直接用公式。");
 
@@ -237,7 +237,7 @@ s.addText([
   { text: "Daley et al. (2020) J Epidemiol Community Health 74(3):269–275", options: { breakLine: true } },
   { text: "Seyedhamzeh et al. (2018) Int J Behav Nutr Phys Act 15:88", options: { breakLine: true } },
   { text: "Urban et al. (2011) JAMA 306(3):287–293", options: { breakLine: true } },
-  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）" },
+  { text: "食藥署食品營養成分資料集；2024 Adult Compendium；Chart.js（MIT）｜本專題：程式 MIT、文字與圖 CC BY 4.0" },
 ], TB({ x: 0.6, y: 3.8, w: 12.1, h: 2.8, fontSize: 18, color: "B9ADD6", paraSpaceAfter: 6 }));
 s.addNotes("講者：兩人。");
 
