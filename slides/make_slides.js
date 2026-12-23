@@ -72,18 +72,30 @@ s.addNotes("講者：組員 A（約 20 秒）。單一數字給人過度精確�
 // ---------- 3 資料 ----------
 sec = section("資料與方法");
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec });
-s.addText("資料從哪裡來", { placeholder: "title" });
-[["食藥署", "食品營養成分資料集", "每 100 克熱量、多次抽驗的標準差"],
- ["Compendium", "2024 成人版", "快走、慢跑、騎車、羽球的 MET 值"],
- ["文獻", "Byrne 等人（2005）", "個人代謝差異，變異係數約 19%"]].forEach(([k, n, d], i) => {
+s.addText("資料從哪裡來，怎麼選出 6 種宵夜", { placeholder: "title" });
+[["食藥署", "食品營養成分資料集", "熱量與抽驗的標準差"],
+ ["Compendium", "2024 成人版", "4 種運動的 MET 值"],
+ ["文獻", "Byrne 等人（2005）", "個人代謝差異約 19%"]].forEach(([k, n, d], i) => {
   const x = 0.6 + i * 4.15;
-  card(s, x, 1.6, 3.85, 3.9, "資料卡 " + k);
-  s.addText(k, TB({ x: x + 0.3, y: 1.9, w: 3.3, h: 0.7, fontSize: 30, bold: true, color: "FF9A6B" }));
-  s.addText(n, TB({ x: x + 0.3, y: 2.7, w: 3.3, h: 1.0, bold: true }));
-  s.addText(d, TB({ x: x + 0.3, y: 3.8, w: 3.3, h: 1.5, color: "B9ADD6" }));
+  card(s, x, 1.4, 3.8, 1.75, "資料卡 " + k);
+  s.addText(k, TB({ x: x + 0.25, y: 1.52, w: 3.4, h: 0.5, bold: true, color: "FF9A6B" }));
+  s.addText(n, TB({ x: x + 0.25, y: 2.06, w: 3.4, h: 0.45, fontSize: 20, bold: true }));
+  s.addText(d, TB({ x: x + 0.25, y: 2.55, w: 3.4, h: 0.45, fontSize: 20, color: "B9ADD6" }));
 });
-s.addText([todo("選入的品項數與篩選規則")], TB({ x: 0.6, y: 5.9, w: 12.1, h: 0.6 }));
-s.addNotes("講者：組員 B（約 20 秒）。");
+// 篩選流程：59 → 21 → 6（規則依 scripts/01_screen_foods.py，數量依 data/processed/food_screening.csv）
+const FY = 3.5, FH = 3.3;
+[[0.6, 3.0, "59 個候選", [["關鍵字搜尋", "雞排、蔥油餅、滷、奶茶、油炸等"]]],
+ [4.2, 4.9, "21 項符合規則", [["規則 1：算得出誤差", "蛋白質、脂肪、碳水化合物中，至少 2 種有 2 個以上樣本"], ["規則 2：份量有依據", "食藥署有提供一份的重量"]]],
+ [9.7, 3.0, "選出 6 種", [["人工挑選", "同種食物只留一筆，並涵蓋各類宵夜"], ["結果", "雞排、花生、蔥油餅、肉包、滷蛋白、珍奶"]]]].forEach(([x, w, h, rows]) => {
+  card(s, x, FY, w, FH, "篩選 " + h);
+  s.addText(h, TB({ x: x + 0.25, y: FY + 0.15, w: w - 0.4, h: 0.55, fontSize: 26, bold: true, color: "FFE3A3" }));
+  s.addText(rows.flatMap(([r, d], i) => [
+    { text: r, options: { bold: true, breakLine: true, paraSpaceBefore: i ? 10 : 0 } },
+    { text: d, options: { color: "B9ADD6", breakLine: i < rows.length - 1 } },
+  ]), TB({ x: x + 0.25, y: FY + 0.8, w: w - 0.45, h: FH - 0.95, fontSize: 20 }));
+});
+[3.67, 9.17].forEach((x) => s.addShape(pres.shapes.RIGHT_ARROW, { x, y: FY + 1.4, w: 0.46, h: 0.45, fill: { color: "FF9A6B" }, line: { color: "FF9A6B" }, objectName: "箭頭" }));
+s.addNotes("講者：組員 B（約 40 秒）。規則 1：只有 1 個樣本就沒有標準差，無法估計熱量誤差；三大營養素中至少 2 種的樣本數 ≥ 2。規則 2：食藥署的「每單位重」要大於 0 克，一份的克數才有官方依據；冷凍馬鈴薯條是 0 克，所以沒有選入。符合的 21 項有很多是同一種食物的不同版本（例如 6 筆奶茶），所以最後由人工挑選。");
 
 // ---------- 4 系統流程（新增）----------
 // 圖由 docs/diagrams/make_diagrams.py 產生（深色版），與網站、報告同一份來源
