@@ -153,6 +153,15 @@ Python：
 3. 在 RStudio Source scripts/03_simulate.R 產生 results/ 與 figures/
 4. python scripts/04_check_python.py      產生 tests/test_results.csv
 
+#### 大致執行時間
+| 步驟 | 時間 | 量測環境 |
+|---|---|---|
+| 01、02 | 未量測 | — |
+| 03 模擬與圖表 | 約 7 秒 | 組員 B 的電腦（Windows 11、R 4.6.1），12/23 以 `system.time()` 量測 |
+| 04 核對 | 約 1 秒 | 雲端 Linux，12/23 由 Claude 量測 |
+
+03 的時間是用 12/22 改圖前的版本量的；模擬計算和現在相同，只有圖表的畫法不同。現在的版本在雲端 Linux 也約 7 秒。實際時間依電腦而異。
+
 #### 最小示例與預期輸出
 雞排（生雞腿肉）× 慢跑的中位數約 29.8 分鐘（90% 範圍 16.4–54.0），重跑的差距應在 2% 以內。
 
