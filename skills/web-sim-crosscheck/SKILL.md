@@ -9,7 +9,7 @@ description: 核對成果網站顯示的數字與統計模型、蒙地卡羅模�
 
 - 組員 B 交出新的或更新的 CSV，網站要換資料時
 - 修改了 `site/assets/model.js`（公式）或 `site/assets/app.js`（顯示方式）之後
-- 12/17 非作者重跑、12/18 交件前的最後檢查
+- 非作者重跑、交件前的最後檢查
 
 不適用：只改文字、配色或版面，且沒有碰到任何數字的修改（改跑 `tests/web/test_hidden_states.py` 和 `test_features.py` 即可）。
 
@@ -18,9 +18,11 @@ description: 核對成果網站顯示的數字與統計模型、蒙地卡羅模�
 | 模式 | 食物 | 運動 | 參數 |
 |---|---|---|---|
 | 示範（預設） | `data/demo/foods_demo.csv` | `data/demo/exercises_demo.csv` | `data/demo/params_demo.json` |
-| 真實（`--real`） | `data/processed/foods.csv` | `data/reference/exercises.csv` | `data/reference/params.json` |
+| 真實（`--real`） | `data/processed/foods.csv` | `data/processed/exercises.csv` | `data/processed/params.json` |
 
-欄位格式見 `docs/handbook_data_analysis.md` 步驟 2–3。真實模式另外讀取組員 B 的 `results/q1_minutes.csv`、`results/q2_pairs.csv`（若存在）。
+欄位格式見 `docs/data_dictionary.md`（路徑與欄位名稱統一由 `python/snackdata.py` 讀取）。真實模式另外讀取組員 B 的 `results/minutes_summary.csv`、`results/pairwise_reliability.csv`。
+
+**放置與啟用：**本技能放在 repo 的 `skills/web-sim-crosscheck/`，入口是 `run_check.py`，在 repo 根目錄用 Python 執行即可（需要 Node.js；第 5 步需要 Playwright 與 Chrome）。若使用支援 SKILL.md 的 AI 工具，把整個資料夾放在專案的 skills 目錄，工具會依開頭的 name 與 description 判斷何時使用。
 
 ## 3. 執行步驟
 
