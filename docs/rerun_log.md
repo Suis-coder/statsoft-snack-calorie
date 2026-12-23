@@ -9,6 +9,7 @@
 | 3 | Claude（AI，由沈宥卉委託；**預跑，不是真人重跑**） | 2026-12-23 | Ubuntu 24.04（雲端 Linux 容器）；Python 3.13.18、Node.js 22.24.0、Playwright 1.66.1、Chrome 159 | `0584e79` | 全新 clone、新建虛擬環境，依 README 安裝後執行：`test_model.js`、`check_vs_simulation.py`、`check_vs_teamB.py`、`test_hidden_states.py`、`test_features.py`、`run_check.py --real`；離線開啟 `site/index.htm` 點過六個分頁 | `test_features.py` **失敗**，其餘通過（數字見下方） | `ModuleNotFoundError: No module named 'PIL'`：`requirements.txt` 與 README 都沒有列出 Pillow。未修改 repo |
 | 4 | 同上 | 2026-12-23 | 同上，另手動安裝 Pillow 13.0.0 | `0584e79` | 只重跑 `test_features.py` | 通過（15 項） | 只在測試環境補裝套件；repo 的 `requirements.txt` 尚未修正 |
 | 5 | 同上（修正後重跑） | 2026-12-23 | 同第 3 列；依修正後的 `requirements.txt` 新建虛擬環境 | `117056e` | `run_check.py --real`、`test_hidden_states.py`、`test_features.py` | 全部通過 | R1–R5 已修正；R1 的 Windows 實機確認見第 1 列 |
+| 6 | 沈宥卉（組員 B）本人執行 | 2026-12-23 | 同第 1 列 | `0b02f48`（像素風格改版；`git pull` 當時 main 的最新版） | 更新後開啟 `site/index.htm`，點過六個分頁（未重跑三個測試） | 六個分頁都正常（組員 B 目視確認） | 無。改版只動外觀，計算程式與資料未變；AI 在同一版重跑 `run_check.py --real`、`test_hidden_states.py`、`test_features.py`，全部通過 |
 
 **確定性說明**：網站的數字由精確公式計算，每次相同；R 模擬固定亂數種子 20261212，同一台電腦重跑結果相同，不同 R 版本或平台可能有極小差異（容差見 `tests/test_results.csv` 的 T04、T05）。
 
