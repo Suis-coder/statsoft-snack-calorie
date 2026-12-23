@@ -45,8 +45,8 @@ const children = [
     children: [new TextRun({ text: "一份宵夜要運動多久？", font: FONT, size: 44, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 },
     children: [new TextRun({ text: "熱量換算的不確定性與比較可靠度", font: FONT, size: 36, bold: true })] }),
-  P([t("115-1 程式設計與統計軟體 期末專題｜組別 "), todo("G__")], { alignment: AlignmentType.CENTER }),
-  P([t("成員："), todo("姓名、學號")], { alignment: AlignmentType.CENTER }),
+  P([t("115-1 程式設計與統計軟體 期末專題｜第 18 組（G18）")], { alignment: AlignmentType.CENTER }),
+  P([t("成員：蘇翊瑄" + (process.env.SID_A ? "（" + process.env.SID_A + "）" : "") + "、沈宥卉" + (process.env.SID_B ? "（" + process.env.SID_B + "）" : ""))], { alignment: AlignmentType.CENTER }),
   P([t("成果網站、GitHub repo 與影片連結："), todo("交件版本確定後填入")], { alignment: AlignmentType.CENTER }),
 
   H1("摘要"),
@@ -233,8 +233,8 @@ const children = [
 
   H1("8  分工"),
   table(["成員", "負責項目", "審查人"], [
-    [[todo("組員 A 姓名")], "規格書、網站（vibe coding）、README、AI 協作文件、AI skill、簡報；報告第 1、4、6、8 章", "組員 B"],
-    [[todo("組員 B 姓名")], "資料處理（Python）、模擬與圖表（Python＋R）、資料字典、測試 T01–T06；報告第 2、3、5 章", "組員 A"],
+    ["組員 A：蘇翊瑄", "規格書、網站（vibe coding）、README、AI 協作文件、AI skill、簡報；報告第 1、4、6、8 章", "沈宥卉"],
+    ["組員 B：沈宥卉", "資料篩選與熱量 CV（Python）、R 模擬與圖表、Python 核對、資料字典、測試 T01–T08；報告第 2、3、5 章", "蘇翊瑄"],
   ], [2000, 5526, 1500]),
   cap("表 5　分工"),
 

@@ -49,7 +49,7 @@ s.addText(String(R1.lo), TB({ x: 7.8, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, col
 s.addText(String(R1.pt), TB({ x: 8.2 + 3.9 * (R1.pt - R1.lo) / (R1.hi - R1.lo) - 0.4, y: 2.38, w: 0.8, h: 0.45, fontSize: 20, bold: true, align: "center" }));
 s.addText(String(R1.hi), TB({ x: 11.7, y: 3.5, w: 0.8, h: 0.45, fontSize: 20, color: "FF9A6B", align: "center" }));
 s.addText("單點換算 31 分鐘；90% 範圍 16–54 分鐘（食藥署生雞腿肉資料）", TB({ x: 7.9, y: 4.0, w: 4.6, h: 0.6, fontSize: 16, color: "B9ADD6" }));
-s.addText([{ text: "115-1 程式設計與統計軟體｜", options: {} }, todo("組別、成員姓名")],
+s.addText([{ text: "115-1 程式設計與統計軟體｜第 18 組｜蘇翊瑄、沈宥卉", options: {} }],
   TB({ x: 0.8, y: 6.15, w: 12, h: 0.6, fontSize: 20, color: "B9ADD6" }));
 s.addNotes("講者：組員 A（約 20 秒）。介紹題目與成員；右側範圍示意在換成真實資料後更新數字。");
 

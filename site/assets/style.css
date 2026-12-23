@@ -278,3 +278,12 @@ input[type="number"] { font: inherit; width: 110px; padding: 6px 10px; border-ra
   .topnav nav a[aria-current="page"] { border-bottom: 0; }
   .step .snack-grid-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 成員與分工表 */
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.data-table caption { text-align: left; color: var(--muted); margin-bottom: 8px; }
+.data-table th, .data-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.data-table thead th { color: var(--accent); font-weight: 700; }
+.data-table tbody th { white-space: nowrap; }
+.data-table td:last-child, .data-table th:last-child { white-space: nowrap; }
