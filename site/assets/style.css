@@ -287,3 +287,105 @@ input[type="number"] { font: inherit; width: 110px; padding: 6px 10px; border-ra
 .data-table thead th { color: var(--accent); font-weight: 700; }
 .data-table tbody th { white-space: nowrap; }
 .data-table td:last-child, .data-table th:last-child { white-space: nowrap; }
+
+/* ---------- v2.1 像素風（組員 A 12/23 決定，方案 C） ----------
+   字型：Fusion Pixel 12px Proportional TC（OFL 1.1，未修改，見 assets/licenses/FusionPixel-OFL.txt）。
+   缺字（− √ ≥ 等）自動改用系統字型。 */
+@font-face {
+  font-family: "Fusion Pixel 12px Proportional TC";
+  src: url("fonts/fusion-pixel-12px-proportional-tc-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+:root {
+  --font: "Fusion Pixel 12px Proportional TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --radius: 0;
+  --px: 3px;                 /* 邊框粗細 */
+  --edge: #F1ECFA;           /* 亮邊 */
+  --shadow: #0E0A1C;         /* 硬陰影 */
+  --line: #4A3B78;
+}
+html { -webkit-font-smoothing: none; font-smooth: never; }
+body { font-size: 18px; line-height: 1.75; letter-spacing: 0.02em;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(241,236,250,0.07) 1px, transparent 1px);
+  background-size: 12px 12px; }
+h1, h2, h3, .hs-value, .tile-value, .entry-h, .f-step { font-weight: 400; }
+h2 { font-size: 36px; } h3 { font-size: 24px; }
+.hero-text h1 { font-size: clamp(30px, 4vw, 48px); }
+strong, b, .snack-name, .field label, .field legend, .t-date { font-weight: 400; }
+img, canvas { image-rendering: pixelated; }
+.result-fig img, .diagram img { image-rendering: auto; }
+
+/* 外框：直角、粗邊、硬陰影 */
+.card, .hero-stat, .tile, .flow li, .case, .entry, .slider-box, .hint, .explain .formula {
+  border-radius: 0; border: var(--px) solid var(--edge); box-shadow: 6px 6px 0 var(--shadow); }
+.tile { background: var(--card-2); }
+.hero-stat-main, .tile { border-color: var(--accent); }
+.entry:hover, .entry:focus-visible { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--shadow), 0 0 0 0 transparent; }
+
+/* 導覽列像遊戲選單 */
+.topnav { border-bottom: var(--px) solid var(--edge); background: var(--bg); }
+.topnav nav a { padding: 2px 8px; border: 2px solid transparent; }
+.topnav nav a:hover { border-color: var(--line); }
+.topnav nav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent);
+  box-shadow: 3px 3px 0 var(--shadow); font-weight: 400; }
+.topnav nav a[aria-current="page"]::before { content: "▶ "; }
+
+/* 按鈕：按下會往下沉 */
+.btn, .ex-row .stepper button, input[type="number"], .seg, .toc a {
+  border-radius: 0; border: 2px solid var(--edge); box-shadow: 3px 3px 0 var(--shadow); }
+.btn { background: var(--card-2); }
+.btn:hover { border-color: var(--accent); }
+.btn:active, .ex-row .stepper button:active, .toc a:active { transform: translate(3px, 3px); box-shadow: none; }
+.btn-primary { background: var(--accent); border-color: var(--accent); font-weight: 400; }
+.seg { overflow: visible; }
+.seg label + label { border-left: 2px solid var(--edge); }
+.toc a { background: var(--card); }
+
+/* 宵夜卡片與像素圖示 */
+.snack { border-radius: 0; border: var(--px) solid var(--line); box-shadow: 4px 4px 0 var(--shadow); }
+.snack:not([disabled]):hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.snack[aria-checked="true"] { border-color: var(--accent); background: #3E2E66; }
+.snack[aria-checked="true"]::after { content: "▶"; left: 8px; right: auto; font-weight: 400; }
+.snack-icon { border-radius: 0; border: 2px solid var(--line); background: var(--bg); font-weight: 400; }
+.snack-icon.has-sprite { background: var(--bg) center / 36px 36px no-repeat; image-rendering: pixelated; }
+.step .snack-icon.has-sprite { background-size: 36px 36px; }
+.snack-demo { border-radius: 0; }
+
+/* 機率條與滑桿：一格一格 */
+.pbar { border-radius: 0; border: 2px solid var(--edge); height: 22px; background: var(--card-2); }
+.pbar-fill { border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 12px); }
+.slider-wrap input[type="range"] { accent-color: var(--accent); }
+
+/* 比較矩陣、表格、時間軸 */
+.matrix td button { border-radius: 0; }
+.data-table th, .data-table td { border-bottom: 2px dashed var(--line); }
+.timeline { border-left: 4px dotted var(--accent); }
+.timeline li::before { border-radius: 0; width: 12px; height: 12px; left: -8px; box-shadow: 2px 2px 0 var(--shadow); }
+.result-fig img, .diagram img, .card-result img { border-radius: 0; border: var(--px) solid var(--edge); }
+.disclaimer { border-left: 6px solid var(--accent); }
+
+/* 區塊標題前的像素燈籠、區塊之間的像素分隔 */
+.section h2::before { background: var(--px-lantern) no-repeat center / contain; width: 0.8em; height: 0.8em;
+  image-rendering: pixelated; vertical-align: -0.05em; }
+.section::after { height: 12px; opacity: 1;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 24px, var(--muted) 24px 36px, transparent 36px 48px);
+  background-size: auto; }
+.reveal { transition: opacity 0.2s steps(3), transform 0.2s steps(3); }
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  h2 { font-size: 28px; }
+}
+/* 像素字只有一種粗細：不讓瀏覽器合成粗體（會糊掉），強調改用顏色 */
+body { font-synthesis: none; }
+.hero-text h1 { font-size: clamp(28px, 3.3vw, 42px); }
+.h1-sub { font-size: 0.6em; }
+.snack-kcal { white-space: nowrap; font-size: 12px; letter-spacing: 0; }
+.snack-name { font-size: 16px; line-height: 1.5; }
+.field-label { font-weight: 400; color: var(--accent); }
+/* 換分頁時焦點移到標題（給螢幕閱讀器），標題本身不畫外框 */
+.page h1[tabindex="-1"]:focus, .page h2[tabindex="-1"]:focus { outline: none; }
+.nav-toggle { font: inherit; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--accent);
+  border-radius: 0; padding: 2px 10px; box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
+.nav-toggle:active { transform: translate(3px, 3px); box-shadow: none; }

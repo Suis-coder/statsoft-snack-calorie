@@ -17,5 +17,6 @@
 | 2024 Adult Compendium 的 MET 值 | 論文為 CC BY-NC-ND 4.0；官網未標示使用條款。本專題只引用 4 個數值並註明出處 |
 | `docs/MET_*.png`（Compendium 官網截圖，查證紀錄） | 著作權屬原網站，僅作查證紀錄，不在本專題授權範圍內 |
 | Chart.js 4.6.3 | MIT（`site/assets/licenses/`） |
+| Fusion Pixel 12px Proportional TC 字型（TakWolf，fontsource 5.3.1 套件，未修改） | SIL Open Font License 1.1（`site/assets/licenses/FusionPixel-OFL.txt`） |
 
 依課程規定，同意公開不等於轉讓著作權；完整學號與私人聯絡資料不公開。

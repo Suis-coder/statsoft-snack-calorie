@@ -65,7 +65,9 @@
       if (f.id === excluded) { b.disabled = true; b.setAttribute("aria-disabled", "true"); }
       var icon = document.createElement("span");
       icon.className = "snack-icon"; icon.setAttribute("aria-hidden", "true");
-      icon.textContent = f.name.charAt(0); /* 文字圖示（v1.6 起不使用 AI 圖像） */
+      var spr = window.SNACK_SPRITES && window.SNACK_SPRITES[f.id];
+      if (spr) { icon.classList.add("has-sprite"); icon.style.backgroundImage = 'url("' + spr + '")'; }
+      else icon.textContent = f.name.charAt(0); /* 沒有像素圖示（例如示範資料）時用文字 */
       var name = document.createElement("span");
       name.className = "snack-name"; name.textContent = f.name;
       var kc = document.createElement("span");
@@ -92,6 +94,10 @@
     Chart.defaults.borderColor = C.line;
     Chart.defaults.font.family = css.getPropertyValue("--font");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) Chart.defaults.animation = false;
+    /* 像素字型載入後重畫圖表，避免先用替代字型畫好 */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      Object.values(Chart.instances || {}).forEach(function (c) { c.update("none"); });
+    });
   }
   var chart1 = null, chart3 = null;
 
@@ -134,9 +140,9 @@
         labels: labels,
         datasets: [
           { type: "bar", label: "90% 範圍", data: ranges, backgroundColor: "rgba(255,154,107,0.45)",
-            borderColor: C.accent, borderWidth: 1.5, borderRadius: 6, barPercentage: 0.55 },
+            borderColor: C.accent, borderWidth: 2, borderRadius: 0, barPercentage: 0.55 },
           { type: "scatter", label: "最可能（中位數）", data: meds, backgroundColor: C.text,
-            borderColor: C.text, pointStyle: "rectRot", pointRadius: 6 }
+            borderColor: C.text, pointStyle: "rect", pointRadius: 6 }
         ]
       },
       options: {
@@ -283,8 +289,8 @@
       "集中在約 " + r0(LB) + " 大卡附近；兩條曲線重疊越多，越難判斷哪一份比較高。";
     if (!window.Chart) return;
     var ds = [
-      { label: A.name, data: ptsA, borderColor: C.accent, backgroundColor: "rgba(255,154,107,0.25)", fill: true, pointRadius: 0, borderWidth: 2 },
-      { label: B.name, data: ptsB, borderColor: C.muted, backgroundColor: "rgba(185,173,214,0.2)", fill: true, pointRadius: 0, borderWidth: 2, borderDash: [6, 4] }
+      { label: A.name, data: ptsA, borderColor: C.accent, backgroundColor: "rgba(255,154,107,0.25)", fill: true, pointRadius: 0, borderWidth: 2, stepped: "middle" },
+      { label: B.name, data: ptsB, borderColor: C.muted, backgroundColor: "rgba(185,173,214,0.2)", fill: true, pointRadius: 0, borderWidth: 2, stepped: "middle", borderDash: [6, 4] }
     ];
     if (chart3) { chart3.data.datasets = ds; chart3.update(); return; }
     chart3 = new Chart($("chart3"), {
