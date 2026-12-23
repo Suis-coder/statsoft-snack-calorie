@@ -46,7 +46,7 @@ const children = [
   P([t("115-1 程式設計與統計軟體 期末專題｜第 18 組（G18）")], { alignment: AlignmentType.CENTER }),
   P([t("成員：蘇翊瑄" + (process.env.SID_A ? "（" + process.env.SID_A + "）" : "") + "、沈宥卉" + (process.env.SID_B ? "（" + process.env.SID_B + "）" : ""))], { alignment: AlignmentType.CENTER }),
   P([t("成果網站：交件資料夾 G18/index.htm（離線開啟）")], { alignment: AlignmentType.CENTER }),
-  P([t("GitHub：github.com/Suis-coder/statsoft-snack-calorie｜影片："), todo("雲端連結")], { alignment: AlignmentType.CENTER }),
+  P([t("GitHub：github.com/Suis-coder/statsoft-snack-calorie｜影片：media/G18_Video.mp4")], { alignment: AlignmentType.CENTER }),
 
   H1("摘要"),
   P("常見的「一份宵夜要跑幾分鐘」忽略了熱量誤差與個人代謝差異。本專題以食藥署食品營養成分資料集的 6 種宵夜與 2024 Adult Compendium 的 MET 值，用對數常態模型合併兩種誤差。體重 60 公斤慢跑時，一份雞排（生雞腿肉）的單點換算是 31 分鐘，90% 範圍卻是 16–54 分鐘；6 種宵夜的上下限相差 1.9 到 4.7 倍。15 組比較中有 9 組可靠度達 90%，但都是熱量相差 3 倍以上的組合；熱量在 189–271 大卡的 4 種宵夜彼此比較，可靠度只有 54–73%。限制是多數品項只有 2 筆抽驗、多為未烹調食材、未含份量差異。"),
@@ -254,7 +254,7 @@ const children = [
   B("資料字典：docs/data_dictionary.md；原始資料指紋：docs/sha256.txt"),
   B("測試：tests/test_results.csv（組員 B 的 T01–T08）、tests/web/README.md（網站測試紀錄）"),
   B("AI 協作紀錄與 prompt：docs/ai-log/；AI skill：skills/web-sim-crosscheck/"),
-  B([t("交件版本："), todo("GitHub release 與 commit")]),
+  B([t("交件版本：GitHub release final-v1.0（對應 commit 見成果包 repro/VERSION.txt）")]),
 ];
 
 const doc = new Document({

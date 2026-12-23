@@ -24,7 +24,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# 大型影片放雲端，不放 repo
+# 大型影片放成果包的 media/（上傳課程伺服器），不放 repo
 *.mp4
 *.mov
 .Ruserdata
