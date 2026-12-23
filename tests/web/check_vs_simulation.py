@@ -24,7 +24,7 @@ def factor(cv):
 
 
 def js(expr):
-    code = f"const M=require('{ROOT / 'site/assets/model.js'}');console.log(JSON.stringify({expr}));"
+    code = f"const M=require({json.dumps(str(ROOT / 'site/assets/model.js'))});console.log(JSON.stringify({expr}));"
     return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
 
 
